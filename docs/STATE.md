@@ -2,13 +2,14 @@
 
 | Trường | Giá trị |
 | --- | --- |
-| Current milestone | M2 |
-| Current task | M2 Closure |
-| Approved scope | M2 |
-| Pre-approved next milestone | Không có sau M2 |
-| Status | AWAITING_APPROVAL |
-| Next action | Người dùng xem xét M2 Closure Report và quyết định có mở M3 hay không |
-| Stop boundary | M2 Closure |
+| Current milestone | M3 |
+| Current task | Skills CLI verification |
+| Approved scope | M3 |
+| Pre-approved next milestones | M4, M5, M6, theo điều kiện của [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) |
+| Status | READY |
+| Next action | Development Schedule bắt đầu Skills CLI verification ở lượt kế tiếp theo [roadmap M3](roadmap.md#m3--skill-lifecycle) |
+| Stop boundary | M6 Release Gate |
+| Git Authorization | Bàn giao governance và thay đổi M3–M6 đã xác minh. Commit và push thông thường lên `main` của `anmeo2204/project-skills-system`. |
 | Last updated | 2026-12-04 (Asia/Ho_Chi_Minh) |
 
 ## Completed tasks
@@ -27,16 +28,19 @@
 
 - M2 — Management Skill entry point, Project Analysis, Existing Skills Inventory, Skill Gap Analysis, Find Skills Integration, Skill Evaluation, Recommendation Report, Progressive Loading. [M2 Closure Report](reports/M2-closure.md)
 
+- Người dùng đã xem xét và chấp nhận kết quả M1 và M2, đồng thời cấp quyền phát triển roadmap còn lại. [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại)
+
 ## Pending tasks
 
-- Chờ quyết định của người dùng tại cổng M2. Điều kiện verification M3 và M4 tiếp tục được theo dõi theo [M0 Closure Report](reports/M0-closure.md#kết-luận--conditional-go).
+- Bắt đầu Skills CLI verification, rồi thực hiện các task còn lại của M3 theo thứ tự roadmap. Giữ các điều kiện verification M3 và M4 từ [M0 Closure Report](reports/M0-closure.md#kết-luận--conditional-go).
 
 ## Quyền phát triển và Git
 
-- Điều kiện mở M2 theo [PSS-09](decisions.md#pss-09--quyền-phát-triển-qua-đêm) và [Development Schedule](SCHEDULE.md#quyền-phát-triển-qua-đêm). Nếu M1 kết luận `CONDITIONAL GO` hoặc `NO-GO`, dừng ở M1 để chờ người dùng. Sau M2 Closure, chuyển sang `AWAITING_APPROVAL` và dừng trước M3.
-- Git Authorization gồm commit và push thông thường lên `main` của `anmeo2204/project-skills-system` cho bàn giao governance và thay đổi M1–M2 đã xác minh. Giới hạn và điều kiện dừng áp dụng theo PSS-09.
+- [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) thay thế quyền phát triển qua đêm trong PSS-09. Điều kiện chuyển milestone, giới hạn Git và thao tác tại M6 Release Gate áp dụng theo [Development Schedule](SCHEDULE.md#quyền-triển-khai-roadmap-còn-lại).
 
 ## Verification evidence
+
+- Bàn giao PSS-10 ngày 2026-12-04 trên `main`, từ `3ec96e3`. Đối chiếu xác nhận của người dùng với hai Closure Report kết luận `GO`. Kiểm tra task đầu tiên của M3 theo roadmap, cổng chuyển M3–M6, quyền Git, M6 Release Gate, 66 liên kết và anchor nội bộ, phạm vi bốn tệp governance và `git diff --check`. Giữ `pss-run.lock` tại Git common directory trên APFS local và xác nhận lệnh `mkdir` cạnh tranh bị từ chối.
 
 - [M2 Closure Report](reports/M2-closure.md) kết luận GO. [Báo cáo mẫu và walkthrough](reports/M2-recommendation-examples.md) ghi ba lượt, nguồn ứng viên, trạng thái tra cứu, dấu vết đọc và kiểm tra bảo toàn nội dung.
 

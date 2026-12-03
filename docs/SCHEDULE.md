@@ -25,10 +25,15 @@ Mỗi report ghi objectives, scope, tasks, deliverables, acceptance criteria, ve
 
 ## Quyền phát triển qua đêm
 
-1. [PSS-09](decisions.md#pss-09--quyền-phát-triển-qua-đêm) ghi quyền người dùng cấp cho các task M1–M2 và các giới hạn an toàn. Thực hiện M1 theo thứ tự [roadmap](roadmap.md#m1--workspace-foundation), bắt đầu từ Workspace Contract. Áp dụng mô hình bảo mật và quy trình khóa cho từng lượt.
-2. Tại M1 Closure, đối chiếu từng acceptance criterion và liên kết verification evidence trong Closure Report và state. Chỉ đặt M2 thành current milestone và approved scope, với task đầu tiên của M2 ở `READY`, khi mọi tiêu chí đạt `PASS`, Closure Report kết luận `GO`, evidence đầy đủ, phạm vi giữ nguyên và không có blocker, security risk hoặc quyết định kiến trúc cần người dùng duyệt. Nếu kết luận `CONDITIONAL GO` hoặc `NO-GO`, giữ M1 ở `AWAITING_APPROVAL` và dừng. Nếu bất kỳ điều kiện chuyển tiếp nào chưa đạt, giữ nguyên phạm vi M1 và báo rõ điều kiện còn thiếu.
-3. Tại M2 Closure, liên kết Closure Report, chuyển state sang `AWAITING_APPROVAL` và dừng trước M3. Giữ nguyên các điều kiện verification M0 đã chuyển cho M3 và M4.
-4. Trong quyền Git của PSS-09, xác minh repository, branch, đích push và trạng thái remote trước khi ghi Git. Chỉ stage và commit thay đổi đã kiểm tra thuộc checkpoint hoặc closure được duyệt. Chỉ push thông thường lên `main` của `anmeo2204/project-skills-system`. Khi push thất bại hoặc remote có thay đổi ngoài dự kiến, dừng và báo cáo. Giữ khóa xuyên suốt lần ghi và giải phóng theo quy trình.
+[PSS-09](decisions.md#pss-09--quyền-phát-triển-qua-đêm) lưu quyền lịch sử cho M1–M2, gồm cổng tự chuyển từ M1 và điểm dừng M2 Closure. Người dùng đã chấp nhận kết quả hai milestone và thay thế quyền này bằng PSS-10.
+
+## Quyền triển khai roadmap còn lại
+
+1. Áp dụng [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại), [mô hình bảo mật](security-model.md) và quy trình khóa cho mỗi lượt. Lượt bàn giao ghi nhận phê duyệt và thiết lập M3 ở `READY`. Lượt kế tiếp mới bắt đầu Skills CLI verification. Thực hiện các task theo [roadmap](roadmap.md) và giới hạn xác minh từng milestone ghi trong PSS-10.
+2. Chỉ tự chuyển M3 → M4, M4 → M5 hoặc M5 → M6 khi mọi acceptance criteria đạt `PASS`, Closure Report kết luận `GO`, verification evidence đầy đủ, công việc nằm trong phạm vi đã cấp, và không có blocker, security risk chưa xử lý hoặc quyết định kiến trúc quan trọng chưa được phê duyệt. Đối chiếu từng tiêu chí với evidence trong Closure Report trước khi cập nhật state.
+3. Khi đủ điều kiện, liên kết Closure Report và PSS-10 trong state, đặt milestone kế tiếp làm current milestone và approved scope, cập nhật các milestone còn được cấp trước và đặt task đầu tiên ở `READY`. Nếu Closure Report kết luận `CONDITIONAL GO` hoặc `NO-GO`, hoặc điều kiện chuyển tiếp còn thiếu, giữ nguyên milestone, ghi điều kiện còn mở và dừng ở `AWAITING_APPROVAL` để chờ người dùng. Dùng `BLOCKED` cho blocker phát sinh trong khi thực hiện task theo quy trình trên.
+4. Tại M6 Release Gate, lập M6 Closure Report và Final Project Acceptance Report. Tổng hợp verification evidence, limitations và unresolved risks, chuẩn bị Release Candidate trong phạm vi được phép, và ghi kết luận theo kết quả thực tế. Liên kết báo cáo trong state, đặt `AWAITING_APPROVAL`, rồi commit và push kết quả đã xác minh cùng state. Dừng tại cổng này và chờ quyền phát hành v1.0.0 riêng của người dùng.
+5. Trước khi ghi Git, xác minh repository, branch, đích push và trạng thái remote. Chỉ stage và commit bàn giao governance hoặc thay đổi M3–M6 đã kiểm tra. Chỉ push thông thường lên `main` của `anmeo2204/project-skills-system` theo giới hạn PSS-10. Nếu push thất bại hoặc remote có thay đổi ngoài dự kiến, dừng và báo cáo. Giữ khóa qua bước xác minh cuối và giải phóng theo quy trình.
 
 ## Chạy lại Bootstrap
 
