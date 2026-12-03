@@ -1,0 +1,19 @@
+# Project Skills System (PSS)
+
+PSS thiết kế một AI Workspace dùng chung cho Codex, Cursor, Kiro và Antigravity. Tài nguyên thuộc project được quản lý tại `.agents/`. Mỗi agent tiếp cận tài nguyên qua cơ chế native đã được xác minh cho agent đó. Paseo là một lựa chọn điều phối quá trình phát triển PSS.
+
+```text
+my-project/
+├── AGENTS.md
+└── .agents/
+    ├── skills/
+    ├── rules/
+    └── knowledge/
+```
+
+Đây là cấu trúc đích cho project áp dụng PSS. Repository này đang ở giai đoạn nghiên cứu và thiết kế.
+
+- Đọc [AGENTS.md](AGENTS.md) để bắt đầu một lượt làm việc.
+- Xem tiến độ và task được phép thực hiện trong [STATE.md](docs/STATE.md). Lượt chạy theo lịch tuân thủ [SCHEDULE.md](docs/SCHEDULE.md).
+- Đọc [yêu cầu](docs/requirements.md), [kiến trúc](docs/architecture.md), [nhật ký quyết định](docs/decisions.md), [mô hình bảo mật](docs/security-model.md) và [roadmap](docs/roadmap.md).
+- Xem kết quả khởi tạo trong [Bootstrap Closure Report](docs/reports/BOOTSTRAP-closure.md).
