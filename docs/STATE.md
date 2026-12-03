@@ -2,11 +2,13 @@
 
 | Trường | Giá trị |
 | --- | --- |
-| Current milestone | M0 |
-| Current task | M0 Closure Review |
-| Approved scope | M0 — Research & Architecture |
-| Status | AWAITING_APPROVAL |
-| Next action | Người dùng xem xét M0 Closure Report và quyết định có phê duyệt M1 hay không |
+| Current milestone | M1 |
+| Current task | Workspace Contract |
+| Approved scope | M1 |
+| Pre-approved next milestone | M2, subject to M1 GO |
+| Status | READY |
+| Next action | Workspace Contract |
+| Stop boundary | M2 Closure |
 | Last updated | 2026-12-03 (Asia/Ho_Chi_Minh) |
 
 ## Completed tasks
@@ -19,10 +21,16 @@
 - M0.5 — Agent Capability Matrix
 - M0.6 — Architecture Design
 - M0.7 — Security Model và Approval Policy
+- Người dùng chấp nhận M0 Closure Report với kết luận `CONDITIONAL GO` và duyệt PSS-07, PSS-08 theo [PSS-09](decisions.md#pss-09--quyền-phát-triển-qua-đêm).
 
 ## Pending tasks
 
-- Không còn task trong M0.
+- M1 — Workspace Contract, AGENTS.md Template, Skills/Rules/Knowledge Contracts, Initialize và Inspect Workspace, bảo toàn nội dung, xác minh idempotency. [Roadmap](roadmap.md#m1--workspace-foundation)
+
+## Quyền phát triển và Git
+
+- Điều kiện mở M2 theo [PSS-09](decisions.md#pss-09--quyền-phát-triển-qua-đêm) và [Development Schedule](SCHEDULE.md#quyền-phát-triển-qua-đêm). Nếu M1 kết luận `CONDITIONAL GO` hoặc `NO-GO`, dừng ở M1 để chờ người dùng. Sau M2 Closure, chuyển sang `AWAITING_APPROVAL` và dừng trước M3.
+- Git Authorization gồm commit và push thông thường lên `main` của `anmeo2204/project-skills-system` cho bàn giao governance và thay đổi M1–M2 đã xác minh. Giới hạn và điều kiện dừng áp dụng theo PSS-09.
 
 ## Verification evidence
 
@@ -33,6 +41,7 @@
 - [M0.5 — Agent Capability Matrix](reports/M0.5-agent-capability-matrix.md) ghi sáu chiều, phiên bản, nguồn và các kiểm tra còn mở.
 - [M0.6 — Kiến trúc đề xuất](architecture.md) và [M0.7 — Policy đề xuất](security-model.md).
 - [M0 Closure Report](reports/M0-closure.md) kết luận CONDITIONAL GO và ghi điều kiện còn mở.
+- Bàn giao governance ngày 2026-12-03 trên `main`. Giữ `pss-run.lock` tại Git common directory trên APFS local, đối chiếu bốn tệp governance với [PSS-09](decisions.md#pss-09--quyền-phát-triển-qua-đêm), task đầu tiên của roadmap và các cổng M1/M2. Kiểm tra đích và anchor của liên kết Markdown nội bộ, phạm vi diff và `git diff --check`. Phiên này chỉ ghi nhận phê duyệt.
 
 ## Blockers
 

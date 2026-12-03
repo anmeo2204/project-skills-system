@@ -16,12 +16,19 @@ Khóa này phối hợp các agent cùng tuân thủ quy trình trên cùng Git 
 1. Chỉ làm task trong phạm vi được duyệt. Không tự ghi đè nội dung hiện có, thay đổi môi trường global hoặc dự án khác, đụng credentials, hay tự động chạy scripts chưa được đánh giá từ external Skills. Không commit, push hoặc release khi chưa có quyền tương ứng.
 2. Xác minh deliverables theo tiêu chí milestone. Ghi cách kiểm tra, kết quả, phiên bản hoặc môi trường liên quan, giới hạn và đường dẫn evidence. Nếu gặp blocker hoặc security risk, dừng thao tác, ghi báo cáo và đặt `BLOCKED` khi còn quyền ghi. Ghi rõ điều kiện tiếp tục.
 3. Trước khi kết thúc, cập nhật [STATE.md](STATE.md) và evidence. Khi còn task trong milestone, cập nhật Completed tasks, Pending tasks và đặt task kế tiếp thành `READY`. Task đang dang dở giữ `IN_PROGRESS` với bước tiếp tục cụ thể. Chỉ ghi Completed khi có evidence tương ứng.
-4. Khi milestone hoàn thành, tạo Closure Report mới trong `docs/reports/`, liên kết trong state và chuyển sang `AWAITING_APPROVAL`. Chỉ người dùng có quyền duyệt milestone tiếp theo. Ghi lại bằng chứng phê duyệt trước khi mở milestone mới. Sau khi người dùng chấp nhận kết thúc roadmap, dùng `COMPLETED`.
+4. Khi milestone hoàn thành, tạo Closure Report mới trong `docs/reports/` và liên kết trong state. Chuyển sang `AWAITING_APPROVAL` trừ khi đã có quyền người dùng cấp trước và mọi điều kiện chuyển tiếp đều đạt. Ghi lại bằng chứng phê duyệt trước khi mở milestone mới. Sau khi người dùng chấp nhận kết thúc roadmap, dùng `COMPLETED`.
 5. Kiểm tra lại state và deliverables, rồi giải phóng khóa của lượt.
 
 ## Closure Report
 
-Mỗi report ghi objectives, scope, tasks, deliverables, acceptance criteria, verification evidence, risks, limitations và một kết luận `GO`, `CONDITIONAL GO` hoặc `NO-GO`. Nêu điều kiện còn mở nếu có. Kết luận đánh giá độ sẵn sàng. Việc mở milestone kế tiếp cần phê duyệt của người dùng.
+Mỗi report ghi objectives, scope, tasks, deliverables, acceptance criteria, verification evidence, risks, limitations và một kết luận `GO`, `CONDITIONAL GO` hoặc `NO-GO`. Nêu điều kiện còn mở nếu có. Kết luận đánh giá độ sẵn sàng. Việc mở milestone kế tiếp cần phê duyệt của người dùng, có thể được cấp trước với điều kiện.
+
+## Quyền phát triển qua đêm
+
+1. [PSS-09](decisions.md#pss-09--quyền-phát-triển-qua-đêm) ghi quyền người dùng cấp cho các task M1–M2 và các giới hạn an toàn. Thực hiện M1 theo thứ tự [roadmap](roadmap.md#m1--workspace-foundation), bắt đầu từ Workspace Contract. Áp dụng mô hình bảo mật và quy trình khóa cho từng lượt.
+2. Tại M1 Closure, đối chiếu từng acceptance criterion và liên kết verification evidence trong Closure Report và state. Chỉ đặt M2 thành current milestone và approved scope, với task đầu tiên của M2 ở `READY`, khi mọi tiêu chí đạt `PASS`, Closure Report kết luận `GO`, evidence đầy đủ, phạm vi giữ nguyên và không có blocker, security risk hoặc quyết định kiến trúc cần người dùng duyệt. Nếu kết luận `CONDITIONAL GO` hoặc `NO-GO`, giữ M1 ở `AWAITING_APPROVAL` và dừng. Nếu bất kỳ điều kiện chuyển tiếp nào chưa đạt, giữ nguyên phạm vi M1 và báo rõ điều kiện còn thiếu.
+3. Tại M2 Closure, liên kết Closure Report, chuyển state sang `AWAITING_APPROVAL` và dừng trước M3. Giữ nguyên các điều kiện verification M0 đã chuyển cho M3 và M4.
+4. Trong quyền Git của PSS-09, xác minh repository, branch, đích push và trạng thái remote trước khi ghi Git. Chỉ stage và commit thay đổi đã kiểm tra thuộc checkpoint hoặc closure được duyệt. Chỉ push thông thường lên `main` của `anmeo2204/project-skills-system`. Khi push thất bại hoặc remote có thay đổi ngoài dự kiến, dừng và báo cáo. Giữ khóa xuyên suốt lần ghi và giải phóng theo quy trình.
 
 ## Chạy lại Bootstrap
 
