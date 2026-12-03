@@ -6,8 +6,8 @@
 | Current task | Tích hợp Codex |
 | Approved scope | M4 |
 | Pre-approved next milestones | M5, M6, theo điều kiện của [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) |
-| Status | READY |
-| Next action | Xác minh Codex trên fixture và profile cô lập theo [roadmap M4](roadmap.md#m4--multi-agent-integration) |
+| Status | BLOCKED |
+| Next action | Khi có profile Codex thử nghiệm cô lập được cấp quyền chạy model, tiếp tục các phép đo còn mở trong [M4 Codex verification](reports/M4-codex-verification.md) |
 | Stop boundary | M6 Release Gate |
 | Git Authorization | Bàn giao governance và thay đổi M3–M6 đã xác minh. Commit và push thông thường lên `main` của `anmeo2204/project-skills-system`. |
 | Last updated | 2026-12-04 (Asia/Ho_Chi_Minh) |
@@ -42,6 +42,8 @@
 
 ## Verification evidence
 
+- [M4 Codex verification](reports/M4-codex-verification.md) ghi discovery và đọc tường minh qua App Server của Codex CLI 0.173.0. Profile cô lập báo `Not logged in`; phần kiểm chứng qua lượt model đang bị chặn.
+
 - [M3 Verification](reports/M3-lifecycle-verification.md) xác minh Skills CLI 1.10.0 trên fixture local và well-known cô lập, phát hiện update mở rộng đích và phục hồi lỗi ghi lock. [M3 Closure Report](reports/M3-closure.md) kết luận GO. Mở M4 theo quyền cấp trước tại [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) sau khi đối chiếu toàn bộ tiêu chí PASS.
 
 - Bàn giao PSS-10 ngày 2026-12-04 trên `main`, từ `3ec96e3`. Đối chiếu xác nhận của người dùng với hai Closure Report kết luận `GO`. Kiểm tra task đầu tiên của M3 theo roadmap, cổng chuyển M3–M6, quyền Git, M6 Release Gate, 66 liên kết và anchor nội bộ, phạm vi bốn tệp governance và `git diff --check`. Giữ `pss-run.lock` tại Git common directory trên APFS local và xác nhận lệnh `mkdir` cạnh tranh bị từ chối.
@@ -61,4 +63,4 @@
 
 ## Blockers
 
-- Không có.
+- M4 Codex thiếu profile thử nghiệm cô lập đã được cấp quyền chạy model. Cần profile đó để tiếp tục selection, loading, execution và các phép đo runtime còn lại.
