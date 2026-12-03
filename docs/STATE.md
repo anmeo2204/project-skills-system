@@ -3,11 +3,11 @@
 | Trường | Giá trị |
 | --- | --- |
 | Current milestone | M2 |
-| Current task | Management Skill entry point |
+| Current task | M2 Closure |
 | Approved scope | M2 |
 | Pre-approved next milestone | Không có sau M2 |
-| Status | READY |
-| Next action | Management Skill entry point |
+| Status | AWAITING_APPROVAL |
+| Next action | Người dùng xem xét M2 Closure Report và quyết định có mở M3 hay không |
 | Stop boundary | M2 Closure |
 | Last updated | 2026-12-04 (Asia/Ho_Chi_Minh) |
 
@@ -25,9 +25,11 @@
 
 - M1 — Workspace Contract, AGENTS.md Template, Skills/Rules/Knowledge Contracts, Initialize và Inspect Workspace, bảo toàn nội dung, xác minh idempotency. [M1 Closure Report](reports/M1-closure.md)
 
+- M2 — Management Skill entry point, Project Analysis, Existing Skills Inventory, Skill Gap Analysis, Find Skills Integration, Skill Evaluation, Recommendation Report, Progressive Loading. [M2 Closure Report](reports/M2-closure.md)
+
 ## Pending tasks
 
-- M2 — Management Skill entry point, Project Analysis, Existing Skills Inventory, Skill Gap Analysis, Find Skills Integration, Skill Evaluation, Recommendation Report, Progressive Loading. [Roadmap](roadmap.md#m2--management-skill-core)
+- Chờ quyết định của người dùng tại cổng M2. Điều kiện verification M3 và M4 tiếp tục được theo dõi theo [M0 Closure Report](reports/M0-closure.md#kết-luận--conditional-go).
 
 ## Quyền phát triển và Git
 
@@ -35,6 +37,8 @@
 - Git Authorization gồm commit và push thông thường lên `main` của `anmeo2204/project-skills-system` cho bàn giao governance và thay đổi M1–M2 đã xác minh. Giới hạn và điều kiện dừng áp dụng theo PSS-09.
 
 ## Verification evidence
+
+- [M2 Closure Report](reports/M2-closure.md) kết luận GO. [Báo cáo mẫu và walkthrough](reports/M2-recommendation-examples.md) ghi ba lượt, nguồn ứng viên, trạng thái tra cứu, dấu vết đọc và kiểm tra bảo toàn nội dung.
 
 - [M1 Closure Report](reports/M1-closure.md) ghi toàn bộ tiêu chí PASS và kết luận GO. M2 được mở theo quyền cấp trước tại [PSS-09](decisions.md#pss-09--quyền-phát-triển-qua-đêm).
 
