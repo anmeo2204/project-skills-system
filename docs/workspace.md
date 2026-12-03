@@ -1,0 +1,27 @@
+# Workspace Contract
+
+Root là thư mục project được chỉ định rõ. Cấu trúc tối thiểu gồm root `AGENTS.md`, `.agents/` và ba thư mục con `skills/`, `rules/`, `knowledge/`. Các thư mục tài nguyên có thể rỗng. Git chỉ theo dõi tệp, vì vậy có thể chạy lại Initialize sau khi checkout để bổ sung thư mục rỗng. Workspace được đọc qua đường dẫn tương đối từ project và hoạt động độc lập với Git, stack, Paseo và ánh xạ native.
+
+## Điểm vào và hợp đồng tài nguyên
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| `AGENTS.md` | Chỉ dẫn cấp project, ràng buộc luôn áp dụng và đường dẫn đọc theo nhu cầu. Dùng [mẫu](../templates/AGENTS.md) khi chưa có tệp. Khi đã có tệp, việc bổ sung tham chiếu cần được review riêng. |
+| `.agents/skills/<name>/SKILL.md` | Theo Agent Skills Specification. YAML frontmatter có `name` khớp tên thư mục và `description` mô tả khi nào dùng. Đọc tên và mô tả để chọn, đọc thân khi dùng, rồi mở đúng tài liệu kèm theo khi cần. |
+| `.agents/rules/<name>.md` | Markdown ghi phạm vi áp dụng theo đường dẫn hoặc công việc, sau đó ghi ràng buộc. Nếu có xung đột, báo các nguồn và phạm vi liên quan để người có thẩm quyền xử lý. |
+| `.agents/knowledge/<name>.md` | Markdown ghi chủ đề, nội dung, nguồn chuẩn và thời điểm đối chiếu khi độ mới ảnh hưởng đến cách sử dụng. Đọc theo chủ đề liên quan đến task. |
+
+Giữ một bản nội dung chuẩn. Đối với tài nguyên do project soạn, ghi sở hữu và đường dẫn canonical. Đối với tài nguyên nhập, ghi thêm locator nguồn, đường dẫn trong nguồn, revision hoặc bản phát hành, hash của nội dung được review và công cụ/phiên bản áp dụng. Ghi đích ánh xạ nếu có, cùng tham chiếu đến quyền, phạm vi, trạng thái trước/sau và snapshot tương ứng. Dùng hồ sơ review văn bản trong project và tham chiếu dữ liệu upstream phù hợp. M3 sẽ xác minh thao tác lifecycle và phục hồi. [Kiến trúc](architecture.md) · [Policy](security-model.md) · [Đặc tả](reports/M0.3-M0.4-specifications.md)
+
+## Inspect và Initialize
+
+Chạy bằng Python 3.9+ từ repository PSS. Cung cấp đường dẫn trực tiếp đến project root đã tồn tại và thuộc phạm vi được phép.
+
+```sh
+python3 tools/workspace.py inspect /path/to/project
+python3 tools/workspace.py initialize /path/to/project
+```
+
+- **Inspect** phân loại các vị trí bắt buộc thành `present`, `missing`, `conflict` hoặc `blocked` nếu thư mục cha xung đột. Công cụ kiểm kê cấu trúc bắt buộc. Review nội dung và metadata từng tài nguyên thực hiện riêng theo hợp đồng.
+- **Initialize** yêu cầu quyền khởi tạo project và quyền ghi độc quyền trong suốt thao tác. Công cụ kiểm tra toàn bộ vị trí bắt buộc trước khi tạo, giữ byte và mode của tệp hiện có, tạo thư mục còn thiếu và dùng mẫu cho `AGENTS.md` còn thiếu. Kết quả cho biết mỗi mục được tạo hay đã có.
+- Công cụ báo lỗi khi đường dẫn root đi qua symlink hoặc một vị trí bắt buộc là symlink hay sai loại. Khi gặp lỗi I/O giữa chừng, có thể còn một phần cấu trúc mới. Kiểm tra phần đã tạo và chạy lại sau khi giải quyết lỗi. Quyền ghi độc quyền do người chạy điều phối với các tác nhân ghi vào project.

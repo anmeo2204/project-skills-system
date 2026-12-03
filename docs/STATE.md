@@ -2,14 +2,14 @@
 
 | Trường | Giá trị |
 | --- | --- |
-| Current milestone | M1 |
-| Current task | Workspace Contract |
-| Approved scope | M1 |
-| Pre-approved next milestone | M2, subject to M1 GO |
+| Current milestone | M2 |
+| Current task | Management Skill entry point |
+| Approved scope | M2 |
+| Pre-approved next milestone | Không có sau M2 |
 | Status | READY |
-| Next action | Workspace Contract |
+| Next action | Management Skill entry point |
 | Stop boundary | M2 Closure |
-| Last updated | 2026-12-03 (Asia/Ho_Chi_Minh) |
+| Last updated | 2026-12-04 (Asia/Ho_Chi_Minh) |
 
 ## Completed tasks
 
@@ -23,9 +23,11 @@
 - M0.7 — Security Model và Approval Policy
 - Người dùng chấp nhận M0 Closure Report với kết luận `CONDITIONAL GO` và duyệt PSS-07, PSS-08 theo [PSS-09](decisions.md#pss-09--quyền-phát-triển-qua-đêm).
 
+- M1 — Workspace Contract, AGENTS.md Template, Skills/Rules/Knowledge Contracts, Initialize và Inspect Workspace, bảo toàn nội dung, xác minh idempotency. [M1 Closure Report](reports/M1-closure.md)
+
 ## Pending tasks
 
-- M1 — Workspace Contract, AGENTS.md Template, Skills/Rules/Knowledge Contracts, Initialize và Inspect Workspace, bảo toàn nội dung, xác minh idempotency. [Roadmap](roadmap.md#m1--workspace-foundation)
+- M2 — Management Skill entry point, Project Analysis, Existing Skills Inventory, Skill Gap Analysis, Find Skills Integration, Skill Evaluation, Recommendation Report, Progressive Loading. [Roadmap](roadmap.md#m2--management-skill-core)
 
 ## Quyền phát triển và Git
 
@@ -33,6 +35,8 @@
 - Git Authorization gồm commit và push thông thường lên `main` của `anmeo2204/project-skills-system` cho bàn giao governance và thay đổi M1–M2 đã xác minh. Giới hạn và điều kiện dừng áp dụng theo PSS-09.
 
 ## Verification evidence
+
+- [M1 Closure Report](reports/M1-closure.md) ghi toàn bộ tiêu chí PASS và kết luận GO. M2 được mở theo quyền cấp trước tại [PSS-09](decisions.md#pss-09--quyền-phát-triển-qua-đêm).
 
 - [Bootstrap Closure Report](reports/BOOTSTRAP-closure.md) ghi kiểm tra repository, khóa ghi, bộ tài liệu và điểm bàn giao.
 - [M0.1 — Skills CLI](reports/M0.1-skills-cli.md) ghi revision, placement, tracking và giới hạn lifecycle.

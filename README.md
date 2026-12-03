@@ -11,7 +11,7 @@ my-project/
     └── knowledge/
 ```
 
-Đây là cấu trúc đích cho project áp dụng PSS. Repository này đang ở giai đoạn nghiên cứu và thiết kế.
+Xem [Workspace Contract](docs/workspace.md) để khởi tạo hoặc kiểm tra cấu trúc trong project áp dụng PSS.
 
 - Đọc [AGENTS.md](AGENTS.md) để bắt đầu một lượt làm việc.
 - Xem tiến độ và task được phép thực hiện trong [STATE.md](docs/STATE.md). Lượt chạy theo lịch tuân thủ [SCHEDULE.md](docs/SCHEDULE.md).
