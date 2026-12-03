@@ -10,3 +10,19 @@
 | PSS-06 | Đã xác định | Người dùng duyệt từng milestone. Mọi thay đổi tài nguyên chỉ thực hiện khi thuộc phạm vi đã duyệt. Commit, push và release có quyền riêng. M0.7 thiết kế cách biểu diễn và kiểm chứng phê duyệt. |
 
 Đối với quyết định kiến trúc phát sinh, ghi ngày, trạng thái, phương án được xem xét, lý do, hệ quả và đường dẫn bằng chứng. Nếu thay thế quyết định cũ, liên kết mục kế nhiệm và giữ lịch sử.
+
+## PSS-07 — Kiến trúc đề xuất sau M0
+
+- **Ngày và trạng thái** — 2026-12-03. Đề xuất tại cổng M0.
+- **Phương án xem xét** — Đọc nguồn chuẩn trực tiếp, tham chiếu tường minh qua `AGENTS.md`, liên kết từ vị trí native hoặc tạo bản sao riêng cho từng agent. Dùng catalog/CLI upstream cho discovery và lifecycle hoặc xây công cụ riêng.
+- **Lý do** — Đọc trực tiếp giảm sao chép nhưng phụ thuộc phạm vi scan của client. Tham chiếu dùng được khi có quyền đọc workspace, với chi phí agent phải đọc thêm theo chỉ dẫn. Liên kết có thể giữ một nguồn chỉnh sửa nhưng phụ thuộc symlink, scope và khả năng di chuyển. Bản sao phát sinh nguy cơ lệch nội dung. CLI đã có lệnh lifecycle và lock, còn ghi đè và phục hồi đòi hỏi kiểm soát bổ sung.
+- **Hệ quả** — Dùng root `AGENTS.md` và một nguồn nội dung `.agents/`. Ưu tiên đọc trực tiếp khi có bằng chứng, dùng tham chiếu tường minh làm phương án sẵn có, xét ánh xạ native theo fixture. Giữ discovery và lifecycle ở mức hướng dẫn cùng CLI đã đánh giá. Phương án hiện tại đủ để bắt đầu định nghĩa workspace contract khi được duyệt.
+- **Bằng chứng** — [CLI](reports/M0.1-skills-cli.md), [Find Skills](reports/M0.2-find-skills.md), [Đặc tả](reports/M0.3-M0.4-specifications.md), [Ma trận](reports/M0.5-agent-capability-matrix.md), [Kiến trúc](architecture.md).
+
+## PSS-08 — Phê duyệt thay đổi tài nguyên
+
+- **Ngày và trạng thái** — 2026-12-03. Đề xuất tại cổng M0.
+- **Phương án xem xét** — Xem xác nhận mặc định của CLI là quyền thực hiện, hoặc yêu cầu chấp thuận phạm vi từ người dùng kèm bằng chứng.
+- **Lý do** — Prompt CLI có thể bị bỏ qua và mặc định thay đổi theo phiên bản. Lock lưu nguồn và hash nhưng phạm vi quyền, xung đột và snapshot phục hồi cần chứng cứ riêng.
+- **Hệ quả** — Gắn mỗi quyền ghi với đề xuất cụ thể và trạng thái thực tế. Dùng diff, kiểm kê và snapshot cho thao tác có rủi ro ghi đè. Triển khai cưỡng chế theo các milestone phù hợp.
+- **Bằng chứng** — [CLI](reports/M0.1-skills-cli.md), [Find Skills](reports/M0.2-find-skills.md), [Policy đề xuất](security-model.md).
