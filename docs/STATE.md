@@ -2,12 +2,12 @@
 
 | Trường | Giá trị |
 | --- | --- |
-| Current milestone | M3 |
-| Current task | Skills CLI verification |
-| Approved scope | M3 |
-| Pre-approved next milestones | M4, M5, M6, theo điều kiện của [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) |
+| Current milestone | M4 |
+| Current task | Tích hợp Codex |
+| Approved scope | M4 |
+| Pre-approved next milestones | M5, M6, theo điều kiện của [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) |
 | Status | READY |
-| Next action | Development Schedule bắt đầu Skills CLI verification ở lượt kế tiếp theo [roadmap M3](roadmap.md#m3--skill-lifecycle) |
+| Next action | Xác minh Codex trên fixture và profile cô lập theo [roadmap M4](roadmap.md#m4--multi-agent-integration) |
 | Stop boundary | M6 Release Gate |
 | Git Authorization | Bàn giao governance và thay đổi M3–M6 đã xác minh. Commit và push thông thường lên `main` của `anmeo2204/project-skills-system`. |
 | Last updated | 2026-12-04 (Asia/Ho_Chi_Minh) |
@@ -30,15 +30,19 @@
 
 - Người dùng đã xem xét và chấp nhận kết quả M1 và M2, đồng thời cấp quyền phát triển roadmap còn lại. [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại)
 
+- M3 — Skills CLI verification, Safe Install, Inventory và Source Tracking, Update Check, Safe Update, Remove, Custom Skill Creation, Restore và Rollback. [M3 Closure Report](reports/M3-closure.md)
+
 ## Pending tasks
 
-- Bắt đầu Skills CLI verification, rồi thực hiện các task còn lại của M3 theo thứ tự roadmap. Giữ các điều kiện verification M3 và M4 từ [M0 Closure Report](reports/M0-closure.md#kết-luận--conditional-go).
+- Xác minh Codex, Cursor, Kiro, Antigravity và Paseo theo thứ tự M4. Giữ các điều kiện M4 từ [M0 Closure Report](reports/M0-closure.md#kết-luận--conditional-go).
 
 ## Quyền phát triển và Git
 
 - [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) thay thế quyền phát triển qua đêm trong PSS-09. Điều kiện chuyển milestone, giới hạn Git và thao tác tại M6 Release Gate áp dụng theo [Development Schedule](SCHEDULE.md#quyền-triển-khai-roadmap-còn-lại).
 
 ## Verification evidence
+
+- [M3 Verification](reports/M3-lifecycle-verification.md) xác minh Skills CLI 1.10.0 trên fixture local và well-known cô lập, phát hiện update mở rộng đích và phục hồi lỗi ghi lock. [M3 Closure Report](reports/M3-closure.md) kết luận GO. Mở M4 theo quyền cấp trước tại [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) sau khi đối chiếu toàn bộ tiêu chí PASS.
 
 - Bàn giao PSS-10 ngày 2026-12-04 trên `main`, từ `3ec96e3`. Đối chiếu xác nhận của người dùng với hai Closure Report kết luận `GO`. Kiểm tra task đầu tiên của M3 theo roadmap, cổng chuyển M3–M6, quyền Git, M6 Release Gate, 66 liên kết và anchor nội bộ, phạm vi bốn tệp governance và `git diff --check`. Giữ `pss-run.lock` tại Git common directory trên APFS local và xác nhận lệnh `mkdir` cạnh tranh bị từ chối.
 

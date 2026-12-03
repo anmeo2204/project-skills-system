@@ -14,6 +14,7 @@ my-project/
 Xem [Workspace Contract](docs/workspace.md) để khởi tạo hoặc kiểm tra cấu trúc trong project áp dụng PSS.
 
 - Dùng [Management Skill](.agents/skills/manage-project-skills/SKILL.md) để kiểm kê và đề xuất Skills. Xem [báo cáo mẫu](docs/reports/M2-recommendation-examples.md) để đối chiếu cách đánh giá.
+- Dùng [quy trình vòng đời Skills](docs/skill-lifecycle.md) cho thay đổi cấp project đã được duyệt.
 - Đọc [AGENTS.md](AGENTS.md) để bắt đầu một lượt làm việc.
 - Xem tiến độ và task được phép thực hiện trong [STATE.md](docs/STATE.md). Lượt chạy theo lịch tuân thủ [SCHEDULE.md](docs/SCHEDULE.md).
 - Đọc [yêu cầu](docs/requirements.md), [kiến trúc](docs/architecture.md), [nhật ký quyết định](docs/decisions.md), [mô hình bảo mật](docs/security-model.md) và [roadmap](docs/roadmap.md).
