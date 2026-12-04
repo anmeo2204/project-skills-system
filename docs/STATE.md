@@ -3,46 +3,40 @@
 | Trường | Giá trị |
 | --- | --- |
 | Current milestone | M6 |
-| Current task | M6 Release Gate |
+| Current task | UAT-00 Cross-Milestone Audit — chờ review |
 | Development mode | Direct Agent Development theo [PSS-12](decisions.md#pss-12--direct-agent-development) |
-| Approved scope | M6 |
-| Pre-approved next milestones | Không |
+| Approved scope | UAT-00 audit documentation (không đổi implementation) |
+| Pre-approved next milestones | Không. UAT-01 và phát hành v1.0.0 cần phê duyệt riêng |
 | Status | AWAITING_APPROVAL |
-| Next action | Người dùng xem [M6 Closure Report — CONDITIONAL GO](reports/M6-closure.md) và [Final Project Acceptance Report](reports/FINAL-acceptance.md), rồi quyết định phát hành v1.0.0 hoặc yêu cầu bổ sung. |
-| Stop boundary | M6 Release Gate |
-| Git Authorization | Bàn giao governance và thay đổi M3–M6 đã xác minh. Commit và push thông thường lên `main` của `anmeo2204/project-skills-system`. |
+| Next action | Người dùng xem [UAT-00 Audit](reports/UAT-00-cross-milestone-audit.md), [Traceability Matrix](reports/requirements-traceability-matrix.md) và [Release Gap Register](reports/release-gap-register.md); quyết định xử lý G05/G06 trước khi mở UAT-01. |
+| Stop boundary | Sau UAT-00; không UAT-01 / không v1.0.0 cho đến khi được duyệt |
+| Git Authorization | Commit và push tài liệu/báo cáo UAT-00 lên `main` của `anmeo2204/project-skills-system`. |
 | Last updated | 2026-12-04 (Asia/Ho_Chi_Minh) |
 
 ## Completed tasks
 
-- Bootstrap repository và quy trình bàn giao cho Development Schedule.
-- M0 — Research & Architecture. [M0 Closure](reports/M0-closure.md)
-- M1 — Workspace Foundation. [M1 Closure](reports/M1-closure.md)
-- M2 — Management Skill Core. [M2 Closure](reports/M2-closure.md)
-- M3 — Skill Lifecycle. [M3 Closure](reports/M3-closure.md)
-- M4 — Multi-Agent Integration. [M4 Closure](reports/M4-closure.md) chấp nhận tại `17c214b` với [PSS-14](decisions.md#pss-14--chấp-nhận-m4-conditional-go-và-ngoại-lệ-mở-m5)
-- M5 — Rules & Knowledge. [M5 Closure](reports/M5-closure.md)
-- M6 — Pilot & Release Preparation đến Release Candidate và Final Acceptance Report. [M6 Closure](reports/M6-closure.md) · [Final Acceptance](reports/FINAL-acceptance.md)
+- M0–M6 theo Closure Reports hiện hành. Release Candidate tip `8ce2858`.
+- UAT-00 — Final Cross-Milestone Audit tại baseline `8ce2858`. Kết luận **NOT READY** cho UAT-01 cho đến khi Required Before Release Cursor (G05/G06) được xác minh hoặc chấp nhận limitation tường minh.
 
 ## Pending tasks
 
-- Chờ người dùng tại M6 Release Gate. Phát hành v1.0.0 cần phê duyệt riêng.
-- Tùy chọn: bổ sung Cursor Global Distribution hoặc portability trên máy vật lý thứ hai trước khi phát hành.
+- Review và phê duyệt UAT-00.
+- Quyết định G05 (Cursor Global) và G06 (Cursor Native Discovery) trước UAT-01.
+- UAT-01 và phát hành v1.0.0 — chưa được phép.
 
 ## Quyền phát triển và Git
 
-- [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) · [PSS-11](decisions.md#pss-11--kiểm-thử-runtime-đã-xác-thực) · [PSS-12](decisions.md#pss-12--direct-agent-development) · [PSS-13](decisions.md#pss-13--phương-pháp-nghiệm-thu-m4) · [PSS-14](decisions.md#pss-14--chấp-nhận-m4-conditional-go-và-ngoại-lệ-mở-m5)
-- Không tạo release tag hay phát hành v1.0.0 trong trạng thái hiện tại.
+- Giữ PSS-10 đến PSS-14, Security Policy và `pss-run.lock`.
+- Không phát hành v1.0.0 trong trạng thái hiện tại.
 
 ## Verification evidence
 
-- [Final Acceptance](reports/FINAL-acceptance.md)
-- [M6 Closure](reports/M6-closure.md) · [M6 Verification](reports/M6-verification.md)
-- [Compatibility Backlog](reports/compatibility-backlog.md)
-- [M5 Closure](reports/M5-closure.md) · [M5 Verification](reports/M5-verification.md)
-- Evidence M0–M4 hiện hành
+- [UAT-00 Audit](reports/UAT-00-cross-milestone-audit.md)
+- [Requirements Traceability Matrix](reports/requirements-traceability-matrix.md)
+- [Release Gap Register](reports/release-gap-register.md)
+- Regression: `python3 -B -m unittest discover -s tests -v` → 7/7 OK tại `8ce2858`
+- [M6 Closure](reports/M6-closure.md) · [Final Acceptance](reports/FINAL-acceptance.md) · [Compatibility Backlog](reports/compatibility-backlog.md)
 
 ## Blockers
 
-- Không có blocker vận hành mới. Release Gate đang chờ phê duyệt người dùng.
-- Cursor Global Management Skill Distribution vẫn NOT VERIFIED và được phản ánh trong kết luận `CONDITIONAL GO`.
+- UAT-01 bị chặn bởi kết luận audit: Required Before Release Cursor Global (NOT VERIFIED) và Native Discovery (PARTIAL) chưa được xử lý hoặc chấp nhận tường minh.
