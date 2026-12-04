@@ -6,8 +6,8 @@
 | Current task | Tích hợp Codex |
 | Approved scope | M4 |
 | Pre-approved next milestones | M5, M6, theo điều kiện của [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) |
-| Status | READY |
-| Next action | Tiếp tục các phép đo Codex còn mở trên fixture cô lập theo [M4 Codex verification](reports/M4-codex-verification.md#runtime-smoke-test--unblocked) và [PSS-11](decisions.md#pss-11--kiểm-thử-runtime-đã-xác-thực) |
+| Status | BLOCKED |
+| Next action | Xác lập runtime cô lập đã được cấp quyền, cho phép sandbox native của Codex khởi tạo trong khi vẫn giới hạn ghi của tiến trình cha. Chạy lại probe thực thi và các phép đo còn mở theo [M4 Codex verification](reports/M4-codex-verification.md#nested-discovery-và-kiểm-thử-runtime). |
 | Stop boundary | M6 Release Gate |
 | Git Authorization | Bàn giao governance và thay đổi M3–M6 đã xác minh. Commit và push thông thường lên `main` của `anmeo2204/project-skills-system`. |
 | Last updated | 2026-12-04 (Asia/Ho_Chi_Minh) |
@@ -42,6 +42,8 @@
 
 ## Verification evidence
 
+- [M4 Codex nested discovery và runtime](reports/M4-codex-verification.md#nested-discovery-và-kiểm-thử-runtime) xác minh catalog root/nested/user, marker AGENTS.md và sáu lượt model trên Codex CLI 0.173.0. Phép thử độc lập tái lập lỗi macOS từ chối sandbox lồng nhau trước khi script fixture chạy.
+
 - [M4 Codex verification](reports/M4-codex-verification.md) ghi discovery và đọc tường minh qua App Server của Codex CLI 0.173.0. Profile cô lập ban đầu báo `Not logged in`. [Smoke test theo PSS-11](reports/M4-codex-verification.md#runtime-smoke-test--unblocked) dùng runtime đã đăng nhập qua CLI native trên fixture và xác nhận model invocation. Các phép đo Codex còn mở tiếp tục thuộc M4.
 
 - [M3 Verification](reports/M3-lifecycle-verification.md) xác minh Skills CLI 1.10.0 trên fixture local và well-known cô lập, phát hiện update mở rộng đích và phục hồi lỗi ghi lock. [M3 Closure Report](reports/M3-closure.md) kết luận GO. Mở M4 theo quyền cấp trước tại [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) sau khi đối chiếu toàn bộ tiêu chí PASS.
@@ -63,4 +65,5 @@
 
 ## Blockers
 
+- Sandbox macOS bên ngoài từ chối sandbox native của Codex với mã 71. Cần môi trường cô lập đáp ứng đồng thời giới hạn ghi của runtime và kiểm soát quyền tool theo [PSS-11](decisions.md#pss-11--kiểm-thử-runtime-đã-xác-thực).
 - Blocker xác thực Codex đã được tháo bằng đường chạy native trên fixture theo PSS-11.

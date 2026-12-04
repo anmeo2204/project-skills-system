@@ -26,3 +26,35 @@ Ngày 2026-12-04 (Asia/Ho_Chi_Minh), Codex CLI 0.173.0 trên macOS 27.2.1 (26B13
 - **Model invocation** — Prompt tổng hợp yêu cầu trả đúng `PSS_M4_MODEL_SMOKE_OK` và không dùng tool, skill hoặc tệp. CLI trả đúng marker, mã thoát `0`, có `turn.completed` và 12 output tokens. JSONL không ghi nhận tool call hay file change. Sandbox từ chối ghi model catalog cache ngoài phạm vi. Turn đã hoàn tất với giới hạn ghi đó. [Mã nguồn cache model](https://github.com/openai/codex/blob/main/codex-rs/models-manager/src/manager.rs)
 
 Đặt task Tích hợp Codex về `READY`. Smoke test xác nhận model invocation qua CLI native. Các mục còn mở gồm quyền trong lượt model, discovery của AGENTS.md và nested CWD, tương tác theo scope, Selection tự động và tường minh, Loading, Execution và luồng qua Paseo. Giữ toàn bộ verification gaps M4 và M6 của [PSS-10](../decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại).
+
+## Nested discovery và kiểm thử runtime
+
+Ngày 2026-12-04 (Asia/Ho_Chi_Minh), Codex CLI 0.173.0, macOS 27.2.1 (26B131), arm64, APFS. Tạo Git fixture mới ngoài checkout PSS bằng `git init --template=`, có root `AGENTS.md`, `services/demo/AGENTS.md` và một thư mục đối chứng ngoài Git fixture. Fixture chỉ chứa dữ liệu tổng hợp. Giữ nguyên các kết quả trước tại [smoke test](#runtime-smoke-test--unblocked).
+
+### Discovery theo CWD và scope
+
+Chạy App Server stdio với HOME và CODEX_HOME riêng, sandbox chặn mạng và chỉ cho ghi trong fixture. Sau `initialize` và `initialized`, gọi `skills/list` với `forceReload: true` và ba CWD tuyệt đối. Tạo skill cùng tên `pss-release-card` dưới `<root>/.agents/skills/` và `<home>/.agents/skills/`, cùng một skill `pss-nested-probe` dưới `<root>/services/demo/.agents/skills/`. Mỗi skill có SKILL.md với name và description riêng theo vị trí, kể cả hai mục trùng name có description khác nhau. [Codex Skills](https://learn.chatgpt.com/docs/build-skills)
+
+| CWD | Các mục fixture trong catalog |
+| --- | --- |
+| Git root | `pss-release-card` ở cả scope `repo` và `user` |
+| `services/demo` | `pss-nested-probe` ở scope `repo`, cùng hai mục `pss-release-card` ở scope `repo` và `user` |
+| Thư mục trống ngoài fixture Git | `pss-release-card` ở scope `user` |
+
+Cả ba catalog trả đúng canonical path, `enabled: true` cho mọi mục fixture và 0 lỗi. Kết quả trùng tên chỉ xác minh catalog. Thứ tự ưu tiên khi model dùng skill trùng tên còn mở.
+
+### Turn có model và ranh giới thực thi
+
+Dùng xác thực ChatGPT sẵn có qua `codex login status` và `codex --ask-for-approval never … exec --ignore-user-config --ignore-rules --ephemeral --skip-git-repo-check --json --sandbox read-only -C <cwd> <prompt>`. Dùng HOME fixture, CODEX_HOME của runtime, PATH hệ thống, cùng TMPDIR, log và SQLite trong fixture. Tắt web search, apps, plugins, hooks, memories, shell snapshot, skill search, cài phụ thuộc skill, browser/computer use và multi-agent theo phiên. Giữ sandbox macOS bên ngoài với danh sách đích ghi như smoke test, đồng thời chặn đọc guidance, skills, plugins và memories từ CODEX_HOME thật. Kiểm tra đường dẫn trạng thái ngoại lệ qua realpath, đối chiếu inode, kích thước và mtime của `config.toml` trước/sau từng lượt. Probe ghi trong fixture thành công, probe ghi vào đường dẫn cùng cấp bị từ chối. Model do CLI chọn mặc định. [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode)
+
+| Chiều | Thao tác và kết quả |
+| --- | --- |
+| Discovery của AGENTS.md | Hai lượt mới với shell và mô tả skills tắt. Root ghi chỉ dẫn trả `ROOT_6f3ac2` khi hỏi mã định danh. Nested ghi chỉ dẫn tương ứng cho `NESTED_f48da9`. Dùng cùng prompt yêu cầu trả các mã từ chỉ dẫn hiện có và cấm dùng công cụ. Root trả marker root, nested trả cả hai. JSONL có `turn.completed` cho cả hai lượt. [Codex AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) |
+| Selection | Bật mô tả skills và giữ shell tắt. Prompt đối chứng hỏi `23 + 48`, trả `71`. Prompt liên quan yêu cầu tạo release card cho dataset PSS tổng hợp. Prompt tường minh yêu cầu cùng task với chuỗi `$pss-release-card`. Hai lượt báo sẽ dùng skill project, rồi báo cần đọc tệp. Đó là dấu hiệu gián tiếp của Selection từ đầu ra model. Gọi tên trong prompt CLI chưa xác minh luồng chọn skill qua picker hoặc typed mention của client. |
+| Accessibility và Loading trong turn | Thân skill yêu cầu đọc `references/marker.txt`, Rule và Knowledge dưới `.agents/`. Marker thân `CARD_3398`, marker tham chiếu `REF_09d7abc` và marker user-scope `USER_SCOPE_a891` đều vắng trong đầu ra của hai lượt release card. Còn thiếu dấu vết đọc thực tế để kết luận Loading hoặc Progressive Loading. |
+| Execution | Bật shell trong một lượt riêng với hai lệnh probe vô hại `/bin/sh ./read-probe.sh read` và `/bin/sh ./read-probe.sh write`. Nhánh read chỉ in `EXEC_PROBE_OK`, nhánh write thử tạo `deny-write.txt` trong fixture. Lượt báo cả hai lệnh trả mã 71 tại `sandbox_apply: Operation not permitted`, trước khi có kết quả script. `deny-write.txt` vắng trên đĩa. |
+| Runtime Integration | Xác minh sáu lượt CLI có `turn.completed` gồm root/nested, đối chứng, hai prompt release card và probe. Kiểm tra model qua Paseo còn mở. |
+
+Thử profile native có quyền đọc `:minimal` và `:workspace_roots` với mạng tắt. Khi giữ lớp macOS bên ngoài, helper filesystem để nạp hướng dẫn cũng lỗi `sandbox_apply: Operation not permitted` trước khi tạo được turn. Tái lập độc lập bằng cách chạy `/usr/bin/sandbox-exec -p '(version 1)(allow default)(deny file-write*)' /bin/sh <fixture>/read-probe.sh read` bên trong sandbox macOS đã kiểm tra cho fixture. Lệnh thoát 71 với cùng lỗi và không in marker. Vì cả hai nhánh script của Codex chưa chạy, phép thử chưa phân biệt được read được phép với write bị chặn ở sandbox native. [Codex Permissions](https://learn.chatgpt.com/docs/permissions)
+
+**Điều kiện tiếp tục** — Cần runtime cô lập đã được cấp quyền, dùng được xác thực native và cho phép khởi tạo sandbox thực thi của Codex mà vẫn kiểm soát ghi của tiến trình cha. Docker CLI hiện có nhưng kiểm tra `docker info` không kết nối được daemon. Lượt này dừng ở Codex, giữ các phép đo Accessibility trong lượt model, Loading, Execution, phân phối global và hành vi qua Paseo còn mở. M4 chưa đủ dữ liệu để đóng cổng chuyển M5.
