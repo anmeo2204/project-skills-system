@@ -21,4 +21,8 @@ Xem [Workspace Contract](docs/workspace.md) để khởi tạo hoặc kiểm tra
 - Xem tiến độ và task được phép thực hiện trong [STATE.md](docs/STATE.md). Lượt chạy theo lịch tuân thủ [SCHEDULE.md](docs/SCHEDULE.md).
 - Đọc [yêu cầu](docs/requirements.md), [kiến trúc](docs/architecture.md), [nhật ký quyết định](docs/decisions.md), [mô hình bảo mật](docs/security-model.md) và [roadmap](docs/roadmap.md).
 - UAT-01: [Closure GO](docs/reports/UAT-01-closure.md). Real Project Pilot onboarding PASS; UAT-03/UAT-04 recorded on the pilot project. Báo cáo trước UAT-05C: [Release Readiness Verification](docs/reports/release-readiness-verification.md) và [UAT-05](docs/reports/UAT-05-final-acceptance.md) (CONDITIONAL GO).
-- M0–M6 và các phase UAT áp dụng đã hoàn tất. Technical Acceptance **CONDITIONAL GO**, L1–L9 **ACCEPTED**. G23-HIST đã xử lý trong lịch sử Git reachable. A1 **APPROVED**. A2 Final Acceptance **APPROVED WITH CONDITIONS**. Security Closure còn mở G23-CRED và G23-GHCACHE. Release Authorization **PENDING** và `v1.0.0` chưa phát hành. [Release gates](docs/reports/FINAL-acceptance.md#release-gates) · [A2 Release Candidate Readiness](docs/reports/A2-final-acceptance-release-candidate-readiness.md)
+- M0–M6 và các phase UAT áp dụng đã hoàn tất. Technical Acceptance **CONDITIONAL GO**, L1–L9 **ACCEPTED**. G23-HIST đã xử lý trong lịch sử Git reachable. Hồ sơ A1 và A2 đã được chấp nhận, Final Acceptance **APPROVED WITH CONDITIONS**. Security Closure còn mở G23-CRED và G23-GHCACHE. Release Authorization **PENDING** và `v1.0.0` chưa phát hành. [Release gates](docs/reports/FINAL-acceptance.md#release-gates) · [A3 Release Preflight](docs/reports/FINAL-acceptance.md#a3-release-preflight)
+
+## Giấy phép
+
+PSS sử dụng [MIT License](LICENSE). Tài liệu của bên thứ ba giữ thông báo và giấy phép tương ứng. [License and Portability Audit](docs/reports/license-portability-audit.md)

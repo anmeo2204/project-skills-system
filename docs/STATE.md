@@ -3,14 +3,14 @@
 | Trường | Giá trị |
 | --- | --- |
 | Current milestone | Real Project Pilot / Final Acceptance |
-| Current task | A3 — v1.0.0 Release |
+| Current task | A3 — Release Preflight hoàn tất, chờ Release Authorization |
 | Development mode | Direct Agent Development theo [PSS-12](decisions.md#pss-12--direct-agent-development) |
-| Approved scope | A2 — Ghi quyết định, đồng bộ tài liệu và kiểm tra độ sẵn sàng Release Candidate. |
+| Approved scope | A3 preflight — tài liệu, bản quyền và giấy phép, xác minh release gates và Release Candidate. |
 | Gates | Technical Acceptance **CONDITIONAL GO** (L1–L9 **ACCEPTED**) · G23-HIST reachable history **RESOLVED** · Security Closure **OPEN** (G23-CRED, G23-GHCACHE) · A2 Final Acceptance **APPROVED WITH CONDITIONS** · Release Authorization **PENDING** · `v1.0.0` chưa phát hành. [Release gates](reports/FINAL-acceptance.md#release-gates) |
 | Status | AWAITING_APPROVAL |
-| Next action | Review báo cáo và diff A2. A3 chờ đáp ứng G23-CRED, G23-GHCACHE và Release Authorization riêng. [Kế hoạch A3](reports/A2-final-acceptance-release-candidate-readiness.md#kế-hoạch-a3) |
-| Stop boundary | A2 hoàn tất cục bộ, trước commit, push, tag và publish. |
-| Git Authorization | A1 đã push tại `a537954` và được chấp nhận. Commit/push A2 và Release Authorization cho A3 cần quyền riêng. |
+| Next action | Review diff preflight, bổ sung bằng chứng G23-CRED và xử lý điều kiện G23-GHCACHE. Release Authorization cần quyết định riêng. [A3 Release Preflight](reports/FINAL-acceptance.md#a3-release-preflight) |
+| Stop boundary | A3 preflight hoàn tất cục bộ, trước commit, push, tag và publish. |
+| Git Authorization | A1 (`a537954`) và A2 (`4ee65f3`) đã push và được chấp nhận. Commit/push preflight và Release Authorization cần quyền riêng. |
 | Last updated | 2026-12-04 (Asia/Ho_Chi_Minh) |
 
 ## Completed tasks
@@ -24,13 +24,14 @@
 - G22 current-state docs reconciled; G23 working-tree evidence sanitized.
 - Regression 8/8 PASS; Final Acceptance report updated.
 - A1: documentation reconciliation **APPROVED** tại `a537954`. [PSS-17](decisions.md#pss-17--a2-final-acceptance)
-- A2: ghi Final Acceptance **APPROVED WITH CONDITIONS**, kiểm tra Release Candidate và regression 8/8 PASS. [Báo cáo A2](reports/A2-final-acceptance-release-candidate-readiness.md)
+- A2: hồ sơ **APPROVED** tại `4ee65f3`, giữ Final Acceptance **APPROVED WITH CONDITIONS**. [Báo cáo A2](reports/A2-final-acceptance-release-candidate-readiness.md)
+- A3 preflight: ghi quyết định MIT, xác minh thông tin bản quyền, đối chiếu release gates và chạy regression 8/8 PASS. [PSS-18](decisions.md#pss-18--a3-release-preflight) · [A3 Release Preflight](reports/FINAL-acceptance.md#a3-release-preflight)
 
 ## Pending tasks
 
 - A3: chờ Release Authorization riêng cho `v1.0.0` sau khi đáp ứng hai điều kiện bảo mật.
 - G23-GHCACHE: [yêu cầu GitHub Support đã soạn, chưa gửi](reports/UAT-05C-production-history-remediation.md#6-yêu-cầu-github-support-đã-soạn-chưa-gửi). Cần xác minh purge hoặc ghi nhận chấp nhận tường minh rủi ro tồn dư trước phát hành.
-- G23-CRED: **Mandatory Release Gate**. Cần bằng chứng xác minh độc lập rằng credential đã lộ không còn hợp lệ.
+- G23-CRED: **Mandatory Release Gate**. Cần bằng chứng xác minh độc lập đã sanitize rằng credential đã lộ không còn hợp lệ. Các cải tiến bảo mật khác của golang-core nằm ngoài điều kiện phát hành PSS.
 - Flowly@ACP-V3 — deferred Paseo Ecosystem task.
 - Kiro autonomous real-task via Paseo — NOT VERIFIED.
 

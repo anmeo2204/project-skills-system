@@ -15,6 +15,7 @@
 | PSS-15 | Đang áp dụng | Chấp nhận UAT-00; UAT-01 GO; UAT-02 Entry READY; v1.0.0 AWAITING FINAL ACCEPTANCE tại thời điểm quyết định. Trạng thái phát hành hiện hành ở PSS-17. |
 | PSS-16 | Đã kết thúc (PASS) | ALT-3 Steps 1–4 hoàn tất; G05 RESOLVED; cleanup verified. |
 | PSS-17 | Đang áp dụng | A1 APPROVED, A2 Final Acceptance APPROVED WITH CONDITIONS, Release Authorization PENDING. |
+| PSS-18 | Đang áp dụng | A1/A2 được chấp nhận, PSS dùng MIT License và A3 chỉ được thực hiện preflight. |
 
 Đối với quyết định kiến trúc phát sinh, ghi ngày, trạng thái, phương án được xem xét, lý do, hệ quả và đường dẫn bằng chứng. Nếu thay thế quyết định cũ, liên kết mục kế nhiệm và giữ lịch sử.
 
@@ -105,4 +106,11 @@
 - **Nguồn phê duyệt** — 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp người dùng “PSS — A2 Final Acceptance & Release Candidate Preparation”. A1 **APPROVED** tại `a53795428ea191981ebae7a5bb3ddfc53d3cbd2a`. A2 Final Acceptance **APPROVED WITH CONDITIONS**.
 - **Nghiệm thu kỹ thuật** — Technical Acceptance **CONDITIONAL GO**. M0–M6 và các UAT áp dụng **COMPLETED**, L1–L9 **ACCEPTED**, G21 **CLOSED**. G23-HIST **RESOLVED** trong reachable Git history. Quyết định giữ nguyên lịch sử sau UAT-05C và các kết luận đã chấp nhận.
 - **Điều kiện phát hành** — G23-CRED là **Mandatory Release Gate** và cần bằng chứng xác minh độc lập rằng credential đã lộ không còn hợp lệ. G23-GHCACHE **OPEN** và cần xác minh purge hoặc quyết định riêng của người dùng chấp nhận rủi ro tồn dư trước release. Quyết định chấp nhận rủi ro G23-GHCACHE vẫn đang chờ.
-- **Quyền và điểm dừng** — Release Authorization **PENDING**. A2 được cập nhật tài liệu và kiểm tra Release Candidate cục bộ. A3 chờ đáp ứng hai điều kiện bảo mật và Release Authorization riêng. Commit/push A2 chờ phê duyệt riêng sau review. [Báo cáo A2](reports/A2-final-acceptance-release-candidate-readiness.md)
+- **Quyền và điểm dừng tại A2** — Release Authorization **PENDING**. A2 được cập nhật tài liệu và kiểm tra Release Candidate cục bộ, với quyền commit/push được cấp riêng sau review. Trạng thái sau bàn giao A2 ở [PSS-18](#pss-18--a3-release-preflight). [Báo cáo A2](reports/A2-final-acceptance-release-candidate-readiness.md)
+
+## PSS-18 — A3 Release Preflight
+
+- **Nguồn phê duyệt** — 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp người dùng “PSS — A3 Release Preflight”. A1 và A2 được chấp nhận. Commit A2 đã push lên `main` tại `4ee65f356b813896bd01b41c520e491099705c29` và được giữ nguyên. Final Acceptance giữ **APPROVED WITH CONDITIONS**.
+- **Giấy phép PSS** — Người dùng chọn MIT và xác nhận `Copyright (c) 2026 An Duong` cùng quyền cấp phép PSS theo MIT. Giữ giấy phép và thông báo hiện có của bên thứ ba. [LICENSE](../LICENSE) · [License and Portability Audit](reports/license-portability-audit.md)
+- **Phạm vi và điều kiện phát hành** — Giữ M0–M6, UAT và L1–L9 đã chấp nhận. Phần liên quan golang-core giới hạn ở đối chiếu bằng chứng đã sanitize cho G23-CRED. Các cải tiến bảo mật khác của golang-core nằm ngoài điều kiện phát hành PSS. G23-CRED vẫn cần xác minh độc lập và G23-GHCACHE vẫn cần purge đã xác minh hoặc quyết định riêng chấp nhận rủi ro.
+- **Điểm dừng** — A3 chỉ được làm preflight. Commit, push, tag và publish cần phê duyệt riêng. Release Authorization **PENDING**. [Kết quả preflight](reports/FINAL-acceptance.md#a3-release-preflight)
