@@ -1,6 +1,6 @@
 # Final Project Acceptance Report
 
-**Trạng thái** — Final Acceptance **AWAITING APPROVAL** · Release Authorization **PENDING** · `v1.0.0` chưa phát hành
+**Trạng thái** — A1 **APPROVED** · A2 Final Acceptance **APPROVED WITH CONDITIONS** · Release Authorization **PENDING** · `v1.0.0` chưa phát hành
 
 **Readiness recommendation** — **CONDITIONAL GO** ([UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05B](UAT-05B-history-remediation-preflight.md) · [UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md))  
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)
@@ -14,8 +14,8 @@ PSS đã hoàn tất M0–M6 và các phase UAT áp dụng. L1–L9 đã đượ
 | Cổng | Trạng thái hiện hành |
 | --- | --- |
 | Technical Acceptance | **CONDITIONAL GO** theo UAT-05 và UAT-05C. M0–M6 và UAT hoàn tất, L1–L9 **ACCEPTED**. |
-| Security Closure | G23-HIST **RESOLVED** trong lịch sử Git reachable. G23-CRED **OPEN** trong phiên bảo mật riêng. Đề xuất cổng phát hành bắt buộc, cần xác nhận độc lập rằng credential đã lộ không còn hợp lệ. G23-GHCACHE **OPEN**, yêu cầu GitHub Support đã soạn và chưa gửi. Nếu chưa xác minh purge trước phát hành, cần người dùng chấp nhận tường minh rủi ro tồn dư. [Gap Register](release-gap-register.md#sổ-đăng-ký) |
-| Final Acceptance | **AWAITING APPROVAL**. Người dùng quyết định tại A2. |
+| Security Closure | **OPEN**. G23-HIST **RESOLVED** trong lịch sử Git reachable. G23-CRED **OPEN** và là **Mandatory Release Gate**, cần xác minh độc lập rằng credential đã lộ không còn hợp lệ. G23-GHCACHE **OPEN**, yêu cầu GitHub Support đã soạn và chưa gửi. Cần xác minh purge hoặc quyết định riêng của người dùng chấp nhận rủi ro tồn dư trước phát hành. [Gap Register](release-gap-register.md#sổ-đăng-ký) |
+| Final Acceptance | **APPROVED WITH CONDITIONS** tại A2. Quyết định về rủi ro tồn dư G23-GHCACHE vẫn chờ xử lý riêng. [PSS-17](../decisions.md#pss-17--a2-final-acceptance) |
 | Release Authorization | **PENDING**. Tag và publish cần quyền phát hành riêng. `v1.0.0` chưa phát hành. |
 
 ## Milestone / UAT
@@ -55,15 +55,18 @@ PSS đã hoàn tất M0–M6 và các phase UAT áp dụng. L1–L9 đã đượ
 ## Checklist người duyệt
 
 - [ ] Review [Release Readiness Verification](release-readiness-verification.md)  
+- [x] A1 Documentation Reconciliation được chấp nhận tại `a537954`.
 - [x] L1–L9 accepted  
 - [x] G23-HIST: Option B chọn  
 - [x] Production history rewrite + force-push — thực thi, xác minh PASS  
-- [ ] G23-CRED: xác nhận độc lập credential đã lộ không còn hợp lệ (cổng phát hành bắt buộc được đề xuất).
+- [ ] G23-CRED: xác minh độc lập credential đã lộ không còn hợp lệ (cổng phát hành bắt buộc).
 - [ ] G23-GHCACHE: xác minh purge hoặc ghi nhận người dùng chấp nhận tường minh rủi ro tồn dư trước phát hành. Bản sao bên thứ ba vẫn có thể tồn tại.
-- [ ] Người dùng duyệt Final Acceptance.
+- [x] Người dùng duyệt có điều kiện Final Acceptance tại A2.
 - [ ] Người dùng cấp Release Authorization riêng cho `v1.0.0`.
 
 ## Liên kết
+
+- [A2 Final Acceptance & Release Candidate Readiness](A2-final-acceptance-release-candidate-readiness.md)
 
 - [Release Readiness](release-readiness-verification.md) · [Negative Selection](negative-skill-selection-verification.md) · [License/Portability](license-portability-audit.md)  
 - [G21 Closure](g21-closure.md) · [Gap Register](release-gap-register.md) · [UAT-01 Closure](UAT-01-closure.md)  

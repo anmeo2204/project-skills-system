@@ -12,8 +12,9 @@
 | PSS-10 | Đang áp dụng | Người dùng chấp nhận M1–M2, mở M3 và cấp trước quyền có điều kiện cho M4–M6. Dừng tại M6 Release Gate. |
 | PSS-11 | Đang áp dụng | Cho phép kiểm thử runtime đã xác thực trên workspace cô lập tại M4 và M6. |
 | PSS-14 | Đang áp dụng | Người dùng chấp nhận M4 Closure `CONDITIONAL GO` tại `17c214b` và phê duyệt ngoại lệ chuyển M5. |
-| PSS-15 | Đang áp dụng | Chấp nhận UAT-00; UAT-01 GO; UAT-02 Entry READY; v1.0.0 AWAITING FINAL ACCEPTANCE. |
+| PSS-15 | Đang áp dụng | Chấp nhận UAT-00; UAT-01 GO; UAT-02 Entry READY; v1.0.0 AWAITING FINAL ACCEPTANCE tại thời điểm quyết định. Trạng thái phát hành hiện hành ở PSS-17. |
 | PSS-16 | Đã kết thúc (PASS) | ALT-3 Steps 1–4 hoàn tất; G05 RESOLVED; cleanup verified. |
+| PSS-17 | Đang áp dụng | A1 APPROVED, A2 Final Acceptance APPROVED WITH CONDITIONS, Release Authorization PENDING. |
 
 Đối với quyết định kiến trúc phát sinh, ghi ngày, trạng thái, phương án được xem xét, lý do, hệ quả và đường dẫn bằng chứng. Nếu thay thế quyết định cũ, liên kết mục kế nhiệm và giữ lịch sử.
 
@@ -98,3 +99,10 @@
 - **Cổng từng bước** — Step 1 preflight + exact change plan → dừng phê duyệt trước khi ghi. Step 2 verification chỉ sau duyệt plan. Step 3 cleanup chỉ sau duyệt danh sách gỡ. Step 4 UAT-01 final quality sau cleanup.
 - **Giới hạn ghi** — Không ghi đè skill hiện có. Không tạo project-local cùng tên. Chỉ gỡ tài nguyên do lượt thử tạo. Không Adapter/Wrapper. Không tự miễn Acceptance Criteria. Không phát hành v1.0.0.
 - **Kết thúc** — 2026-12-04: Step 2 PASS, Step 3 Cleanup PASS, Step 4 Final Quality PASS. G05 **RESOLVED**. Xem [UAT-01 Closure](reports/UAT-01-closure.md).
+
+## PSS-17 — A2 Final Acceptance
+
+- **Nguồn phê duyệt** — 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp người dùng “PSS — A2 Final Acceptance & Release Candidate Preparation”. A1 **APPROVED** tại `a53795428ea191981ebae7a5bb3ddfc53d3cbd2a`. A2 Final Acceptance **APPROVED WITH CONDITIONS**.
+- **Nghiệm thu kỹ thuật** — Technical Acceptance **CONDITIONAL GO**. M0–M6 và các UAT áp dụng **COMPLETED**, L1–L9 **ACCEPTED**, G21 **CLOSED**. G23-HIST **RESOLVED** trong reachable Git history. Quyết định giữ nguyên lịch sử sau UAT-05C và các kết luận đã chấp nhận.
+- **Điều kiện phát hành** — G23-CRED là **Mandatory Release Gate** và cần bằng chứng xác minh độc lập rằng credential đã lộ không còn hợp lệ. G23-GHCACHE **OPEN** và cần xác minh purge hoặc quyết định riêng của người dùng chấp nhận rủi ro tồn dư trước release. Quyết định chấp nhận rủi ro G23-GHCACHE vẫn đang chờ.
+- **Quyền và điểm dừng** — Release Authorization **PENDING**. A2 được cập nhật tài liệu và kiểm tra Release Candidate cục bộ. A3 chờ đáp ứng hai điều kiện bảo mật và Release Authorization riêng. Commit/push A2 chờ phê duyệt riêng sau review. [Báo cáo A2](reports/A2-final-acceptance-release-candidate-readiness.md)

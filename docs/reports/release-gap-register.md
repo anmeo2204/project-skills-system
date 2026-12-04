@@ -32,7 +32,7 @@ Cập nhật sau [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05
 | G15 | Lifecycle smoke + isolation | **RESOLVED** | |
 | G16 | architecture.md | **RESOLVED** | |
 | G17–G18 | Lịch sử matrix; stack markers | **ACCEPTED LIMITATION** (L9) | — |
-| G19 | v1.0.0 chưa phát hành | RELEASE BLOCKER (governance) | Final Acceptance và Release Authorization riêng đều chờ người dùng duyệt |
+| G19 | v1.0.0 chưa phát hành | RELEASE BLOCKER (governance) | A2 Final Acceptance **APPROVED WITH CONDITIONS**. Release Authorization riêng **PENDING**. [PSS-17](../decisions.md#pss-17--a2-final-acceptance) |
 | G20 | Regression | **RESOLVED** | 8/8 PASS (reconfirmed release-readiness) |
 | G21 | Paseo / Kiro ACP Discovery trên `.agents` | **CLOSED** | Production remains V2+`--trust-tools`; see closure matrix |
 | G21.1 | Migrate plan V3 + Flowly | CONDITIONAL GO (plan) | |
@@ -43,8 +43,8 @@ Cập nhật sau [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05
 | G22 | Stale current-state UAT wording | **RESOLVED** | Current docs reconciled in release-readiness package |
 | G23 | Evidence sanitization (working tree) | **RESOLVED** | Tracked evidence sanitized. Production history remediation recorded under G23-HIST. |
 | G23-HIST | Historical evidence in prior commits (repo PUBLIC) | **REACHABLE HISTORY RESOLVED** | Option B executed: `main` `8a8b8b6`→`1000244`, tree identical, 12/12 safety gates PASS, 0 sensitive reachable blobs. Third-party copies may persist. [UAT-05C](UAT-05C-production-history-remediation.md) |
-| G23-CRED | Pilot dev seed credential exposed in public history | **OPEN** | Separate security session. Proposed mandatory release gate requires independent confirmation that the exposed credential is invalid. |
-| G23-GHCACHE | GitHub cache / unreachable-object cleanup | **OPEN** | Support request drafted and **NOT SUBMITTED**. If purge remains unverified before release, the user must explicitly accept the residual risk. [UAT-05C](UAT-05C-production-history-remediation.md#6-yêu-cầu-github-support-đã-soạn-chưa-gửi) |
+| G23-CRED | Pilot dev seed credential exposed in public history | **OPEN** · **REQUIRED BEFORE RELEASE** | Mandatory Release Gate approved at A2. Independent verification must show that the exposed credential is invalid. |
+| G23-GHCACHE | GitHub cache / unreachable-object cleanup | **OPEN** · **RELEASE BLOCKER** | Support request drafted and **NOT SUBMITTED**. Release requires verified purge or a separate explicit user decision accepting the residual risk. [UAT-05C](UAT-05C-production-history-remediation.md#6-yêu-cầu-github-support-đã-soạn-chưa-gửi) |
 
 ## Cổng
 
@@ -56,5 +56,5 @@ Cập nhật sau [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05
 | UAT-05 Final Acceptance report | **CONDITIONAL GO** — [report](UAT-05-final-acceptance.md) |
 | Technical Acceptance | **CONDITIONAL GO** · L1–L9 **ACCEPTED** |
 | Security Closure | **OPEN** · G23-CRED và G23-GHCACHE |
-| Final Acceptance | **AWAITING APPROVAL** |
+| Final Acceptance | **APPROVED WITH CONDITIONS** at A2 |
 | Release Authorization | **PENDING** · `v1.0.0` chưa phát hành. [Release gates](FINAL-acceptance.md#release-gates) |
