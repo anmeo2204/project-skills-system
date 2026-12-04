@@ -10,6 +10,7 @@
 | PSS-06 | Đã xác định | Người dùng duyệt từng milestone, có thể cấp trước với điều kiện. Mọi thay đổi tài nguyên chỉ thực hiện khi thuộc phạm vi đã duyệt. Commit, push và release có quyền riêng. M0.7 thiết kế cách biểu diễn và kiểm chứng phê duyệt. |
 | PSS-09 | Đã kết thúc | Quyền phát triển qua đêm cho M1–M2. Giữ lịch sử phê duyệt, cổng chuyển M1 và điểm dừng M2. |
 | PSS-10 | Đang áp dụng | Người dùng chấp nhận M1–M2, mở M3 và cấp trước quyền có điều kiện cho M4–M6. Dừng tại M6 Release Gate. |
+| PSS-11 | Đang áp dụng | Cho phép kiểm thử runtime đã xác thực trên workspace cô lập tại M4 và M6. |
 
 Đối với quyết định kiến trúc phát sinh, ghi ngày, trạng thái, phương án được xem xét, lý do, hệ quả và đường dẫn bằng chứng. Nếu thay thế quyết định cũ, liên kết mục kế nhiệm và giữ lịch sử.
 
@@ -52,3 +53,9 @@
 - **Kiểm soát an toàn** — Duy trì [mô hình bảo mật](security-model.md) và `pss-run.lock`. Chỉ ghi trong repository và fixture thuộc phạm vi được cấp. Cấm thay đổi môi trường hoặc cấu hình global, production projects, production profiles, credentials, authentication hay cấu hình Paseo chính. Cấm vượt quyền sandbox hay security controls, tự cấp thêm quyền hoặc bỏ qua lỗi để tiếp tục roadmap.
 - **Quyền Git** — Người dùng cấp riêng quyền commit và push thông thường lên `main` của `anmeo2204/project-skills-system` cho bàn giao governance và mọi thay đổi M3–M6 đã xác minh. Cấm force push, reset hoặc viết lại lịch sử, merge hoặc xóa branch, release hoặc tạo release tag, thay đổi repository khác và commit secrets, credentials hoặc dữ liệu nhạy cảm. Nếu push thất bại hoặc remote có thay đổi ngoài dự kiến, dừng và báo cáo.
 - **Bàn giao và điểm dừng** — Phiên phê duyệt chỉ cập nhật governance và đặt [STATE.md](STATE.md) ở `READY` với Skills CLI verification. Khi kết thúc phần M6 được phép, lập M6 Closure Report và Final Project Acceptance Report, tổng hợp evidence, limitations và unresolved risks, chuẩn bị Release Candidate, ghi state `AWAITING_APPROVAL`, commit và push kết quả. Dừng tại M6 Release Gate trước phát hành v1.0.0.
+
+## PSS-11 — Kiểm thử runtime đã xác thực
+
+- **Nguồn phê duyệt** — Người dùng cấp quyền ngày 2026-12-04 (Asia/Ho_Chi_Minh) trong thông điệp “PSS — M4 Runtime Verification Unblock”.
+- **Phạm vi** — Tại M4 và M6, cho phép phiên thử riêng trên fixture cô lập qua cơ chế chính thức của Codex, Cursor, Kiro, Antigravity và Paseo. Phiên có thể dùng xác thực đã có trong runtime và gọi model hoặc truy cập mạng ở mức bài kiểm thử yêu cầu. Ưu tiên native runtime hoặc phiên Paseo trên fixture. Cô lập profile vẫn áp dụng khi thử phân phối, cài đặt hoặc gỡ bỏ có thể ảnh hưởng profile đang dùng.
+- **Giới hạn** — Áp dụng [kiểm soát runtime](security-model.md#kiểm-tra-runtime-đã-xác-thực-tại-m4-và-m6) và [Development Schedule](SCHEDULE.md#kiểm-thử-runtime-tại-m4-và-m6). Quyền này bổ sung ngoại lệ có phạm vi cho việc dùng xác thực sẵn có và để runtime tự ghi trạng thái thông thường. Giữ nguyên thẩm quyền Git, điều kiện tự chuyển milestone theo PSS-10, tiêu chí nghiệm thu, toàn bộ verification gaps và điểm dừng M6 Release Gate.

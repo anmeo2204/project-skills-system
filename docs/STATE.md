@@ -6,8 +6,8 @@
 | Current task | Tích hợp Codex |
 | Approved scope | M4 |
 | Pre-approved next milestones | M5, M6, theo điều kiện của [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) |
-| Status | BLOCKED |
-| Next action | Khi có profile Codex thử nghiệm cô lập được cấp quyền chạy model, tiếp tục các phép đo còn mở trong [M4 Codex verification](reports/M4-codex-verification.md) |
+| Status | READY |
+| Next action | Tiếp tục các phép đo Codex còn mở trên fixture cô lập theo [M4 Codex verification](reports/M4-codex-verification.md#runtime-smoke-test--unblocked) và [PSS-11](decisions.md#pss-11--kiểm-thử-runtime-đã-xác-thực) |
 | Stop boundary | M6 Release Gate |
 | Git Authorization | Bàn giao governance và thay đổi M3–M6 đã xác minh. Commit và push thông thường lên `main` của `anmeo2204/project-skills-system`. |
 | Last updated | 2026-12-04 (Asia/Ho_Chi_Minh) |
@@ -42,7 +42,7 @@
 
 ## Verification evidence
 
-- [M4 Codex verification](reports/M4-codex-verification.md) ghi discovery và đọc tường minh qua App Server của Codex CLI 0.173.0. Profile cô lập báo `Not logged in`; phần kiểm chứng qua lượt model đang bị chặn.
+- [M4 Codex verification](reports/M4-codex-verification.md) ghi discovery và đọc tường minh qua App Server của Codex CLI 0.173.0. Profile cô lập ban đầu báo `Not logged in`. [Smoke test theo PSS-11](reports/M4-codex-verification.md#runtime-smoke-test--unblocked) dùng runtime đã đăng nhập qua CLI native trên fixture và xác nhận model invocation. Các phép đo Codex còn mở tiếp tục thuộc M4.
 
 - [M3 Verification](reports/M3-lifecycle-verification.md) xác minh Skills CLI 1.10.0 trên fixture local và well-known cô lập, phát hiện update mở rộng đích và phục hồi lỗi ghi lock. [M3 Closure Report](reports/M3-closure.md) kết luận GO. Mở M4 theo quyền cấp trước tại [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) sau khi đối chiếu toàn bộ tiêu chí PASS.
 
@@ -63,4 +63,4 @@
 
 ## Blockers
 
-- M4 Codex thiếu profile thử nghiệm cô lập đã được cấp quyền chạy model. Cần profile đó để tiếp tục selection, loading, execution và các phép đo runtime còn lại.
+- Blocker xác thực Codex đã được tháo bằng đường chạy native trên fixture theo PSS-11.

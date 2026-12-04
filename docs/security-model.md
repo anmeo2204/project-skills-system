@@ -39,3 +39,11 @@ M0.7 cần xác định cách thể hiện quyền đã cấp, mô hình tin c�
 - **Phục hồi** — Ghi snapshot gồm nội dung, quyền tệp, symlink và lockfile có liên quan. Khi chạy lỗi hoặc dở dang, dừng các ghi tiếp theo, giữ khóa khi xác minh phạm vi và dùng snapshot để phục hồi phần đã được duyệt. Nếu phát hiện thay đổi mới của người dùng, giữ lại bằng chứng và yêu cầu xử lý xung đột trước khi ghi đè. Kiểm lại hash, liên kết và các đích đã tạo. `skills install` có thể tái tạo từ lock khi nguồn còn truy cập được, nên snapshot vẫn cần cho nội dung local có trước. [M0.1](reports/M0.1-skills-cli.md)
 
 Kiểm tra thiết kế theo các trường hợp update đổi revision sau khi duyệt, add ghi đĩa xong nhưng ghi lock thất bại, remove khi còn consumer, và restore gặp local edit. Kết quả mong đợi lần lượt là xin duyệt lại, dùng snapshot và đối chiếu đĩa/lock, giữ canonical, và dừng để xử lý xung đột. Đây là tiêu chí cần chạy ở M3.
+
+## Kiểm tra runtime đã xác thực tại M4 và M6
+
+[PSS-11](decisions.md#pss-11--kiểm-thử-runtime-đã-xác-thực) cho phép dùng runtime đã đăng nhập qua cơ chế chính thức trong một phiên riêng trên fixture cô lập. Dùng cấu hình theo phiên nếu cần, giữ các sandbox và kiểm soát bảo mật hiện hành, cấp mạng và quyền ghi tối thiểu cho task. Chỉ dùng Skills và tài nguyên đã review.
+
+- Để runtime tự xác thực. Không đọc, sao chép, xuất, chỉnh sửa trực tiếp credentials hoặc đổi trạng thái đăng nhập. Không đổi cấu hình global, production profiles hoặc Paseo Daemon chính. Không cài external Skills vào môi trường thật.
+- Giới hạn mọi ghi của bài kiểm thử trong fixture và các đích trạng thái thông thường của runtime được phép. Xác minh ranh giới trước khi chạy. Ghi cách đối chiếu cấu hình production trước và sau mà không trích credentials hay nội dung nhạy cảm.
+- Kiểm tra login qua tín hiệu chính thức của runtime. Ghi bằng chứng model invocation riêng với thông tin phiên bản, môi trường, quyền hiệu lực, kết quả và giới hạn. Dừng nếu lựa chọn khả dụng cần sửa authentication, thay đổi production hoặc hạ kiểm soát bảo mật.

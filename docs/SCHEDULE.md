@@ -38,3 +38,9 @@ Mỗi report ghi objectives, scope, tasks, deliverables, acceptance criteria, ve
 ## Chạy lại Bootstrap
 
 Nếu Closure Report và bộ tài liệu đã có, đối chiếu mục Bootstrap trong Completed tasks và giữ nguyên state kể cả khi milestone hoặc task đã tiến triển. Nếu Bootstrap còn thiếu, lấy khóa, kiểm kê những phần hiện có và chỉ bổ sung phần thiếu. Khi tài liệu hiện có mâu thuẫn với trạng thái bàn giao, ghi blocker để người dùng xử lý thay vì reset hoặc ghi đè state.
+
+## Kiểm thử runtime tại M4 và M6
+
+Áp dụng [PSS-11](decisions.md#pss-11--kiểm-thử-runtime-đã-xác-thực) dưới quyền phát triển hiện hành của PSS-10. Trước mỗi phiên kiểm thử, xác minh workspace fixture, phiên tách biệt, xác thực native, cấu hình theo phiên, sandbox, đích ghi và quyền mạng theo [mô hình bảo mật](security-model.md#kiểm-tra-runtime-đã-xác-thực-tại-m4-và-m6). Giữ `pss-run.lock` khi cập nhật repository và evidence.
+
+Chạy smoke test tối thiểu để xác nhận model invocation khi cần xác minh đường chạy. Ghi kết quả và giới hạn của phép thử riêng với bằng chứng nghiệm thu. Nếu tháo được blocker, đặt task hiện tại về `READY`. Nếu thiếu cơ chế đáp ứng ranh giới an toàn, ghi nguyên nhân và giữ `BLOCKED`. Tiếp tục áp dụng các cổng tự chuyển milestone, toàn bộ verification gaps và M6 Release Gate tại PSS-10.
