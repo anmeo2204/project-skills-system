@@ -3,12 +3,12 @@
 | Trường | Giá trị |
 | --- | --- |
 | Current milestone | M4 |
-| Current task | Tích hợp Kiro |
+| Current task | Xem xét M4 Closure và các gap Discovery/Distribution |
 | Development mode | Direct Agent Development theo [PSS-12](decisions.md#pss-12--direct-agent-development) |
 | Approved scope | M4 |
 | Pre-approved next milestones | M5, M6, theo điều kiện của [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) |
 | Status | AWAITING_APPROVAL |
-| Next action | Người dùng xem [M4 Closure Report — CONDITIONAL GO](reports/M4-closure.md) và đăng nhập Kiro V3 trong profile thử nghiệm riêng để tiếp tục xác minh. |
+| Next action | Người dùng xem [M4 Closure Report — CONDITIONAL GO](reports/M4-closure.md) cập nhật sau xác minh Kiro và quyết định về các gap Cursor global, Discovery và Picker còn mở. |
 | Stop boundary | M6 Release Gate |
 | Git Authorization | Bàn giao governance và thay đổi M3–M6 đã xác minh. Commit và push thông thường lên `main` của `anmeo2204/project-skills-system`. |
 | Last updated | 2026-12-04 (Asia/Ho_Chi_Minh) |
@@ -35,7 +35,7 @@
 
 ## Pending tasks
 
-- Hoàn tất Kiro native và Paseo, các gap catalog/picker/global theo từng bề mặt, Global Management Skill Distribution, Cross-Agent Regression và M4 Closure Report. Giữ các điều kiện M4 từ [M0 Closure Report](reports/M0-closure.md#kết-luận--conditional-go).
+- Xử lý Cursor global và các gap catalog/picker theo từng bề mặt. Giữ các điều kiện M4 từ [M0 Closure Report](reports/M0-closure.md#kết-luận--conditional-go).
 
 ## Quyền phát triển và Git
 
@@ -44,6 +44,8 @@
 - [PSS-13](decisions.md#pss-13--phương-pháp-nghiệm-thu-m4) ghi phê duyệt phương pháp kiểm thử chức năng M4 và cách xử lý khác biệt Native/Paseo.
 
 ## Verification evidence
+
+- [Kiro V3 sau đăng nhập](reports/M4-functional-verification.md#kiro-v3--xác-minh-sau-đăng-nhập-profile-thử-nghiệm) xác minh nạp qua symlink, thẻ ngắn và đầy đủ, user-scope Management Skill và Paseo generic ACP. CWD nested thiếu catalog skill, dùng Git root với scope service tường minh. Cross-agent regression đã có kết quả từ cả bốn Provider.
 
 - [M4 Closure Report](reports/M4-closure.md) kết luận CONDITIONAL GO và ghi Capability Matrix. Kiro V3 trực tiếp hoàn thành đối chứng và thấy mục fixture trong catalog nhưng còn vướng cách ly nguồn discovery. Antigravity CLI hoàn thành kiểm kê Management Skill tại đích global thứ hai. Cổng M4 → M5 chưa đạt.
 
@@ -74,7 +76,7 @@
 
 ## Blockers
 
-- Kiro CLI 3.8.1: lượt Direct Native V3 có model invocation nhưng catalog còn thấy tài nguyên ngoài fixture. Phép thử workflow với ranh giới đọc chặt hơn dừng trước turn. ACP V3 từng yêu cầu đăng nhập, ACP V2 từng yêu cầu lock trong thư mục session production. Tiếp tục bằng profile V3 thử nghiệm đã xác thực theo PSS-11.
+- Kiro CLI 3.8.1 V3 đã tháo blocker xác thực trong profile thử nghiệm. Discovery còn giới hạn với CWD nested. Workflow đã xác minh dùng Git root và trỏ tường minh tới AGENTS.md của service.
 - Cursor global: dừng phép thử sau khi tool trace ghi nhận glob ngoài fixture. Chưa có evidence Management Skill được nạp từ đích thử. Xác minh giới hạn đọc và liệt kê trước lượt global tiếp theo.
 - Lỗi sandbox lồng nhau của Codex đã được lưu làm diagnostic. Đường native dùng binary canonical và đường Paseo với quyền đọc đã hoàn thành workflow mục tiêu theo PSS-13.
 - Blocker xác thực Codex đã được tháo bằng đường chạy native trên fixture theo PSS-11.

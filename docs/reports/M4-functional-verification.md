@@ -78,6 +78,28 @@ Qua provider generic ACP của test daemon 0.18.1, dùng cùng command `agy acp`
 
 ## Điểm dừng M4
 
+Các mục dưới đây ghi trạng thái tại checkpoint `a5c11b3`. Kết quả sau đăng nhập nằm trong [evidence Kiro V3](#kiro-v3--xác-minh-sau-đăng-nhập-profile-thử-nghiệm).
+
 - Cross-agent regression có ba đường native và ba đường Paseo tạo được thẻ theo scope đã thử. Kiro chưa có lượt model. Các bề mặt Desktop và các mục catalog, picker hoặc global chưa đo vẫn cần được phản ánh ở cổng M4.
 - Để tiếp tục Kiro, cần một phiên V3 đã xác thực trong profile thử nghiệm, dùng đúng bản fixture có symlink và preset `read-workspace`. Kiểm tra đầu tiên bằng prompt đối chứng `23 + 48 bằng bao nhiêu?` và xác nhận có lượt model hoàn tất. Sau đó mới chạy ca workflow, xác minh đường dẫn đọc và đối chiếu qua Paseo. Việc đăng nhập nếu cần do người dùng thực hiện trong profile thử nghiệm.
-- M4 đang `BLOCKED` tại Kiro Integration. Chưa đủ evidence để lập Closure Report kết luận nghiệm thu hoặc mở M5.
+- Tại checkpoint này, M4 được ghi `BLOCKED` tại Kiro Integration. Cổng M5 chưa đạt.
+
+## Kiro V3 — Xác minh sau đăng nhập profile thử nghiệm
+
+Ngày 2026-12-04 (Asia/Ho_Chi_Minh), Kiro CLI 3.8.1 V3, macOS 27.2.1 arm64, APFS. Người dùng hoàn thành đăng nhập native trong profile từ runbook. `whoami` báo đã đăng nhập khi dùng HOME và KIRO_HOME thử nghiệm. Dùng lại đúng Git fixture và symlink `.kiro/skills -> ../.agents/skills`. Kiểm tra `realpath` trước và sau. Dùng lệnh `kiro-cli chat --agent-engine v3 --no-interactive --output-format stream-json --trust-tools=`. Giữ policy `read-workspace` và deny ghi, shell, MCP, web, subagent, mạng của tool. Lượt đầu thấy catalog, nhưng `disclose_context` cần permission và dừng trước nạp, nên model đọc tường minh qua symlink để hoàn thành thẻ ngắn. Bổ sung rule `skill` và `context` với match chỉ cho hai skill đã review trong policy profile thử nghiệm, giữ các deny. [Kiro permissions](https://kiro.dev/docs/cli/chat/permissions/)
+
+| Ca | Evidence |
+| --- | --- |
+| Thẻ ngắn tại Git root | `available_commands_update` khai báo `pss-release-card` với origin `workspace` và đúng root. Trace `Loaded skill: pss-release-card` ghi nguồn `.kiro/skills/pss-release-card`. Đích canonical là `.agents/skills/pss-release-card`. Rule và Knowledge được đọc, reference vắng trong các lượt đọc, kết quả `RC\|demo\|HOLD\|scope=root`. |
+| CWD nested trực tiếp | Catalog tại `services/demo/` không có `pss-release-card`. Agent đọc được `AGENTS.md` nested nhưng không hoàn thành thẻ. Hành vi này giới hạn cách mở phiên trực tiếp từ thư mục service trên bản đã thử. |
+| Thẻ đầy đủ từ Git root | Gửi `/pss-release-card` ở đầu input và yêu cầu làm thẻ cho `services/demo` với AGENTS.md của service. Trace nạp skill qua symlink, đọc AGENTS.md nested, Rule, Knowledge và reference, trả `RC\|demo\|HOLD\|scope=demo\|VR-4827`. Đây là cách dùng đã xác minh cho task thuộc scope service. |
+
+### Global Management Skill Distribution
+
+Copy đúng Management Skill của PSS vào `$KIRO_HOME/skills/manage-project-skills` của profile thử nghiệm và đối chiếu byte với nguồn. Git fixture riêng có release-card skill và symlink thử nghiệm, không có Management Skill cục bộ. Cho phép đọc đúng workspace và đúng gói Management Skill. Catalog trả `origin: user` cho `manage-project-skills`, trace `Loaded skill` ghi đúng đích user, và workflow chỉ đọc kiểm kê đúng `pss-release-card` cùng coverage. Kiro mô tả hai đường dẫn project là bản sao giống nhau. Kiểm tra `realpath` xác nhận đây là hai đường dẫn tới cùng tệp qua symlink. Dùng đối chiếu filesystem làm evidence topology. Khôi phục policy thử nghiệm trước đó và chuyển bản cài thử global vào thư mục evidence sau khi đo.
+
+### Paseo Runtime Compatibility
+
+Dùng daemon Paseo 0.18.1 riêng qua Unix socket trong fixture và provider generic ACP gọi `kiro-cli acp --agent-engine v3` với HOME và KIRO_HOME đã xác thực. Relay, daemon MCP, MCP injection, client terminal và client file write đều tắt. Provider báo ACP initialize thành công. Chạy ở Git root, provider mode `vibe` (Default), yêu cầu thẻ đầy đủ áp dụng `services/demo/AGENTS.md`. Trace nạp skill ghi đúng đường dẫn `.kiro/skills`, có đọc chỉ dẫn service, Rule, Knowledge và reference. Lượt trả `RC|demo|HOLD|scope=demo|VR-4827`, về idle với 0 yêu cầu permission chờ xử lý. Fixture giữ nguyên và daemon thử nghiệm đã dừng. Evidence áp dụng cho đường generic ACP này.
+
+Cross-agent regression đã có kết quả đúng từ cả bốn Provider qua đường native và Paseo tương ứng đã xác minh. Kiro dùng CWD root và xác định scope service theo đường dẫn. Kết quả này giữ giới hạn nested CWD và không chứng minh symlink là lựa chọn kiến trúc chính thức. [Trạng thái cổng M4](M4-closure.md#đối-chiếu-acceptance-gate)
