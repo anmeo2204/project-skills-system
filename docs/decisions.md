@@ -65,3 +65,9 @@
 - **Nguồn phê duyệt** — Ngày 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp “PSS — Direct Development Continuation”. Xác minh Paseo 0.12.0 báo `PSS - Development Runner` ở trạng thái `paused`. Checkout sạch, `HEAD`, `origin/main` và GitHub `refs/heads/main` cùng ở `83cd83f` khi bàn giao.
 - **Vận hành** — Phiên trực tiếp tiếp tục từ M4 Codex Integration theo [STATE.md](STATE.md), giữ evidence M0–M4 đã xác minh. Checkpoint theo tiến độ công việc, độc lập với lịch và giới hạn thời gian của lượt Schedule. Dùng [quy trình hiện hành](SCHEDULE.md) cho khóa ghi, evidence và cổng nghiệm thu.
 - **Phạm vi và quyền** — Giữ PSS-10 và PSS-11 cho M4–M6, mô hình bảo mật, khóa `pss-run.lock` và quyền commit/push thông thường lên `main`. Tiếp tục qua các task đủ điều kiện. M6 Release Gate giữ `AWAITING_APPROVAL` và phát hành v1.0.0 cần quyền riêng.
+
+## PSS-13 — Phương pháp nghiệm thu M4
+
+- **Nguồn phê duyệt** — Người dùng duyệt cả ba quyết định trong [M4 Verification Scope Review](reports/M4-verification-scope-review.md) qua thông điệp “PSS — M4 Verification Scope Approval”. Baseline triển khai `c1be7d6`.
+- **Phương pháp** — Dùng Functional Workflow Tests để đo Execution. Runtime Diagnostic Tests hỗ trợ phân loại lỗi khi cần. Ưu tiên Paseo khi đã xác minh quyền native hiệu lực. Dùng phiên native trực tiếp để thu evidence chức năng khi Paseo chưa đủ điều kiện. Ghi kết quả Native Runtime Compatibility và Paseo Runtime Compatibility riêng.
+- **Phạm vi** — Dựng fixture và ca thử dùng chung, tái sử dụng evidence hợp lệ. Kiro symlink là phương án thử trong fixture. Giữ PSS-10, PSS-11, PSS-12, mô hình bảo mật, khóa ghi, thẩm quyền Git, cổng nghiệm thu và M6 Release Gate. Phê duyệt này áp dụng cho việc triển khai phương pháp kiểm thử M4.

@@ -1,6 +1,6 @@
 # M4 — Đề xuất điều chỉnh phương pháp nghiệm thu
 
-**Trạng thái đề xuất** — Chờ người dùng duyệt. Baseline `4b5f193`, M4 Codex Integration đang `BLOCKED`. Báo cáo này ghi phương pháp dự kiến. Các lượt kiểm thử mới và cổng nghiệm thu vẫn theo [STATE.md](../STATE.md), [PSS-10 và PSS-11](../decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) và [quy trình Development Schedule](../SCHEDULE.md#quyền-triển-khai-roadmap-còn-lại).
+**Phê duyệt** — Người dùng duyệt cả ba quyết định theo [PSS-13](../decisions.md#pss-13--phương-pháp-nghiệm-thu-m4). Baseline của lượt review là `4b5f193`. Trạng thái và evidence triển khai theo [STATE.md](../STATE.md). Điều kiện kiểm thử và chuyển milestone vẫn theo [PSS-10 và PSS-11](../decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) và [quy trình Development Schedule](../SCHEDULE.md#quyền-triển-khai-roadmap-còn-lại).
 
 ## Ranh giới nghiệm thu
 
@@ -39,10 +39,10 @@ Thử Global Management Skill Distribution riêng với Management Skill thực 
 - **Kiro** — Mở Kiro CLI hoặc IDE trên fixture với quyền đọc hoặc phê duyệt từng thao tác đọc. Thử ánh xạ `.kiro/skills` tới nguồn canonical `.agents/skills` trong fixture và xác minh symlink cùng đích thật. Qua Paseo, `kiro-cli acp` là ứng viên cần preflight harness và quyền hiệu lực. [Kiro CLI reference](https://kiro.dev/docs/cli/reference/cli-commands/) · [Kiro permissions](https://kiro.dev/docs/cli/chat/permissions/)
 - **Antigravity** — Mở phiên native với quyền đọc hoặc phê duyệt từng thao tác đọc, ghi riêng đích global của CLI `agy`. Chỉ chạy qua Paseo khi daemon thực tế có mode phù hợp và approval hiệu lực. CLI Paseo local báo 0.12.0 khi review. Release notes ghi hỗ trợ chọn mode và duyệt tool cho Antigravity ở 0.17.1, nên quyền của đường Paseo hiện tại còn cần xác minh. [Paseo releases](https://github.com/getpaseo/paseo/releases)
 
-## Quyết định cần duyệt
+## Quyết định đã duyệt
 
 1. Dùng kết quả workflow tạo thẻ làm bằng chứng Execution cho task M4 này và giữ các probe runtime như công cụ chẩn đoán.
 2. Cho phép dùng phiên native thu evidence chức năng khi Paseo chưa đáp ứng điều kiện, với phần Paseo vẫn mở và được phản ánh ở Closure Report.
 3. Sau khi duyệt, dựng fixture, kiểm tra preflight từng Provider và chỉ bàn giao người dùng mở phiên khi cần thao tác trực tiếp. Giữ nguyên cổng M4 → M5, Security Policy và PSS-11.
 
-Chưa chạy bộ test đề xuất. Báo cáo này chưa gán thêm kết quả PASS.
+Kết quả thực tế được ghi trong [báo cáo triển khai workflow M4](M4-functional-verification.md).
