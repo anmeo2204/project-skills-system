@@ -2,7 +2,7 @@
 
 **READY cho onboarding, chờ phê duyệt.** Preflight chỉ đọc. UAT-02, UAT-03 và UAT-04 được gộp thành Real Project Pilot, với phê duyệt riêng trước mỗi thay đổi tài nguyên. Pilot sẽ đo trải nghiệm onboarding, khả năng bảo toàn tài nguyên AI, Management Skill, Skill Discovery, progressive loading và bàn giao công việc giữa Codex và Cursor.
 
-> Cập nhật sau preflight. Onboarding đã hoàn tất và đang chờ duyệt Global Management Skill dùng chung tại `~/.agents/skills/`. Kế hoạch project-scope ở dưới là đề xuất lịch sử. [Kết quả onboarding và kế hoạch global](real-project-pilot-onboarding.md)
+> Cập nhật sau preflight. Onboarding PASS trên `938dcab` (baseline `05bbcc6`). Global Management Skill đã được duyệt, cài tại `~/.agents/skills/manage-project-skills/` và xác minh shared path. Kế hoạch project-scope ở dưới là đề xuất lịch sử. [Onboarding](real-project-pilot-onboarding.md) · [Installation Report](global-management-skill-installation.md)
 
 ## Phase A — Đánh giá project
 

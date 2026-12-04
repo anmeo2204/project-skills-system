@@ -1,0 +1,58 @@
+{
+  "project-a": {
+    "cwd": "/private/tmp/pss-global-mgmt-verify.hxwJX3/project-a",
+    "manage_project_skills_count": 1,
+    "paths": [
+      "/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md"
+    ],
+    "scopes": [
+      "user"
+    ],
+    "enabled": [
+      true
+    ],
+    "total_skills": 36,
+    "repo_scope_mps": [],
+    "user_scope_mps": [
+      {
+        "name": "manage-project-skills",
+        "description": "Analyze a project's needs and existing skills, then find, evaluate, and recommend skills for confirmed workflow gaps. Use when asked to review skill coverage or suggest a skill for a project.",
+        "path": "/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md",
+        "scope": "user",
+        "enabled": true,
+        "pluginId": null
+      }
+    ],
+    "expected_path": "/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md",
+    "pass_single_user_canonical": true,
+    "errors": []
+  },
+  "project-b": {
+    "cwd": "/private/tmp/pss-global-mgmt-verify.hxwJX3/project-b",
+    "manage_project_skills_count": 1,
+    "paths": [
+      "/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md"
+    ],
+    "scopes": [
+      "user"
+    ],
+    "enabled": [
+      true
+    ],
+    "total_skills": 36,
+    "repo_scope_mps": [],
+    "user_scope_mps": [
+      {
+        "name": "manage-project-skills",
+        "description": "Analyze a project's needs and existing skills, then find, evaluate, and recommend skills for confirmed workflow gaps. Use when asked to review skill coverage or suggest a skill for a project.",
+        "path": "/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md",
+        "scope": "user",
+        "enabled": true,
+        "pluginId": null
+      }
+    ],
+    "expected_path": "/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md",
+    "pass_single_user_canonical": true,
+    "errors": []
+  }
+}

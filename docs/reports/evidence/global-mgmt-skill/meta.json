@@ -1,0 +1,11 @@
+{
+  "run_dir": "/private/tmp/pss-global-mgmt-verify.hxwJX3",
+  "canonical_skill": "/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md",
+  "source_rev": "18aaeedccf886e58c6dc28aa4981629f75b7311b",
+  "cursor_binary": "/Users/anmeo2204/.local/share/cursor-agent/versions/2026.12.02-8b70b6c/cursor-agent",
+  "cursor_version": "2026.12.02-8b70b6c",
+  "codex_version": "codex-cli 0.173.0",
+  "pss_head_at_start": "8dd071b96cf29a93e130d39b93184771744a51d6",
+  "golang_core_onboarding": "938dcab39f97b619083ce90e1e1cdabf38a6fd53",
+  "golang_core_baseline_pre_onboarding": "05bbcc651f967cc71596286f2135124b7c920850"
+}

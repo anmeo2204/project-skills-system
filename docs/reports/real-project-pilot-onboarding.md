@@ -1,17 +1,19 @@
 # Real Project Pilot Onboarding — golang-core
 
-**Onboarding PASS · AWAITING APPROVAL cho Global Management Skill.** Người dùng chấp nhận preflight tại `be526c1` với CONDITIONAL GO và duyệt tạo đúng ba vị trí workspace. Không chạy UAT-03, UAT-04 hoặc phát hành. [Preflight](real-project-pilot-preflight.md)
+**Onboarding PASS · Global Management Skill APPROVED và đã cài.** Người dùng chấp nhận Workspace Onboarding và duyệt shared global install. Không chạy UAT-03, UAT-04 hoặc phát hành trong lượt onboarding. [Preflight](real-project-pilot-preflight.md) · [Installation Report](global-management-skill-installation.md)
 
 ## Git baseline verification
 
 | Mục | Bằng chứng |
 | --- | --- |
 | Canonical project root và Git common directory | `pwd -P` và `git rev-parse --show-toplevel` cùng trả checkout `golang-core` đã kiểm tra trong preflight. Absolute Git dir và common dir trùng nhau tại `<canonical-project-root>/.git`. `git worktree list --porcelain` liệt kê một worktree, gắn với `refs/heads/master`. Bản công khai dùng đường dẫn tương đối với checkout. |
-| Branch, local HEAD và tracking ref | `master`, `HEAD` và `refs/remotes/origin/master` tại `05bbcc651f967cc71596286f2135124b7c920850`. |
-| Remote HEAD | `git ls-remote --symref origin HEAD refs/heads/master` trả `HEAD → refs/heads/master` và cùng SHA `05bbcc651f967cc71596286f2135124b7c920850` cho cả hai. |
-| Cùng checkout | Hai lần kiểm tra dùng cùng canonical root. Reflog của checkout ghi trực tiếp từ `6a800b4` sang `05bbcc6` bằng commit thêm roadmap lúc 12:37:41 ngày 2026-12-04 (+07:00), rồi tracking ref cập nhật bằng push lúc 12:37:52. Ref trước đó là `895cb76`. `git rev-list --count 895cb76..6a800b4` trả 142, khớp độ ahead lúc preflight. |
-| Revision dùng cho pilot | Chọn `05bbcc6`. Parent trực tiếp là `6a800b40e704fd5d46b493b5c1cfb1537f9f2d77`. Diff chỉ thêm `docs/CMS-ROADMAP.md`. Admin tree `746df182ca4c1cf7ddea1b12d7b4489b1312291d` và Backend tree `742681576d6ef6e8c308e876c7024b7421805dbf` giống nhau ở cả hai revision. |
-| Working tree | Sạch trước onboarding. Sau onboarding, `git status --porcelain --untracked-files=all` chỉ trả `?? AGENTS.md`. Hai thư mục mới rỗng được xác minh trực tiếp. HEAD và tracked diff không đổi. |
+| Baseline trước onboarding | `05bbcc651f967cc71596286f2135124b7c920850` — revision dùng khi tạo workspace và đo preservation/idempotency. |
+| Onboarding commit đã đồng bộ | `938dcab39f97b619083ce90e1e1cdabf38a6fd53` — *Add AGENTS.md with project working guidelines*. Parent là `05bbcc6`. Diff chỉ thêm `AGENTS.md`. |
+| Branch, local HEAD và tracking ref | `master`, `HEAD` và `refs/remotes/origin/master` tại `938dcab` sau khi người dùng commit onboarding. |
+| Remote HEAD | `git ls-remote --symref origin HEAD refs/heads/master` trả `HEAD → refs/heads/master` và cùng SHA `938dcab` cho cả hai. |
+| Cùng checkout | Hai lần kiểm tra dùng cùng canonical root. Reflog của checkout ghi từ `6a800b4` sang `05bbcc6` (roadmap), rồi sang `938dcab` (AGENTS.md). |
+| Working tree khi onboarding đo | Trước commit người dùng: `git status --porcelain --untracked-files=all` chỉ trả `?? AGENTS.md`; hai thư mục mới rỗng được xác minh trực tiếp. Sau `938dcab`: working tree sạch. |
+| Thư mục rỗng không được Git track | `.agents/rules/` và `.agents/knowledge/` tồn tại trên đĩa, 0 file, mode `0755`. Git không track thư mục rỗng và không có placeholder. Có thể tái tạo bằng `tools/workspace.py initialize`. Không tạo thêm placeholder trên golang-core. |
 
 ## Workspace onboarding và inventory
 
@@ -43,9 +45,11 @@ Dùng `tools/workspace.py` và `templates/AGENTS.md` có nội dung trùng basel
 
 **Idempotency PASS.** `inspect → initialize → inspect → initialize → inspect` hoàn tất với cả năm mục `present` ở lần kiểm tra cuối. Lần initialize thứ hai không tạo gì. Checksum, mode, inode và mtime của ba mục mới giữ nguyên. SHA-256 của root `AGENTS.md` là `022971ecc4b7250a83d62f1248d95ab72d00442afa48098a4c6a57ad87cc7cd6`. Nếu rollback onboarding được duyệt, chỉ gỡ file mới khi hash vẫn khớp và gỡ hai thư mục nếu vẫn rỗng.
 
-## Global Management Skill — kế hoạch chờ duyệt
+## Global Management Skill — kế hoạch đã duyệt
 
-**Đích duy nhất** là `~/.agents/skills/manage-project-skills/`. PSS repo tiếp tục giữ bản tác giả. `golang-core` chỉ tiêu thụ bản global sau khi được duyệt.
+**Đã phê duyệt và thực hiện.** Báo cáo cài đặt, capability matrix và evidence native nằm tại [global-management-skill-installation.md](global-management-skill-installation.md). Bản cài tại `~/.agents/skills/manage-project-skills/` được giữ lại cho Real Project Pilot.
+
+**Đích duy nhất** là `~/.agents/skills/manage-project-skills/`. PSS repo tiếp tục giữ bản tác giả. `golang-core` chỉ tiêu thụ bản global.
 
 | Provider | Discovery evidence |
 | --- | --- |
@@ -72,4 +76,4 @@ Nguồn cài pin ở PSS commit `18aaeedccf886e58c6dc28aa4981629f75b7311b`, thư
 2. Với `total_pages > 0`, navigation và page label tiếp tục dùng số trang từ API. Previous bị chặn ở trang đầu, Next bị chặn từ trang cuối, hai nút vẫn bị chặn khi loading. Response rỗng do trang hiện tại vượt phạm vi và tổng số trang vẫn dương phải giữ Previous để quay lại.
 3. Giữ hành vi reset về trang 1 khi đổi search/status. Phạm vi là `UsersList.tsx` và test trong `users.test.tsx`, giữ nguyên API, locale, dependency và database. Case regression phải đi qua route `/users` với mock fetch hiện có. Chạy focused Vitest và các Admin fast gates theo Test Policy sau khi được duyệt.
 
-**Điểm dừng.** Onboarding đã xác minh. Chờ phê duyệt shared global installation và phép thử. Lượt này không cài skill, không ghi global, không thực hiện UAT-03/UAT-04 và không ghi Git vào golang-core.
+**Điểm dừng.** Onboarding PASS. Global Management Skill đã cài và xác minh shared path. Dừng trước UAT-03 Skill Management và UAT-04 Development Task. Không ghi Git vào golang-core trong lượt cài global.
