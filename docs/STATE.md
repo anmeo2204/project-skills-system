@@ -7,8 +7,8 @@
 | Development mode | Direct Agent Development theo [PSS-12](decisions.md#pss-12--direct-agent-development) |
 | Approved scope | M4 |
 | Pre-approved next milestones | M5, M6, theo điều kiện của [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) |
-| Status | BLOCKED |
-| Next action | Xác minh một lượt model qua Kiro V3 trong profile thử nghiệm đã xác thực. Sau đó chạy workflow đọc-only, kiểm tra symlink và đối chiếu qua Paseo theo [checkpoint M4](reports/M4-functional-verification.md#điểm-dừng-m4). |
+| Status | AWAITING_APPROVAL |
+| Next action | Người dùng xem [M4 Closure Report — CONDITIONAL GO](reports/M4-closure.md) và đăng nhập Kiro V3 trong profile thử nghiệm riêng để tiếp tục xác minh. |
 | Stop boundary | M6 Release Gate |
 | Git Authorization | Bàn giao governance và thay đổi M3–M6 đã xác minh. Commit và push thông thường lên `main` của `anmeo2204/project-skills-system`. |
 | Last updated | 2026-12-04 (Asia/Ho_Chi_Minh) |
@@ -45,6 +45,8 @@
 
 ## Verification evidence
 
+- [M4 Closure Report](reports/M4-closure.md) kết luận CONDITIONAL GO và ghi Capability Matrix. Kiro V3 trực tiếp hoàn thành đối chứng và thấy mục fixture trong catalog nhưng còn vướng cách ly nguồn discovery. Antigravity CLI hoàn thành kiểm kê Management Skill tại đích global thứ hai. Cổng M4 → M5 chưa đạt.
+
 - [Shared Workflow M4](reports/M4-functional-verification.md) xác minh task thẻ phát hành qua Codex, Cursor và Antigravity native và qua Paseo 0.18.1. Codex có evidence input skill có cấu trúc và Management Skill user scope. Antigravity CLI có evidence hai đích global. Các gap và lỗi Kiro được ghi theo từng bề mặt.
 
 - [M4 Codex kiểm tra runtime trực tiếp](reports/M4-codex-verification.md#kiểm-tra-runtime-trực-tiếp) đo sandbox helper native của Codex CLI 0.173.0 trên fixture cô lập và chưa xác thực. Đọc marker thành công, tạo file bị từ chối, đối chiếu file vắng trên đĩa. Còn chờ lượt model trong môi trường đủ điều kiện PSS-11.
@@ -72,7 +74,7 @@
 
 ## Blockers
 
-- Kiro CLI 3.8.1: ACP V3 khởi tạo được phiên nhưng từ chối gửi prompt vì cần đăng nhập. ACP V2 đòi tạo lock trong thư mục session production dùng chung. Tiếp tục bằng profile V3 thử nghiệm đã xác thực theo PSS-11.
+- Kiro CLI 3.8.1: lượt Direct Native V3 có model invocation nhưng catalog còn thấy tài nguyên ngoài fixture. Phép thử workflow với ranh giới đọc chặt hơn dừng trước turn. ACP V3 từng yêu cầu đăng nhập, ACP V2 từng yêu cầu lock trong thư mục session production. Tiếp tục bằng profile V3 thử nghiệm đã xác thực theo PSS-11.
 - Cursor global: dừng phép thử sau khi tool trace ghi nhận glob ngoài fixture. Chưa có evidence Management Skill được nạp từ đích thử. Xác minh giới hạn đọc và liệt kê trước lượt global tiếp theo.
 - Lỗi sandbox lồng nhau của Codex đã được lưu làm diagnostic. Đường native dùng binary canonical và đường Paseo với quyền đọc đã hoàn thành workflow mục tiêu theo PSS-13.
 - Blocker xác thực Codex đã được tháo bằng đường chạy native trên fixture theo PSS-11.
