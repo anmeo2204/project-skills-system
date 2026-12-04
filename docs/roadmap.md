@@ -1,5 +1,7 @@
 # Roadmap PSS
 
+**Đã đóng tại A5.** M0–M6, các UAT áp dụng và A1–A5 đã hoàn tất. Giữ nguyên kết luận nghiệm thu của từng giai đoạn. Từ đây công việc được tiếp nhận theo [Maintenance Policy](maintenance.md). [Final Closure Report](reports/A5-final-closure.md)
+
 Mỗi milestone kết thúc bằng Closure Report theo [quy trình Development Schedule](SCHEDULE.md). Các mục evidence dưới đây mô tả bằng chứng cần thu thập. Kết luận GO, CONDITIONAL GO hoặc NO-GO chỉ được gán khi đối chiếu kết quả với tiêu chí nghiệm thu. [STATE.md](STATE.md) ghi phạm vi hiện hành.
 
 ## M0 — Research & Architecture

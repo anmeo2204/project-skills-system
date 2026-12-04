@@ -102,7 +102,7 @@ Release: [PSS v1.0.0](https://github.com/anmeo2204/project-skills-system/release
 
 ### Sau khi phát hành
 
-A4 (cập nhật Global Management Skill): đã chuẩn bị, chưa thay đổi global. [Kế hoạch A4](A4-global-management-skill-update-plan.md). A5 (đóng dự án, Maintenance Mode) chưa bắt đầu. Thay đổi môi trường global cần phê duyệt riêng.
+A4 đã hoàn tất theo PSS-21. A5 đóng roadmap phát triển và chuyển PSS sang `MAINTENANCE_MODE`. [Kết quả A4](A4-global-management-skill-update.md) · [Final Closure Report](A5-final-closure.md)
 
 ## Liên kết
 

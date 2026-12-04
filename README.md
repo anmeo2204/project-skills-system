@@ -2,6 +2,8 @@
 
 PSS thiết kế một AI Workspace dùng chung cho Codex, Cursor, Kiro và Antigravity. Tài nguyên thuộc project được quản lý tại `.agents/`. Mỗi agent tiếp cận tài nguyên qua cơ chế native đã được xác minh cho agent đó. Paseo là một lựa chọn điều phối quá trình phát triển PSS.
 
+**PSS v1.0.0** đã phát hành và dự án đang ở **Maintenance Mode**. [Quick Start](docs/user-guide.md#quick-start) · [Maintenance Policy](docs/maintenance.md) · [Final Closure Report](docs/reports/A5-final-closure.md)
+
 ```text
 my-project/
 ├── AGENTS.md

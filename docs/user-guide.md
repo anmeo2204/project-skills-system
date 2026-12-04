@@ -2,13 +2,36 @@
 
 PSS giúp một project dùng chung Skills, Rules và Knowledge dưới `.agents/`, với `AGENTS.md` làm điểm vào. Không phụ thuộc một stack hay một agent cụ thể.
 
+## Quick Start
+
+Chuẩn bị Git và Python 3. Node.js và `npx` chỉ cần khi dùng Skills CLI. Từ thư mục chứa các project, lấy bộ công cụ tại tag đã phát hành:
+
+```sh
+git clone --branch v1.0.0 --single-branch https://github.com/anmeo2204/project-skills-system.git
+pss_tool="$(pwd -P)/project-skills-system/tools/workspace.py"
+```
+
 ## Cài nhanh trên project mới
 
 ```sh
-python3 /path/to/project-skills-system/tools/workspace.py initialize /path/to/project
+git init my-project
+project_root="$(cd my-project && pwd -P)"
+python3 "$pss_tool" initialize "$project_root"
+python3 "$pss_tool" inspect "$project_root"
 ```
 
-Công cụ tạo `AGENTS.md` từ mẫu nếu chưa có và các thư mục `.agents/skills|rules|knowledge`. Nội dung hiện có được giữ nguyên.
+Lần `inspect` cuối phải báo `present` cho cả năm mục. Công cụ tạo `AGENTS.md` từ mẫu nếu chưa có và chuẩn bị `.agents/` với ba thư mục Skills, Rules và Knowledge.
+
+## Áp dụng trên project đã tồn tại
+
+Mở Git root, xem `git status --short` và đọc `AGENTS.md`, `.agents/` hiện có. Giữ riêng thay đổi đang làm để dễ review. Chạy `inspect` trước bước ghi:
+
+```sh
+project_root="$(pwd -P)"
+python3 "$pss_tool" inspect "$project_root"
+```
+
+Nếu có `conflict` hoặc `blocked`, xử lý đường dẫn xung đột trước khi tiếp tục. Khi đã duyệt phạm vi, chạy `python3 "$pss_tool" initialize "$project_root"` để bổ sung phần thiếu. Đọc lại `AGENTS.md`, kiểm tra bằng `inspect` và review `git status --short` cùng diff trước khi bàn giao.
 
 ## Thêm Rule hoặc Knowledge
 
@@ -31,17 +54,27 @@ Chi tiết định dạng: [Rules & Knowledge](rules-knowledge.md).
 
 ## Skills
 
-- Đề xuất skill: dùng [Management Skill](../.agents/skills/manage-project-skills/SKILL.md).
-- Lifecycle đã duyệt: [Skill Lifecycle](skill-lifecycle.md) với Skills CLI đã đánh giá.
+- Dùng [Management Skill](../.agents/skills/manage-project-skills/SKILL.md) để kiểm kê và đề xuất skill theo khoảng trống thực tế. Có thể dùng bản global đã xác minh hoặc cài bản cấp project theo [Provider setup](provider-setup.md#bước-chung-cho-mọi-provider).
+- Từ Git root của project, kiểm kê bằng `npx skills@1.10.0 list --json`. Để cài, chọn nguồn đã review và revision đã ghim, rồi chạy lệnh cài theo [Skill Lifecycle](skill-lifecycle.md#thao-tác) sau khi được duyệt. Cập nhật, gỡ và phục hồi theo cùng quy trình. Sau mỗi thay đổi, đối chiếu nội dung canonical, ánh xạ và lockfile nếu có.
 - Giữ một nguồn nội dung dưới `.agents/skills/`. Không nhân bản skill chỉ để đạt tương thích agent.
 - Nếu skill cài từ ngoài có tệp license ở root repo upstream mà Skills CLI không tự sao chép, lưu nguyên văn tại `.agents/licenses/<skill-name>.LICENSE` (tùy chọn, tạo khi cần) và đính kèm tệp này khi phân phối skill độc lập. Xem [Skill Lifecycle](skill-lifecycle.md).
 
 ## Làm việc với agent
 
-1. Mở project tại Git root khi có thể. Với Kiro, dùng Git root rồi chỉ rõ `AGENTS.md` của service nếu làm việc ở thư mục con.
-2. Để agent đọc `AGENTS.md`, rồi Skills/Rules/Knowledge theo nhu cầu.
-3. Ưu tiên nạp dần: metadata trước, thân tài nguyên khi task cần.
-4. Chi tiết theo Codex, Cursor, Kiro, Antigravity: [provider-setup.md](provider-setup.md).
+1. Mở Git root bằng Codex, Cursor Agent, Kiro CLI hoặc Antigravity CLI. Với Kiro, dùng Git root cả khi làm việc ở service con và chỉ rõ `AGENTS.md` của service.
+2. Giao task cho agent bắt đầu bằng `AGENTS.md`. Với task thử, yêu cầu agent cho biết skill nào phù hợp và đường dẫn nguồn của skill. Nạp metadata trước, đọc thân tài nguyên khi task cần.
+3. Nếu agent thiếu skill, đối chiếu đường dẫn và cách xác minh trong hướng dẫn cho [Codex](provider-setup.md#codex), [Cursor](provider-setup.md#cursor), [Kiro](provider-setup.md#kiro) hoặc [Antigravity](provider-setup.md#antigravity).
+
+### Direct Agent trong Paseo
+
+Từ Git root, dùng phiên trực tiếp với provider đã cấu hình. Ví dụ bên dưới giao việc kiểm kê chỉ đọc qua CLI Paseo với Codex:
+
+```sh
+paseo run --cwd "$(pwd -P)" --provider codex \
+  'Đọc AGENTS.md, kiểm kê Skills phù hợp với project và báo cáo. Chỉ đọc.'
+```
+
+Khi giao việc ghi, nêu rõ phạm vi, cách xác minh và điểm dừng. Các lượt bảo trì PSS phải theo [Maintenance Policy](maintenance.md). Với giới hạn discovery của Kiro qua Paseo production, dùng Kiro native nếu cần xác minh discovery. [G21 Closure](reports/g21-closure.md)
 
 ## Gỡ và di chuyển
 
@@ -50,7 +83,7 @@ Chi tiết định dạng: [Rules & Knowledge](rules-knowledge.md).
 
 ## Giới hạn đã biết
 
-Xem [Compatibility Backlog](reports/compatibility-backlog.md).
+Xem [L1–L9 đã được chấp nhận](reports/UAT-05-final-acceptance.md#6-limitation-đã-được-user-chấp-nhận-l1l9) và [Compatibility Backlog](reports/compatibility-backlog.md).
 
 - Cursor **Native Discovery** (G06): PASS — catalog session cho project `.agents/skills/` (không gộp Desktop/Picker).
 - Cursor **Global** Management Skill (G05): PASS qua ALT-3 controlled verification tại `~/.cursor/skills/` với runtime đã auth; isolated `HOME` không tách macOS Keychain ([auth analysis](reports/UAT-01-g05-auth-analysis.md)).

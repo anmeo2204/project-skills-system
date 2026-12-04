@@ -18,7 +18,8 @@
 | PSS-18 | Đã thay thế một phần bởi PSS-19 | A1/A2 được chấp nhận, PSS dùng MIT License và A3 chỉ được thực hiện preflight. |
 | PSS-19 | Đang áp dụng | Chấp nhận Release Candidate, giữ MIT. G23-CRED và G23-GHCACHE chuyển thành OPEN / DEFERRED SECURITY RISKS, không còn chặn phát hành. A3 preflight; release cần quyền riêng. |
 | PSS-20 | Đang áp dụng | Release Authorization cho `v1.0.0` được cấp. Phát hành tại `b5b0c70`. Chuẩn bị A4, chưa đổi global. |
-| PSS-21 | Đang áp dụng | Phê duyệt A4 theo kế hoạch mặc định. Global Management Skill được cập nhật lên `v1.0.0`, bốn provider PASS. |
+| PSS-21 | Đã kết thúc (PASS) | Global Management Skill được cập nhật lên `v1.0.0`, bốn provider PASS. |
+| PSS-22 | Đang áp dụng | A5 Final Project Closure. Roadmap đóng, chuyển sang MAINTENANCE_MODE. |
 
 Đối với quyết định kiến trúc phát sinh, ghi ngày, trạng thái, phương án được xem xét, lý do, hệ quả và đường dẫn bằng chứng. Nếu thay thế quyết định cũ, liên kết mục kế nhiệm và giữ lịch sử.
 
@@ -140,3 +141,9 @@
 - **Nguồn phê duyệt** — 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp người dùng “Theo đề xuất và push nhé” trả lời [kế hoạch A4](reports/A4-global-management-skill-update-plan.md).
 - **Phạm vi được duyệt** — Ghi hai tệp trong `~/.agents/skills/manage-project-skills/`, tạo `~/.pss-a4-backup/`, cập nhật bằng stage và `mv`, chạy bốn phiên native discovery chỉ đọc, rollback nếu kiểm nội dung hoặc phạm vi thất bại, và push kết quả. Không đổi skill khác, cấu hình provider hay Paseo.
 - **Kết quả** — PASS, không rollback. [Báo cáo A4](reports/A4-global-management-skill-update.md).
+
+## PSS-22 — A5 Final Project Closure
+
+- **Nguồn phê duyệt** — 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp người dùng “PSS — A5 Final Project Closure”. Người dùng chấp nhận A3 và A4 tại `4e3ae062d491e6226a715db07e9eade3c3dc3a17`, duyệt tài liệu A5 và cấp quyền commit/push thường lên `main`.
+- **Kết thúc phát triển** — M0–M6, các UAT áp dụng và A1–A5 đóng. [STATE](STATE.md) chuyển sang `MAINTENANCE_MODE`, kết thúc các lượt phát triển tự động. Các lượt bảo trì cần phạm vi rõ ràng do người dùng duyệt. [Maintenance Policy](maintenance.md)
+- **Kế thừa nghiệm thu** — Giữ L1–L9, G21 CLOSED, G23-HIST RESOLVED trong reachable Git history, và G23-CRED/G23-GHCACHE OPEN / DEFERRED SECURITY RISKS theo PSS-19. Giữ tag và release `v1.0.0`, bản global theo A4 và backup A4. [Final Closure Report](reports/A5-final-closure.md)

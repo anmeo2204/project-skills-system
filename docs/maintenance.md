@@ -1,0 +1,27 @@
+# Maintenance Policy
+
+PSS đã đóng roadmap phát triển tại A5. `MAINTENANCE_MODE` dừng các lượt phát triển tự động. Mỗi lượt bảo trì bắt đầu từ yêu cầu có phạm vi được người dùng duyệt, kiểm tra baseline và lấy khóa theo quy trình hiện hành. [STATE](STATE.md) · [Quy trình khóa](SCHEDULE.md#đầu-lượt-và-quyền-ghi)
+
+## Khi nào cập nhật PSS
+
+- Cập nhật khi có regression tái lập được, thay đổi upstream làm hỏng một workflow đã hỗ trợ, phát hiện bảo mật ảnh hưởng PSS, hoặc hướng dẫn đã lỗi thời và dẫn đến thao tác sai.
+- Đối chiếu phiên bản đã phát hành và phạm vi nghiệm thu trước khi lập task. Giữ L1–L9 và các rủi ro deferred theo quyết định hiện hành. Thay đổi phạm vi hỗ trợ hoặc mở lại một mục đã chấp nhận cần quyết định riêng. [Final Closure Report](reports/A5-final-closure.md)
+
+## Khi nào cập nhật Management Skill
+
+- Cập nhật nguồn canonical khi quy trình review, cài đặt, license hoặc discovery đã xác minh thay đổi và ảnh hưởng hướng dẫn thực tế. Kiểm tra diff và thử trên fixture trước.
+- Việc phân phối global cần phê duyệt riêng. Ghim nguồn đã duyệt, sao lưu ngoài đường dẫn discovery, so hash và tệp ngoài phạm vi, rồi xác minh native discovery trong phiên mới trên từng provider bị ảnh hưởng. Khôi phục từ backup nếu kiểm tra nội dung hoặc phạm vi thất bại. [Kế hoạch A4](reports/A4-global-management-skill-update-plan.md)
+
+## Đánh giá Skill mới
+
+Kiểm kê skill hiện có, xác định khoảng trống và dùng Management Skill tra ứng viên. Review tĩnh nguồn, publisher, revision, license, scripts, quyền và side effects. Thử bản nguồn đã ghim trong fixture cô lập, ghi diff và cách phục hồi rồi trình duyệt trước khi cài, cập nhật hoặc gỡ trong project. [Quy trình review](../.agents/skills/manage-project-skills/references/discovery-review.md) · [Skill Lifecycle](skill-lifecycle.md)
+
+## Regression và security findings
+
+- Với regression, ghi phiên bản, môi trường, hành vi kỳ vọng và bằng chứng tối thiểu đã sanitize. Tái lập trong fixture, xác định phạm vi ảnh hưởng, kiểm lại ca lỗi cùng regression suite trước khi bàn giao bản sửa.
+- Với phát hiện bảo mật, dừng thao tác có khả năng làm lộ thêm dữ liệu, báo riêng cho người dùng hoặc chủ hệ thống và tách bằng chứng nhạy cảm khỏi tài liệu công khai. Chỉ ghi trạng thái xử lý sau khi có bằng chứng xác minh. G23-CRED và G23-GHCACHE tiếp tục ở trạng thái deferred theo PSS-19. [Mô hình bảo mật](security-model.md) · [PSS-19](decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred)
+
+## Versioning và phát hành
+
+- Dùng `MAJOR.MINOR.PATCH`: PATCH cho bản sửa tương thích, MINOR cho thay đổi tương thích mở rộng khả năng, và MAJOR cho thay đổi phá vỡ tương thích. Thay đổi tài liệu được kiểm tra và bàn giao theo phạm vi duyệt, có thể gom vào bản phát hành sau.
+- Trước release, chốt SHA trên remote, soát release notes và license, chạy regression, kiểm liên kết và quét dữ liệu nhạy cảm. Chỉ tạo annotated tag mới và publish khi có Release Authorization riêng. Sau đó đối chiếu peeled SHA, release, source archive và smoke test từ archive. Giữ nguyên mọi tag đã phát hành. [Quy trình phát hành A3](reports/A2-final-acceptance-release-candidate-readiness.md#kế-hoạch-a3)

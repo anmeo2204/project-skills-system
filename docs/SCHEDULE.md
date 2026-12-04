@@ -4,6 +4,8 @@ Paseo Schedules có thể gọi quy trình này trong checkout của repository.
 
 Development Runner đang tạm dừng. Theo [PSS-12](decisions.md#pss-12--direct-agent-development), phiên trực tiếp dùng các bước kiểm tra đầu lượt, khóa ghi, xác minh, checkpoint và cổng chuyển milestone bên dưới. Phiên trực tiếp có thể tiếp tục qua nhiều task đủ điều kiện trong cùng lượt. Giữ quy trình Schedule để có thể dùng lại khi người dùng yêu cầu.
 
+Sau A5, nếu STATE là `MAINTENANCE_MODE`, mọi lượt phát triển tự động kết thúc trước bước lấy khóa hoặc ghi. Phiên bảo trì được người dùng cấp phạm vi riêng vẫn dùng quy trình khóa và xác minh bên dưới. [Maintenance Policy](maintenance.md)
+
 ## Đầu lượt và quyền ghi
 
 1. Đọc [AGENTS.md](../AGENTS.md), [STATE.md](STATE.md), [roadmap](roadmap.md), [các quyết định liên quan](decisions.md) và [mô hình bảo mật](security-model.md). Kiểm tra repository, branch và trạng thái working tree. Giữ nguyên thay đổi của người dùng.
