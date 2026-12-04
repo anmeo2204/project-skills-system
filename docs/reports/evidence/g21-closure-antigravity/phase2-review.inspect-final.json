@@ -1,0 +1,51 @@
+{
+  "Id": "[redacted-uuid]",
+  "Name": "PSS G21-closure Antigravity login security review",
+  "Provider": "antigravity",
+  "Model": "gemini-4-neon",
+  "Thinking": "high",
+  "Status": "idle",
+  "Archived": false,
+  "ArchivedAt": null,
+  "Mode": "default",
+  "Cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "CreatedAt": "2026-12-04T08:00:07.205Z",
+  "UpdatedAt": "2026-12-04T08:06:12.511Z",
+  "LastUsage": {
+    "InputTokens": 138330,
+    "OutputTokens": 24060,
+    "CachedTokens": 1254813,
+    "CostUsd": 0
+  },
+  "Capabilities": {
+    "Streaming": true,
+    "Persistence": true,
+    "DynamicModes": true,
+    "McpServers": true
+  },
+  "AvailableModes": [
+    {
+      "id": "default",
+      "label": "Default"
+    },
+    {
+      "id": "accept-edits",
+      "label": "Accept edits"
+    },
+    {
+      "id": "auto",
+      "label": "Auto"
+    },
+    {
+      "id": "plan",
+      "label": "Plan"
+    },
+    {
+      "id": "full-access",
+      "label": "Full access"
+    }
+  ],
+  "PendingPermissions": [],
+  "Worktree": null,
+  "ParentAgentId": "[redacted-uuid]"
+}

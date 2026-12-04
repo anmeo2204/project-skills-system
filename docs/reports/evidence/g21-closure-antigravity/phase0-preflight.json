@@ -1,0 +1,21 @@
+{
+  "baseline_pss": "b68ced3",
+  "config_sha256": "e4165230dea438fa26f3a65a09d1e3286356773e3a1e0a86dbcc54b1cf8986e8",
+  "kiro_command_head": [
+    "kiro-cli",
+    "acp",
+    "--trust-tools"
+  ],
+  "kiro_has_trust_tools": true,
+  "kiro_has_agent_engine_v3": false,
+  "antigravity_provider": {
+    "enabled": true
+  },
+  "paseo_cli": "0.18.1",
+  "agy_version": "1.5.24",
+  "kiro_cli": "kiro-cli 3.8.2",
+  "workspace": "wks_[redacted]",
+  "cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "config_changed": false,
+  "daemon_restart": false
+}

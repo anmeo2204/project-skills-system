@@ -1,6 +1,6 @@
 # Release Gap Register
 
-Cập nhật sau [G21.2 Production Verification](g21-2-kiro-acp-v3-production-verification.md) · [G21.1](g21-kiro-acp-v3-remediation-preflight.md) · [UAT-01 Closure](UAT-01-closure.md)
+Cập nhật sau [G21 Closure](g21-closure.md) · [Antigravity Real Task](antigravity-real-task-verification.md) · [G21.2](g21-2-kiro-acp-v3-production-verification.md) · [UAT-01 Closure](UAT-01-closure.md)
 
 ## Thang phân loại
 
@@ -12,6 +12,7 @@ Cập nhật sau [G21.2 Production Verification](g21-2-kiro-acp-v3-production-ve
 | DEFERRED IMPROVEMENT | Hoãn lại |
 | RESOLVED | Đã PASS / xử lý |
 | NOT VERIFIED | Chưa PASS |
+| CLOSED | Điều tra/đóng trong phạm vi đã ghi |
 
 ## Sổ đăng ký
 
@@ -31,9 +32,10 @@ Cập nhật sau [G21.2 Production Verification](g21-2-kiro-acp-v3-production-ve
 | G17–G18 | Lịch sử matrix; stack markers | ACCEPTED LIMITATION | — |
 | G19 | v1.0.0 chưa duyệt | RELEASE BLOCKER (governance) | AWAITING FINAL ACCEPTANCE |
 | G20 | Regression | RESOLVED | 8/8 PASS |
-| G21 | Paseo / Kiro ACP Discovery trên `.agents` | **CONFIRMED** default FAIL · V3 catalog/load PASS | Reconfirmed in G21.2 window; production rolled back to default |
+| G21 | Paseo / Kiro ACP Discovery trên `.agents` | **CLOSED** | Matrix in [g21-closure.md](g21-closure.md): Native V3 supported; ACP V3 discovery/load verified; Paseo V3 qualified; Paseo V2 shared-path limitation; Flowly@V3 deferred (cause unverified); Kiro autonomy via Paseo not verified. Production remains rolled-back V2+`--trust-tools`. |
 | G21.1 | Paseo migrate plan Kiro ACP → V3 + Flowly | **CONDITIONAL GO** (plan) | Preflight only |
-| G21.2 | Production V3 migrate + Flowly preserve | **NO-GO** (rolled back) | Skills PASS on V3; Flowly MCP absent; baseline restored — [verification](g21-2-kiro-acp-v3-production-verification.md) |
+| G21.2 | Production V3 migrate + Flowly preserve | **NO-GO** (rolled back) | Skills PASS on V3; Flowly MCP absent (cause unverified); baseline restored — [verification](g21-2-kiro-acp-v3-production-verification.md). Pending: `restartRequiredPaths` for Flowly plugins; post-rollback Flowly invoke not re-verified. |
+| G21-AGY | Antigravity real-task skill selection on golang-core | **RESOLVED** | PASS — [antigravity-real-task-verification.md](antigravity-real-task-verification.md) |
 | G22 | Stale historical UAT wording vs current gates | **REQUIRED BEFORE RELEASE** | Public docs must not leave stale readiness claims |
 | G23 | Evidence sanitization for public repo | **REQUIRED BEFORE RELEASE** | Paths/emails/session ids must be sanitized before commit |
 

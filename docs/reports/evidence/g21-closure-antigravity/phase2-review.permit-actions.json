@@ -1,0 +1,119 @@
+[
+  {
+    "decision": "allow",
+    "tool": "read_file",
+    "req": "permission:call_[redacted]",
+    "reason": "read-ish",
+    "raw": {
+      "id": "permission:call_[redacted]",
+      "agentId": "[redacted-uuid]",
+      "agentShortId": "76476f5",
+      "name": "read_file",
+      "description": "-"
+    }
+  },
+  {
+    "decision": "allow",
+    "tool": "run_command",
+    "req": "permission:call_[redacted]",
+    "reason": "shell-readonlyish:",
+    "raw": {
+      "id": "permission:call_[redacted]",
+      "agentId": "[redacted-uuid]",
+      "agentShortId": "76476f5",
+      "name": "run_command",
+      "description": "-"
+    }
+  },
+  {
+    "decision": "allow",
+    "tool": "run_command",
+    "req": "permission:call_[redacted]",
+    "reason": "shell-readonlyish:",
+    "raw": {
+      "id": "permission:call_[redacted]",
+      "agentId": "[redacted-uuid]",
+      "agentShortId": "76476f5",
+      "name": "run_command",
+      "description": "-"
+    }
+  },
+  {
+    "decision": "allow",
+    "tool": "run_command",
+    "req": "permission:call_[redacted]",
+    "reason": "shell-readonlyish:",
+    "raw": {
+      "id": "permission:call_[redacted]",
+      "agentId": "[redacted-uuid]",
+      "agentShortId": "76476f5",
+      "name": "run_command",
+      "description": "-"
+    }
+  },
+  {
+    "decision": "allow",
+    "tool": "run_command",
+    "req": "permission:call_[redacted]",
+    "reason": "shell-readonlyish:",
+    "raw": {
+      "id": "permission:call_[redacted]",
+      "agentId": "[redacted-uuid]",
+      "agentShortId": "76476f5",
+      "name": "run_command",
+      "description": "-"
+    }
+  },
+  {
+    "decision": "allow",
+    "tool": "run_command",
+    "req": "permission:call_[redacted]",
+    "reason": "shell-readonlyish:",
+    "raw": {
+      "id": "permission:call_[redacted]",
+      "agentId": "[redacted-uuid]",
+      "agentShortId": "76476f5",
+      "name": "run_command",
+      "description": "-"
+    }
+  },
+  {
+    "decision": "allow",
+    "tool": "run_command",
+    "req": "permission:call_[redacted]",
+    "reason": "shell-readonlyish:",
+    "raw": {
+      "id": "permission:call_[redacted]",
+      "agentId": "[redacted-uuid]",
+      "agentShortId": "76476f5",
+      "name": "run_command",
+      "description": "-"
+    }
+  },
+  {
+    "decision": "allow",
+    "tool": "run_command",
+    "req": "permission:call_[redacted]",
+    "reason": "shell-readonlyish:",
+    "raw": {
+      "id": "permission:call_[redacted]",
+      "agentId": "[redacted-uuid]",
+      "agentShortId": "76476f5",
+      "name": "run_command",
+      "description": "-"
+    }
+  },
+  {
+    "decision": "allow",
+    "tool": "run_command",
+    "req": "permission:call_[redacted]",
+    "reason": "shell-readonlyish:",
+    "raw": {
+      "id": "permission:call_[redacted]",
+      "agentId": "[redacted-uuid]",
+      "agentShortId": "76476f5",
+      "name": "run_command",
+      "description": "-"
+    }
+  }
+]

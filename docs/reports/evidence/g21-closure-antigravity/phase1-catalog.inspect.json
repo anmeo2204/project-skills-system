@@ -1,0 +1,51 @@
+{
+  "Id": "[redacted-uuid]",
+  "Name": "PSS G21-closure Antigravity catalog verify",
+  "Provider": "antigravity",
+  "Model": "gemini-4-neon",
+  "Thinking": "high",
+  "Status": "idle",
+  "Archived": false,
+  "ArchivedAt": null,
+  "Mode": "full-access",
+  "Cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "CreatedAt": "2026-12-04T07:59:21.345Z",
+  "UpdatedAt": "2026-12-04T07:59:46.046Z",
+  "LastUsage": {
+    "InputTokens": 23507,
+    "OutputTokens": 3368,
+    "CachedTokens": 0,
+    "CostUsd": 0
+  },
+  "Capabilities": {
+    "Streaming": true,
+    "Persistence": true,
+    "DynamicModes": true,
+    "McpServers": true
+  },
+  "AvailableModes": [
+    {
+      "id": "default",
+      "label": "Default"
+    },
+    {
+      "id": "accept-edits",
+      "label": "Accept edits"
+    },
+    {
+      "id": "auto",
+      "label": "Auto"
+    },
+    {
+      "id": "plan",
+      "label": "Plan"
+    },
+    {
+      "id": "full-access",
+      "label": "Full access"
+    }
+  ],
+  "PendingPermissions": [],
+  "Worktree": null,
+  "ParentAgentId": "[redacted-uuid]"
+}
