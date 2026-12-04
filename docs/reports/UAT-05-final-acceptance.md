@@ -1,6 +1,6 @@
 # UAT-05 Final Acceptance Report
 
-**Khuyến nghị** — **CONDITIONAL GO** cho PSS v1.0.0. Điều kiện: người dùng quyết định rõ từng limitation đề xuất và việc xử lý exposure lịch sử (mục 6, 7).  
+**Khuyến nghị** — **CONDITIONAL GO** cho PSS v1.0.0. L1–L9 đã được chấp nhận. Điều kiện còn lại: thực thi hoặc quyết định cuối về G23-HIST ([UAT-05B](UAT-05B-history-remediation-preflight.md)) và Final Acceptance.  
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)  
 **Baseline PSS** — `2daccde0fbe76d456fc4bbf440989dd3c25eff98`  
 **Pilot** — `golang-core` `master` @ `e98c9b7ac1f33b64f1c8e471a6746742443c443e` (đọc chỉ đọc)  
@@ -50,7 +50,7 @@
 
 ## 5. Phase 3 — G23
 
-**Working tree:** quét lần 1 (`git grep`) và lần 2 (Python regex độc lập) không còn path tuyệt đối thuộc home/volume, file URI, UUID, email, hostname. Còn lại chỉ là placeholder (`<HOME>`, `<PILOT_REPO>`, `<REDACTED_*>`), `/tmp/...` minh họa, ID finding `F-01..F-06` không kèm chi tiết, và slug GitHub công khai `anmeo2204/project-skills-system` dùng cho quyền Git. Không tìm thấy credential hay token (mẫu API key, GitHub token, AWS key, private key, bearer). Không cần dừng và báo bảo mật.
+**Working tree:** quét lần 1 (`git grep`) và lần 2 (Python regex độc lập) không còn path tuyệt đối thuộc home/volume, file URI, UUID, email, hostname. Còn lại chỉ là placeholder (`<HOME>`, `<PILOT_REPO>`, `<REDACTED_*>`), `/tmp/...` minh họa, ID finding `F-01..F-06` không kèm chi tiết, và slug GitHub công khai `anmeo2204/project-skills-system` dùng cho quyền Git. Không tìm thấy token theo mẫu (API key, GitHub token, AWS key, private key, bearer). UAT-05B bổ sung quét theo ngữ cảnh và tìm thấy một giá trị dạng mật khẩu seed dev của pilot trong lịch sử; tree hiện tại sạch. Tree hiện tại không chứa giá trị này.
 
 **Lịch sử Git (repo PUBLIC, `origin/main` = `2daccde`, 32 commit):** exposure đã xác nhận.
 
@@ -61,35 +61,40 @@
 | UUID (session/workspace) | 29 | Thấp |
 | Username máy trong path | 57 | Thấp (trùng owner GitHub công khai) |
 | Tên repo pilot | 63 | Thấp, vẫn có trong tài liệu hiện hành |
-| **Chi tiết finding bảo mật pilot F-01..F-06** | **4** | **Cao nếu pilot chưa khắc phục** |
-| Credential / token / email | 0 | Không phát hiện |
+| **Chi tiết finding bảo mật pilot** | **2 tệp** có chi tiết (thêm 2 tệp chỉ ghi khoảng ID F-01..F-06) | **Cao nếu pilot chưa khắc phục** |
+| Giá trị dạng mật khẩu seed dev của pilot | 2 tệp (cùng 2 tệp chi tiết) | Phát hiện ở UAT-05B bằng quét ngữ cảnh; phép quét mẫu token ban đầu không bắt được |
+| Token / API key / email | 0 | Không phát hiện |
 
 Chi tiết: [historical-exposure-assessment.json](evidence/g23-sanitization/historical-exposure-assessment.json). Không rewrite history, không force-push.
 
-## 6. Limitation đề xuất — **chưa được user chấp nhận**
+## 6. Limitation đã được user chấp nhận (L1–L9)
 
-| ID | Limitation | Đề xuất |
+Cập nhật UAT-05B (2026-12-04): người dùng **ACCEPTED** tường minh L1–L9. Mô tả kỹ thuật gốc giữ nguyên. L10 không thuộc nhóm này.
+
+| ID | Limitation | Trạng thái |
 | --- | --- | --- |
-| L1 | Kiro qua Paseo production dùng V2 + `--trust-tools`, `.agents` discovery hạn chế (G21 CLOSED) | Chấp nhận kèm ghi chú |
-| L2 | Kiro autonomous real-task qua Paseo NOT VERIFIED | Chấp nhận hoặc bổ sung kiểm thử sau v1.0.0 |
-| L3 | Antigravity catalog protocol chưa capture độc lập (Qualified PASS) | Chấp nhận |
-| L4 | Flowly@Kiro ACP V3 chưa rõ nguyên nhân (task Paseo Ecosystem) | Hoãn |
-| L5 | G08 Kiro nested CWD (dùng Git root) | Chấp nhận |
-| L6 | G09/G10 Antigravity/Cursor Desktop Picker | Hoãn |
-| L7 | G11 chỉ đo portability path-B cùng host | Chấp nhận |
-| L8 | G12–G14 catalog biến động, conflict ngữ nghĩa, ước lượng token | Chấp nhận |
-| L9 | G17–G18 matrix lịch sử, stack markers | Chấp nhận |
-| L10 | Exposure lịch sử G23-HIST | Cần quyết định riêng (mục 7) |
+| L1 | Kiro qua Paseo production dùng V2 + `--trust-tools`, `.agents` discovery hạn chế (G21 CLOSED) | **ACCEPTED** (kèm ghi chú) |
+| L2 | Kiro autonomous real-task qua Paseo NOT VERIFIED | **ACCEPTED** |
+| L3 | Antigravity catalog protocol chưa capture độc lập (Qualified PASS) | **ACCEPTED** |
+| L4 | Flowly@Kiro ACP V3 chưa rõ nguyên nhân (task Paseo Ecosystem) | **ACCEPTED**; vẫn deferred cho Paseo Ecosystem |
+| L5 | G08 Kiro nested CWD (dùng Git root) | **ACCEPTED** |
+| L6 | G09/G10 Antigravity/Cursor Desktop Picker | **ACCEPTED** (deferred) |
+| L7 | G11 chỉ đo portability path-B cùng host | **ACCEPTED** |
+| L8 | G12–G14 catalog biến động, conflict ngữ nghĩa, ước lượng token | **ACCEPTED** |
+| L9 | G17–G18 matrix lịch sử, stack markers | **ACCEPTED** |
+| L10 | Exposure lịch sử G23-HIST | **Option B được chọn**; chờ phê duyệt thực thi production ([UAT-05B](UAT-05B-history-remediation-preflight.md)) |
 
 Đã bỏ khỏi danh sách: "skills CLI không sao chép LICENSE gốc". Quy ước `.agents/licenses/` đã xử lý và có xác minh pilot.
 
-## 7. Quyết định exposure lịch sử (cần user chọn)
+## 7. Quyết định exposure lịch sử
+
+**Đã chọn: Option B.** Preflight và dry run: [UAT-05B](UAT-05B-history-remediation-preflight.md). Danh sách lựa chọn gốc:
 
 - **A. Chấp nhận.** Không thay đổi.
 - **B. Scrub có chọn lọc** 4 tệp chứa chi tiết finding bằng `git filter-repo`, rồi force-push. Cần quyền riêng. Mọi clone, fork và cache GitHub cũ vẫn có thể còn dữ liệu.
 - **C. Scrub mọi loại** ở mục 5.
 
-Khuyến nghị: B nếu finding của pilot chưa khắc phục, ngược lại A. Không cần rotate credential.
+Khuyến nghị gốc: B nếu finding của pilot chưa khắc phục, ngược lại A. Chủ pilot nên đổi hoặc vô hiệu giá trị mật khẩu seed dev nếu từng dùng ngoài máy phát triển.
 
 ## 8. Checklist release
 
@@ -97,14 +102,15 @@ Khuyến nghị: B nếu finding của pilot chưa khắc phục, ngược lại
 - [x] Working tree sanitized, quét hai lần
 - [x] Gap register, STATE, README, FINAL-acceptance đồng bộ
 - [x] Pilot license + portability PASS
-- [ ] User quyết định L1–L9
-- [ ] User quyết định exposure lịch sử (A/B/C)
+- [x] User chấp nhận L1–L9
+- [x] User chọn Option B cho exposure lịch sử
+- [ ] Phê duyệt thực thi rewrite/force-push production
 - [ ] User chấp nhận Final Acceptance
 - [ ] Quyền riêng để tạo tag/publish `v1.0.0`
 
 ## 9. Khuyến nghị
 
-**CONDITIONAL GO.** Không còn blocker kỹ thuật. Release chỉ cần các quyết định của người dùng ở mục 8. Nếu chi tiết finding bảo mật pilot không được phép công khai, user nên chọn B hoặc C ở mục 7.
+**CONDITIONAL GO.** Không còn blocker kỹ thuật. Release cần các mục chưa tick ở mục 8. Nếu chi tiết finding bảo mật pilot không được phép công khai, user nên chọn B hoặc C ở mục 7.
 
 ## 10. Không thực hiện
 

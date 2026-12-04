@@ -1,7 +1,7 @@
 # Final Project Acceptance Report
 
 **Trạng thái** — v1.0.0 Release Gate: **AWAITING FINAL ACCEPTANCE**  
-**Readiness recommendation** — **CONDITIONAL GO** ([UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md))  
+**Readiness recommendation** — **CONDITIONAL GO** ([UAT-05B](UAT-05B-history-remediation-preflight.md) · [UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md))  
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)
 
 ## Tóm tắt
@@ -33,20 +33,21 @@ PSS đã hoàn tất các hạng mục release-readiness còn lại trong phạm
 | Portability (`skills-lock.json`) | **PASS** — GitHub-sourced, commit ghim |
 | Regression suite | **8/8 PASS** |
 
-## Remaining limitations (proposed — not user-accepted unless approved)
+## Remaining limitations (L1–L9 user-accepted 2026-12-04; G23-HIST pending)
 
 - Kiro via Paseo production: `.agents` shared-path discovery limitation under current launch.  
 - Flowly MCP on Kiro ACP V3: deferred; cause unverified.  
 - Antigravity native catalog protocol evidence gap.  
 - G08/G09/G10 deferred surfaces.  
 - Physical portability Path-B.  
-- Historical evidence exposure in prior git commits (đã xác nhận trên repo public; xem UAT-05 mục 5, 7).
+- **G23-HIST (chưa chấp nhận, chờ thực thi):** exposure lịch sử đã xác nhận trên repo public. Option B được chọn; preflight tại [UAT-05B](UAT-05B-history-remediation-preflight.md). Rewrite production chưa được cấp quyền.
 
 ## Checklist người duyệt
 
 - [ ] Review [Release Readiness Verification](release-readiness-verification.md)  
-- [ ] Approve or reject proposed ACCEPTED LIMITATION candidates  
-- [ ] Decide historical G23 exposure handling (no rewrite unless explicitly approved)  
+- [x] L1–L9 accepted  
+- [x] G23-HIST: Option B chọn  
+- [ ] Approve production history rewrite + force-push (separate)  
 - [ ] Final Acceptance / quyền tag `v1.0.0` (separate from this commit)
 
 ## Liên kết
