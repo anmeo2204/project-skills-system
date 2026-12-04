@@ -1,6 +1,6 @@
 # Release Gap Register
 
-Cập nhật sau [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05B](UAT-05B-history-remediation-preflight.md) · [UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md) · [G21 Closure](g21-closure.md) · [UAT-01 Closure](UAT-01-closure.md)
+Cập nhật sau [PSS-19](../decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred) · [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05B](UAT-05B-history-remediation-preflight.md) · [UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md) · [G21 Closure](g21-closure.md) · [UAT-01 Closure](UAT-01-closure.md)
 
 ## Thang phân loại
 
@@ -15,6 +15,7 @@ Cập nhật sau [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05
 | NOT VERIFIED | Chưa PASS |
 | CLOSED | Điều tra/đóng trong phạm vi đã ghi |
 | QUALIFIED PASS | Đạt với ràng buộc evidence đã ghi |
+| OPEN / DEFERRED SECURITY RISK | Rủi ro chưa khắc phục, người dùng quyết định không chặn phát hành. Không phải trạng thái đã xử lý |
 
 ## Sổ đăng ký
 
@@ -32,7 +33,7 @@ Cập nhật sau [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05
 | G15 | Lifecycle smoke + isolation | **RESOLVED** | |
 | G16 | architecture.md | **RESOLVED** | |
 | G17–G18 | Lịch sử matrix; stack markers | **ACCEPTED LIMITATION** (L9) | — |
-| G19 | v1.0.0 chưa phát hành | RELEASE BLOCKER (governance) | A2 Final Acceptance **APPROVED WITH CONDITIONS**. Release Authorization riêng **PENDING**. [PSS-17](../decisions.md#pss-17--a2-final-acceptance) |
+| G19 | v1.0.0 chưa phát hành | RELEASE BLOCKER (governance) | Release Candidate được chấp nhận ([PSS-19](../decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred)). Chỉ còn Release Authorization riêng **PENDING** |
 | G20 | Regression | **RESOLVED** | 8/8 PASS (reconfirmed release-readiness) |
 | G21 | Paseo / Kiro ACP Discovery trên `.agents` | **CLOSED** | Production remains V2+`--trust-tools`; see closure matrix |
 | G21.1 | Migrate plan V3 + Flowly | CONDITIONAL GO (plan) | |
@@ -43,8 +44,8 @@ Cập nhật sau [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05
 | G22 | Stale current-state UAT wording | **RESOLVED** | Current docs reconciled in release-readiness package |
 | G23 | Evidence sanitization (working tree) | **RESOLVED** | Tracked evidence sanitized. Production history remediation recorded under G23-HIST. |
 | G23-HIST | Historical evidence in prior commits (repo PUBLIC) | **REACHABLE HISTORY RESOLVED** | Option B executed: `main` `8a8b8b6`→`1000244`, tree identical, 12/12 safety gates PASS, 0 sensitive reachable blobs. Third-party copies may persist. [UAT-05C](UAT-05C-production-history-remediation.md) |
-| G23-CRED | Pilot dev seed credential exposed in public history | **OPEN** · **REQUIRED BEFORE RELEASE** | Mandatory Release Gate approved at A2. Independent verification must show that the exposed credential is invalid. |
-| G23-GHCACHE | GitHub cache / unreachable-object cleanup | **OPEN** · **RELEASE BLOCKER** | Support request drafted and **NOT SUBMITTED**. Release requires verified purge or a separate explicit user decision accepting the residual risk. [UAT-05C](UAT-05C-production-history-remediation.md#6-yêu-cầu-github-support-đã-soạn-chưa-gửi) |
+| G23-CRED | Pilot dev seed credential exposed in public history | **OPEN / DEFERRED SECURITY RISK** | Không còn là release gate (PSS-19). Chưa xác minh credential đã vô hiệu. Thuộc golang-core, PSS không truy cập hay sửa. Không tuyên bố đã khắc phục |
+| G23-GHCACHE | GitHub cache / unreachable-object cleanup | **OPEN / DEFERRED SECURITY RISK** | Không còn là release gate (PSS-19). Yêu cầu Support đã soạn, **NOT SUBMITTED**. Commit cũ còn truy cập qua SHA trực tiếp. Không tuyên bố đã purge. [UAT-05C](UAT-05C-production-history-remediation.md#6-yêu-cầu-github-support-đã-soạn-chưa-gửi) |
 
 ## Cổng
 
@@ -55,6 +56,6 @@ Cập nhật sau [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05
 | Release readiness | **CONDITIONAL GO** |
 | UAT-05 Final Acceptance report | **CONDITIONAL GO** — [report](UAT-05-final-acceptance.md) |
 | Technical Acceptance | **CONDITIONAL GO** · L1–L9 **ACCEPTED** |
-| Security Closure | **OPEN** · G23-CRED và G23-GHCACHE |
+| Security Closure | **DEFERRED** · G23-CRED và G23-GHCACHE là OPEN / DEFERRED SECURITY RISKS, không chặn phát hành (PSS-19) |
 | Final Acceptance | **APPROVED WITH CONDITIONS** at A2 |
 | Release Authorization | **PENDING** · `v1.0.0` chưa phát hành. [Release gates](FINAL-acceptance.md#release-gates) |

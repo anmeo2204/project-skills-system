@@ -15,7 +15,8 @@
 | PSS-15 | Đang áp dụng | Chấp nhận UAT-00; UAT-01 GO; UAT-02 Entry READY; v1.0.0 AWAITING FINAL ACCEPTANCE tại thời điểm quyết định. Trạng thái phát hành hiện hành ở PSS-17. |
 | PSS-16 | Đã kết thúc (PASS) | ALT-3 Steps 1–4 hoàn tất; G05 RESOLVED; cleanup verified. |
 | PSS-17 | Đang áp dụng | A1 APPROVED, A2 Final Acceptance APPROVED WITH CONDITIONS, Release Authorization PENDING. |
-| PSS-18 | Đang áp dụng | A1/A2 được chấp nhận, PSS dùng MIT License và A3 chỉ được thực hiện preflight. |
+| PSS-18 | Đã thay thế một phần bởi PSS-19 | A1/A2 được chấp nhận, PSS dùng MIT License và A3 chỉ được thực hiện preflight. |
+| PSS-19 | Đang áp dụng | Chấp nhận Release Candidate, giữ MIT. G23-CRED và G23-GHCACHE chuyển thành OPEN / DEFERRED SECURITY RISKS, không còn chặn phát hành. A3 preflight; release cần quyền riêng. |
 
 Đối với quyết định kiến trúc phát sinh, ghi ngày, trạng thái, phương án được xem xét, lý do, hệ quả và đường dẫn bằng chứng. Nếu thay thế quyết định cũ, liên kết mục kế nhiệm và giữ lịch sử.
 
@@ -114,3 +115,12 @@
 - **Giấy phép PSS** — Người dùng chọn MIT và xác nhận `Copyright (c) 2026 An Duong` cùng quyền cấp phép PSS theo MIT. Giữ giấy phép và thông báo hiện có của bên thứ ba. [LICENSE](../LICENSE) · [License and Portability Audit](reports/license-portability-audit.md)
 - **Phạm vi và điều kiện phát hành** — Giữ M0–M6, UAT và L1–L9 đã chấp nhận. Phần liên quan golang-core giới hạn ở đối chiếu bằng chứng đã sanitize cho G23-CRED. Các cải tiến bảo mật khác của golang-core nằm ngoài điều kiện phát hành PSS. G23-CRED vẫn cần xác minh độc lập và G23-GHCACHE vẫn cần purge đã xác minh hoặc quyết định riêng chấp nhận rủi ro.
 - **Điểm dừng** — A3 chỉ được làm preflight. Commit, push, tag và publish cần phê duyệt riêng. Release Authorization **PENDING**. [Kết quả preflight](reports/FINAL-acceptance.md#a3-release-preflight)
+
+## PSS-19 — Final Release Decision và chuyển Security Risks sang Deferred
+
+- **Nguồn phê duyệt** — 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp người dùng “PSS — Final Release & Project Closure”. Baseline `7481066ab4f222f0505632e3c5fb8e73726c7a7a`.
+- **Quyết định** — Chấp nhận Release Candidate hiện tại. Giữ MIT License. Không phát triển thêm tính năng. Giữ nguyên L1–L9 và mọi kết quả nghiệm thu trước đây. Không truy cập, kiểm tra hay sửa golang-core.
+- **Thay thế điều kiện phát hành** — Điều kiện của [PSS-17](#pss-17--a2-final-acceptance) và [PSS-18](#pss-18--a3-release-preflight) về G23-CRED (Mandatory Release Gate) và G23-GHCACHE (xác minh purge hoặc chấp nhận rủi ro) được thay bằng quyết định này. Hai mục không còn là cổng phát hành.
+- **Trạng thái rủi ro** — **G23-CRED** và **G23-GHCACHE** ghi nhận là **OPEN / DEFERRED SECURITY RISKS**. Không tuyên bố đã khắc phục hay xác minh. Credential seed dev của pilot chưa được xác minh là đã vô hiệu. Commit cũ có thể còn truy cập qua SHA trực tiếp trên GitHub, và bản sao bên thứ ba có thể tồn tại.
+- **Hệ quả** — Người dùng chủ động chấp nhận phát hành khi hai rủi ro còn mở. Việc xử lý thuộc người dùng và chủ pilot, ngoài phạm vi phát hành PSS.
+- **Phạm vi A3** — Chỉ preflight. Commit, push, tag và publish `v1.0.0` cần quyền riêng. A4 (cập nhật Global Management Skill) và A5 (đóng dự án) chỉ bắt đầu sau khi A3 được duyệt và phát hành.

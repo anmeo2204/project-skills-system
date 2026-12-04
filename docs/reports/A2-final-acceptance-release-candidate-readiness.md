@@ -2,6 +2,8 @@
 
 2026-12-04 (Asia/Ho_Chi_Minh) · `anmeo2204/project-skills-system` · `main` · baseline `a53795428ea191981ebae7a5bb3ddfc53d3cbd2a`
 
+> **Cập nhật PSS-19 (2026-12-04):** điều kiện G23-CRED và G23-GHCACHE bên dưới đã được thay bằng quyết định chuyển thành OPEN / DEFERRED SECURITY RISKS, không chặn phát hành. Dòng "không thấy `LICENSE`" ở bảng kiểm tra là trạng thái tại A2; PSS đã thêm MIT `LICENSE` ở PSS-18. Nội dung gốc giữ nguyên. [PSS-19](../decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred) · [release notes](../release-notes-v1.0.0.md)
+
 **Kết luận** — Final Acceptance **APPROVED WITH CONDITIONS**. Hồ sơ Release Candidate đã chuẩn bị để review. A3 **AWAITING_APPROVAL** và `v1.0.0` chưa phát hành.
 
 ## Quyết định đã duyệt

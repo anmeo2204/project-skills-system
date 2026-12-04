@@ -1,5 +1,7 @@
 # UAT-05 Final Acceptance Report
 
+> Cập nhật PSS-19: mục G23-CRED và G23-GHCACHE trong checklist là OPEN / DEFERRED SECURITY RISKS, không còn chặn phát hành. Chưa khắc phục. [PSS-19](../decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred)
+
 > Trạng thái sau UAT-05C — Option B đã hoàn tất trên production, G23-HIST **RESOLVED** trong lịch sử Git reachable. G23-CRED và G23-GHCACHE **OPEN**. Final Acceptance và Release Authorization riêng đều chờ duyệt. `v1.0.0` chưa phát hành. [Ánh xạ commit trước rewrite](UAT-05C-production-history-remediation.md#5-ánh-xạ-commit) · [Release gates](FINAL-acceptance.md#release-gates)
 
 **Khuyến nghị Technical Acceptance** — **CONDITIONAL GO** cho PSS v1.0.0. L1–L9 đã được chấp nhận.

@@ -1,5 +1,7 @@
 # UAT-05C Production History Remediation
 
+> Cập nhật PSS-19: Support cleanup và credential (mục 4, 6, 7) vẫn **OPEN / DEFERRED SECURITY RISKS**. Chúng không còn chặn phát hành và chưa được khắc phục. [PSS-19](../decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred)
+
 **Khuyến nghị Technical Acceptance** — **CONDITIONAL GO**. Targeted production history scrub đã hoàn tất. G23-HIST **RESOLVED** trong lịch sử Git reachable.
 
 **Trạng thái phát hành** — Security Closure còn mở G23-CRED và G23-GHCACHE. Final Acceptance và Release Authorization riêng đều chờ duyệt. `v1.0.0` chưa phát hành. [Release gates](FINAL-acceptance.md#release-gates)
