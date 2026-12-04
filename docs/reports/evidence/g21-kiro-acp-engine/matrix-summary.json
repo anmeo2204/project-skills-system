@@ -1,0 +1,31 @@
+{
+  "kiro_cli": "3.8.2",
+  "golang_core": "b173526",
+  "pss_baseline": "d4ddb3f",
+  "cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "cases": {
+    "A": {
+      "cmd": "kiro-cli chat --agent-engine v3",
+      "mps": true,
+      "gs": true,
+      "load_mps_path": "/Users/anmeo2204/.agents/skills/manage-project-skills"
+    },
+    "B": {
+      "cmd": "kiro-cli acp (default)",
+      "mps": false,
+      "gs": false,
+      "prompts": [
+        "graphify",
+        "orca-computer-use"
+      ],
+      "protocol": "_kiro.dev/commands/available"
+    },
+    "C": {
+      "cmd": "kiro-cli acp --agent-engine=v3",
+      "mps": true,
+      "gs": true,
+      "protocol": "available_commands_update",
+      "trust_tools_rejected": true
+    }
+  }
+}

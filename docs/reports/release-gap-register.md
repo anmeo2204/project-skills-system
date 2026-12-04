@@ -1,6 +1,6 @@
 # Release Gap Register
 
-Cập nhật sau [Kiro Runtime Discovery Investigation](kiro-runtime-discovery-investigation.md) · [UAT-01 Closure](UAT-01-closure.md)
+Cập nhật sau [G21 Kiro ACP Engine Verification](kiro-acp-engine-verification.md) · [Investigation](kiro-runtime-discovery-investigation.md) · [UAT-01 Closure](UAT-01-closure.md)
 
 ## Thang phân loại
 
@@ -31,7 +31,7 @@ Cập nhật sau [Kiro Runtime Discovery Investigation](kiro-runtime-discovery-i
 | G17–G18 | Lịch sử matrix; stack markers | ACCEPTED LIMITATION | — |
 | G19 | v1.0.0 chưa duyệt | RELEASE BLOCKER (governance) | AWAITING FINAL ACCEPTANCE |
 | G20 | Regression | RESOLVED | 8/8 PASS |
-| G21 | Paseo Kiro Discovery trên `.agents` (user + project) | **NOT VERIFIED** / PARTIAL | Native chat PASS; Paseo ACP catalog ≡ `~/.kiro/skills` only — [investigation](kiro-runtime-discovery-investigation.md) |
+| G21 | Paseo / Kiro ACP Discovery trên `.agents` | **CONFIRMED gap on default ACP** · **PASS on ACP v3 catalog** | A chat v3 PASS; B `acp` default FAIL (2×`.kiro`); C `acp --agent-engine=v3` PASS; `--trust-tools` incompatible with ACP v3 — [verification](kiro-acp-engine-verification.md) |
 
 ## Cổng
 

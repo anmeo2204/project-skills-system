@@ -1,0 +1,18 @@
+{
+  "cmd": [
+    "kiro-cli",
+    "acp",
+    "--agent-engine=v3",
+    "--trust-tools="
+  ],
+  "cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "agent_engine_arg": "v3",
+  "exit_code": 2,
+  "session_id": null,
+  "event_count": 3,
+  "skill_names_seen": [],
+  "methods": [],
+  "has_mps": false,
+  "has_gs": false,
+  "has_graphify": false
+}
