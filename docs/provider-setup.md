@@ -1,0 +1,47 @@
+# Hướng dẫn cài đặt và sử dụng theo Provider
+
+PSS giữ một nguồn tại `.agents/` và `AGENTS.md`. Không nhân bản Skill chỉ để tương thích. Chi tiết chung: [User Guide](user-guide.md). Trạng thái tương thích: [Compatibility Backlog](reports/compatibility-backlog.md).
+
+## Bước chung cho mọi Provider
+
+1. `python3 tools/workspace.py initialize /path/to/project`
+2. (Tuỳ chọn) cài Management Skill project-scope:
+   `npx skills@1.10.0 add <reviewed-source> --skill manage-project-skills --agent <provider> --yes`
+3. Mở agent tại **Git root** của project.
+4. Đọc `AGENTS.md`, rồi Skills/Rules/Knowledge theo nhu cầu.
+
+Gỡ skill project: `npx skills@1.10.0 remove manage-project-skills --yes` trong phạm vi đã duyệt.
+
+## Codex
+
+- Đích skill project: `.agents/skills/` (đọc trực tiếp đã xác minh ở M4).
+- User-scope Management Skill: đã kiểm kê trong M4.
+- Chạy task tại root hoặc nested theo scope `AGENTS.md`.
+- Evidence: [M4 Codex](reports/M4-codex-verification.md).
+
+## Cursor
+
+- Project skills (official): `.agents/skills/` và `.cursor/skills/`. PSS dùng `.agents/skills/` làm canonical.
+- User skills (official): `~/.cursor/skills/` và `~/.agents/skills/` — [Cursor Agent Skills](https://cursor.com/docs/context/skills). **Không** dùng `CURSOR_CONFIG_DIR/skills` làm giả thuyết phân phối (đã bác bỏ ở UAT-01).
+- Native Discovery project-scope: UAT-01 xác minh catalog session liệt kê skill trong `.agents/skills/` **không** qua glob filesystem ([UAT-01](reports/UAT-01-readiness.md)).
+- User-global distribution (G05): cần profile HOME cô lập đã đăng nhập; xem runbook trong UAT-01.
+- Desktop/Interactive Picker: deferred (G10). CLI/ACP đủ cho workflow đã đo.
+- Evidence Loading ACP: M6 PASS.
+
+## Kiro
+
+- Thử symlink `.kiro/skills/<name> -> ../.agents/skills/<name>` trong fixture (một nguồn gốc).
+- Mở phiên tại **Git root**. Nested CWD có thể thiếu skill — trỏ tường minh tới `AGENTS.md` của service.
+- Evidence: [M4 functional](reports/M4-functional-verification.md).
+
+## Antigravity
+
+- Đọc canonical `.agents/` đã xác minh.
+- Global CLI: `.gemini/config/skills` và `.gemini/antigravity-cli/skills` (M4).
+- Interactive Picker: deferred; dùng slash/catalog đã đo.
+- Evidence: M4 Closure / functional verification.
+
+## Paseo
+
+- Paseo là lớp điều phối tùy chọn. Workspace phải dùng được qua native runtime độc lập.
+- Khi dùng Paseo, giữ daemon/home thử nghiệm tách biệt; tắt MCP không cần thiết.

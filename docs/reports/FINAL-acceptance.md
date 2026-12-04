@@ -1,56 +1,42 @@
 # Final Project Acceptance Report
 
-**Trạng thái** — `AWAITING_APPROVAL` tại M6 Release Gate  
-**Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)  
-**Repository** — `anmeo2204/project-skills-system` · branch `main`
+**Trạng thái** — `AWAITING_APPROVAL` tại v1.0.0 Release Gate (**NOT READY**)  
+**UAT Entry Gate** — READY theo [PSS-15](../decisions.md#pss-15--chấp-nhận-uat-00-và-ủy-quyền-uat-01)  
+**Ngày cập nhật** — 2026-12-04 (Asia/Ho_Chi_Minh)  
+**Repository** — `anmeo2204/project-skills-system` · `main`
 
-## Tóm tắt sản phẩm
+## Tóm tắt
 
-PSS cung cấp hợp đồng workspace trung lập stack (`AGENTS.md` + `.agents/{skills,rules,knowledge}`), Management Skill đề xuất, quy trình lifecycle Skills, công cụ Rules/Knowledge, và bằng chứng tích hợp đa agent. Phát hành v1.0.0 **chưa** được thực hiện và cần phê duyệt riêng.
+PSS cung cấp workspace `.agents/` + `AGENTS.md`, Management Skill, lifecycle Skills CLI, Rules/Knowledge tooling, và evidence đa agent. UAT-00 đã được chấp nhận. UAT-01 đã xử lý G06 (PASS) và làm rõ G05 (vẫn NOT VERIFIED, cần login profile cô lập hoặc chấp nhận limitation).
 
-## Milestone
+Phát hành v1.0.0 **chưa** được thực hiện.
 
-| Milestone | Kết luận | Ghi chú |
+## Milestone / UAT
+
+| Cổng | Kết luận |
+| --- | --- |
+| M0 | CONDITIONAL GO (đã chấp nhận) |
+| M1–M3, M5 | GO |
+| M4 | CONDITIONAL GO + PSS-14 |
+| M6 | CONDITIONAL GO · Release Candidate |
+| UAT-00 | Chấp nhận; Entry Gate sau đó READY theo PSS-15 |
+| UAT-01 | G06 PASS; G05 NOT VERIFIED · **NOT READY** cho UAT-02 / Release |
+
+## Unresolved — Required Before Release
+
+| Mục | Trạng thái | Hành động đề nghị |
 | --- | --- | --- |
-| M0 | CONDITIONAL GO | Đã chấp nhận |
-| M1 | GO | Đã chấp nhận |
-| M2 | GO | Đã chấp nhận |
-| M3 | GO | Tự chuyển theo PSS-10 |
-| M4 | CONDITIONAL GO | Chấp nhận + ngoại lệ mở M5 theo PSS-14 |
-| M5 | GO | Tự chuyển M6 theo PSS-10 |
-| M6 | CONDITIONAL GO | Dừng tại Release Gate |
+| G05 Cursor Global Management Skill | NOT VERIFIED | Hoàn tất [runbook](UAT-01-cursor-g05-g06.md) hoặc chấp nhận limitation tường minh cho v1.0.0 |
 
-## Release Candidate
+## Checklist người duyệt
 
-Ứng viên phát hành là tip của `main` sau commit bàn giao M5–M6 của lượt này, gồm:
+- [ ] Review [UAT-01 Readiness](UAT-01-readiness.md)
+- [ ] Quyết định G05: bổ sung login evidence **hoặc** chấp nhận limitation
+- [ ] Cho phép UAT-02 trên project thật (khi sẵn sàng)
+- [ ] Cấp quyền phát hành / tag `v1.0.0` riêng (chỉ khi Release Gate READY)
 
-- Công cụ: `tools/workspace.py`, `tools/rules_knowledge.py`
-- Skill: `.agents/skills/manage-project-skills/`
-- Tài liệu: User Guide, Workspace, Rules/Knowledge, Lifecycle, Security, Roadmap
-- Evidence: báo cáo M0–M6 và Compatibility Backlog
-- Fixture: M4 workflow, M5 rules/knowledge, M6 multi-stack
+## Liên kết
 
-**Không** tạo git tag `v1.0.0` trong lượt này.
-
-## Unresolved risks / limitations
-
-| Mục | Ảnh hưởng thực tế | Đề xuất khi duyệt phát hành |
-| --- | --- | --- |
-| Cursor Global Management Skill Distribution | Chưa chứng minh phân phối user-scope an toàn | Phát hành với limitation, hoặc bổ sung evidence trước v1.0.0 |
-| Cursor Desktop / Picker | Chưa đo | Ghi limitation; CLI/ACP đã xác minh workflow |
-| Cross-machine vật lý | Chỉ đo copy path thứ hai | Xác minh thêm trên máy khác nếu cần cam kết portability cứng |
-| Kiro nested CWD | Discovery hạn chế | Giữ workaround Git root |
-
-## Checklist đề nghị cho người duyệt
-
-- [ ] Chấp nhận M6 Closure `CONDITIONAL GO` và limitation Cursor global
-- [ ] Xác nhận phạm vi v1.0.0 có hoặc không gồm Cursor global PASS
-- [ ] Cấp quyền phát hành / tạo tag `v1.0.0` riêng nếu đồng ý
-- [ ] hoặc yêu cầu bổ sung verification trước khi phát hành
-
-## Tài liệu liên kết
-
-- [M6 Closure](M6-closure.md) · [M6 Verification](M6-verification.md)
-- [Compatibility Backlog](compatibility-backlog.md)
-- [User Guide](../user-guide.md)
-- [STATE.md](../STATE.md)
+- [UAT-01](UAT-01-readiness.md) · [G05/G06 evidence](UAT-01-cursor-g05-g06.md)
+- [Release Gap Register](release-gap-register.md) · [Compatibility Backlog](compatibility-backlog.md)
+- [Provider setup](../provider-setup.md) · [User Guide](../user-guide.md)

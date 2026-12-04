@@ -24,15 +24,20 @@ Agent sử dụng cơ chế native phù hợp với sản phẩm và phiên bả
 
 Bằng chứng của một chiều chỉ xác nhận chiều đó. M0.5 ghi từng chiều theo loại tài nguyên và agent, kèm phạm vi, phiên bản, nguồn, điều kiện tái lập và trạng thái xác minh. M4 kiểm tra lại bằng các task thực tế.
 
-## Lựa chọn còn mở
+## Quyết định đã chốt (PSS-07)
 
-- So sánh đọc trực tiếp `.agents/`, tham chiếu từ điểm vào và ánh xạ native khi cần. M0 đánh giá đường dẫn, ưu tiên, khả năng di chuyển và hành vi trên worktree trước khi chọn.
-- Đề xuất luồng Management Skill theo thứ tự phân tích, kiểm kê, xác định nhu cầu, tìm và đánh giá, đề xuất, rồi áp dụng thay đổi đã duyệt. M0 xác định phần Find Skills và Skills CLI có thể đảm nhận và phần cần viết ở cấp hướng dẫn.
-- Chốt hợp đồng dữ liệu tối thiểu cho tính sở hữu, nguồn, phiên bản, cập nhật và phục hồi sau khi có kết quả nghiên cứu CLI và tiêu chuẩn.
+Các lựa chọn nghiên cứu ở M0 đã được phê duyệt có điều kiện và giữ nguyên trong các milestone sau:
 
-## Đề xuất M0
+- **Nguồn chuẩn** — Nội dung gốc tại `.agents/`. Root `AGENTS.md` là điểm vào ngắn; đọc Rules/Knowledge/Skills theo nhu cầu.
+- **Tích hợp agent** — Ưu tiên discovery native đã xác minh. Tham chiếu tường minh qua `AGENTS.md` khi native chưa đủ. Ánh xạ (symlink/bản sao) chỉ khi đã đo và vẫn giữ một nơi chỉnh sửa.
+- **Management Skill** — Luồng phân tích → kiểm kê → khoảng trống → Find Skills → đánh giá tĩnh → đề xuất. Lifecycle sau phê duyệt dùng Skills CLI theo [skill-lifecycle.md](skill-lifecycle.md).
+- **Dữ liệu theo dõi** — Sở hữu, canonical path, locator/revision/hash cho tài nguyên nhập, phê duyệt và snapshot phục hồi.
 
-[PSS-07](decisions.md#pss-07--kiến-trúc-đề-xuất-sau-m0) ghi phương án đề xuất và các lựa chọn đã so sánh. Chi tiết hợp đồng workspace và khởi tạo thuộc M1.
+Chi tiết hợp đồng workspace và khởi tạo thuộc M1. Evidence runtime theo agent thuộc M4–M6 và UAT.
+
+## Đề xuất M0 (lịch sử)
+
+[PSS-07](decisions.md#pss-07--kiến-trúc-đề-xuất-sau-m0) ghi phương án đã so sánh trước khi phê duyệt.
 
 ### Đọc tài nguyên project
 

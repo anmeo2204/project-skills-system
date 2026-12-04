@@ -1,25 +1,27 @@
 # Compatibility Backlog
 
-Phân loại sau khi người dùng chấp nhận [M4 Closure Report](M4-closure.md) tại `17c214b` theo [PSS-14](../decisions.md#pss-14--chấp-nhận-m4-conditional-go-và-ngoại-lệ-mở-m5). Cập nhật kết quả M6 tại [M6 Verification](M6-verification.md). Không đánh `PASS` khi chưa có bằng chứng. Không xây Adapter, Wrapper hoặc nhân bản Skill chỉ để đạt `PASS`.
+Cập nhật sau UAT-01 · [PSS-15](../decisions.md#pss-15--chấp-nhận-uat-00-và-ủy-quyền-uat-01) · [UAT-01 Readiness](UAT-01-readiness.md)
 
-## Required Verification Before Release — M6
+Không đánh `PASS` khi thiếu evidence. Không Adapter/Wrapper/nhân bản Skill chỉ để đạt PASS. Không hạ Security Policy.
 
-| Mục | Trạng thái sau M6 | Ảnh hưởng thực tế | Ghi chú xác minh |
+## Required Verification Before Release
+
+| Mục | Trạng thái | Ảnh hưởng thực tế | Ghi chú |
 | --- | --- | --- | --- |
-| Cursor Global Management Skill Distribution | NOT VERIFIED | Management Skill cấp user cho Cursor chưa được chứng minh từ `CURSOR_CONFIG_DIR` cô lập | Agent dò path user chuẩn ngoài fixture và không đọc đích thử. Không đánh PASS. |
-| Cursor Native Skill Discovery | PARTIAL | Discovery thực tế dựa trên tìm tệp trong workspace; thiếu catalog/picker/Desktop | Pilot M6 glob `**/SKILL.md` trong fixture tìm đúng `pss-release-card` |
-| Cursor Loading evidence qua ACP trong Pilot thực tế | PASS | Workflow ACP đọc thân skill, Rule, Knowledge và trả đúng thẻ | Paseo 0.18.1 + Cursor Agent `2026.12.02-8b70b6c` mode Ask |
+| Cursor Global Management Skill Distribution (G05) | NOT VERIFIED | User-scope Management Skill cho Cursor chưa chứng minh trên HOME cô lập đã xác thực | Official: `~/.cursor/skills/` / `~/.agents/skills/`. Runbook login trong [UAT-01 G05/G06](UAT-01-cursor-g05-g06.md) |
+| Cursor Native Skill Discovery (G06) | **PASS** | Project skills trong `.agents/skills/` xuất hiện ở catalog session không qua glob | Desktop/Picker **không** thuộc tiêu chí này (G10) |
+| Cursor Loading qua ACP | PASS | Giữ evidence M6 | — |
 
 ## Deferred Compatibility Improvements
 
-| Mục | Trạng thái | Workaround hoặc giới hạn đã xác minh |
+| Mục | Trạng thái | Workaround |
 | --- | --- | --- |
-| Cursor Desktop và interactive Picker | Chưa đo trên Desktop 3.32.25 | Dùng CLI/ACP đã xác minh cho workflow |
-| Antigravity interactive Picker | Selection `PARTIAL` từ M4 | Gọi slash bằng input văn bản hoặc catalog slash |
-| Kiro nested CWD | Discovery `PARTIAL` tại thư mục service | Mở phiên tại Git root và trỏ tường minh tới `AGENTS.md` của service |
+| Cursor Desktop / interactive Picker (G10) | Deferred | CLI/ACP |
+| Antigravity interactive Picker | Deferred | Slash/catalog |
+| Kiro nested CWD | Deferred | Git root + AGENTS service |
 
-## Nguyên tắc xử lý
+## Nguyên tắc
 
-1. Required items chưa PASS phải xuất hiện trung thực tại Release Gate kèm ảnh hưởng thực tế.
-2. Deferred items không được tự miễn nếu kết luận phát hành vẫn phụ thuộc chúng.
-3. Mọi kết luận runtime ghi rõ agent, phiên bản, môi trường và cách kiểm tra.
+1. Required items chưa PASS phải hiện diện tại Release Gate.
+2. G06 PASS không suy ra G05 hoặc G10 PASS.
+3. Ghi agent, phiên bản, môi trường và cách kiểm tra.

@@ -12,6 +12,7 @@
 | PSS-10 | Đang áp dụng | Người dùng chấp nhận M1–M2, mở M3 và cấp trước quyền có điều kiện cho M4–M6. Dừng tại M6 Release Gate. |
 | PSS-11 | Đang áp dụng | Cho phép kiểm thử runtime đã xác thực trên workspace cô lập tại M4 và M6. |
 | PSS-14 | Đang áp dụng | Người dùng chấp nhận M4 Closure `CONDITIONAL GO` tại `17c214b` và phê duyệt ngoại lệ chuyển M5. |
+| PSS-15 | Đang áp dụng | Chấp nhận UAT-00; UAT Entry Gate READY; v1.0.0 Release Gate NOT READY; UAT-01 được phép xử lý G05/G06. |
 
 Đối với quyết định kiến trúc phát sinh, ghi ngày, trạng thái, phương án được xem xét, lý do, hệ quả và đường dẫn bằng chứng. Nếu thay thế quyết định cũ, liên kết mục kế nhiệm và giữ lịch sử.
 
@@ -80,3 +81,11 @@
 - **Ngoại lệ cổng M4 → M5** — Người dùng phê duyệt ngoại lệ chuyển sang M5 theo [PSS-10](#pss-10--quyền-triển-khai-roadmap-còn-lại) dù Closure kết luận `CONDITIONAL GO`. Ngoại lệ chỉ mở M5; các điều kiện tự chuyển M5 → M6 và điểm dừng M6 Release Gate của PSS-10 vẫn giữ nguyên.
 - **Compatibility backlog** — Phân loại tại [Compatibility Backlog](reports/compatibility-backlog.md). Required Verification Before Release thuộc M6. Deferred Compatibility Improvements không chặn M5.
 - **Giới hạn** — Giữ Security Policy, PSS-10 đến PSS-13 và concurrency protection. Không thực hiện lại M0–M4. Không phát hành v1.0.0 khi chưa có phê duyệt riêng.
+
+## PSS-15 — Chấp nhận UAT-00 và ủy quyền UAT-01
+
+- **Nguồn phê duyệt** — Ngày 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp “PSS — UAT-00 Acceptance & UAT-01 Authorization”. Baseline review [UAT-00](reports/UAT-00-cross-milestone-audit.md) tại commit `898dcde`.
+- **Chấp nhận** — Chấp nhận Cross-Milestone Audit, Requirements Traceability Matrix và Release Gap Register. Giữ nguyên lịch sử và kết luận Audit ban đầu (kể cả **NOT READY cho UAT-01** theo điều kiện Required Before Release lúc audit).
+- **Phân biệt cổng** — **UAT Entry Gate: READY.** **v1.0.0 Release Gate: NOT READY.** G05 và G06 vẫn là Required Before Release và chưa được miễn.
+- **UAT-01** — Cho phép bắt đầu UAT-01 và xử lý G05/G06 trong UAT-01 thay vì bắt buộc hoàn thành trước Entry Gate. Ưu tiên tài liệu chính thức, cơ chế native, profile cô lập đã xác thực. Tách Native Discovery bắt buộc khỏi Desktop/Interactive Picker (G10). Không Adapter/Wrapper/nhân bản Skill. Không hạ Security Policy để đạt PASS.
+- **Giới hạn** — Giữ kiến trúc PSS, Security Policy, concurrency protection. Không mở rộng tính năng mới. Không đổi global environment hoặc project thật khi chưa được duyệt. Không phát hành v1.0.0. Dừng sau UAT-01 để người dùng review.

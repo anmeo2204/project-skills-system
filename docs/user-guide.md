@@ -38,8 +38,9 @@ Chi tiết định dạng: [Rules & Knowledge](rules-knowledge.md).
 ## Làm việc với agent
 
 1. Mở project tại Git root khi có thể. Với Kiro, dùng Git root rồi chỉ rõ `AGENTS.md` của service nếu làm việc ở thư mục con.
-2. Để agent đọc `AGENTS.md`, rồi Rules/Knowledge/Skills theo nhu cầu.
+2. Để agent đọc `AGENTS.md`, rồi Skills/Rules/Knowledge theo nhu cầu.
 3. Ưu tiên nạp dần: metadata trước, thân tài nguyên khi task cần.
+4. Chi tiết theo Codex, Cursor, Kiro, Antigravity: [provider-setup.md](provider-setup.md).
 
 ## Gỡ và di chuyển
 
@@ -48,4 +49,8 @@ Chi tiết định dạng: [Rules & Knowledge](rules-knowledge.md).
 
 ## Giới hạn đã biết
 
-Xem [Compatibility Backlog](reports/compatibility-backlog.md). Cursor global distribution vẫn chưa được xác minh an toàn trong profile cô lập. Desktop/Picker tương tác và Kiro nested CWD thuộc cải tiến hoãn lại hoặc workaround đã ghi.
+Xem [Compatibility Backlog](reports/compatibility-backlog.md).
+
+- Cursor **Native Discovery** project-scope: đã PASS ở UAT-01 (catalog session; không gộp Desktop/Picker).
+- Cursor **Global** Management Skill (`~/.cursor/skills`): vẫn NOT VERIFIED trên HOME cô lập đã xác thực — Required Before Release.
+- Desktop/Picker tương tác và Kiro nested CWD: deferred / workaround.

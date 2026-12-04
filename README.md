@@ -16,7 +16,7 @@ Xem [Workspace Contract](docs/workspace.md) để khởi tạo hoặc kiểm tra
 - Dùng [Management Skill](.agents/skills/manage-project-skills/SKILL.md) để kiểm kê và đề xuất Skills. Xem [báo cáo mẫu](docs/reports/M2-recommendation-examples.md) để đối chiếu cách đánh giá.
 - Dùng [quy trình vòng đời Skills](docs/skill-lifecycle.md) cho thay đổi cấp project đã được duyệt.
 - Dùng [Rules & Knowledge](docs/rules-knowledge.md) để kiểm kê Rules/Knowledge, phát hiện chồng lấn, kiểm tra độ mới, bảo trì `AGENTS.md` và ước lượng ngữ cảnh.
-- Đọc [Hướng dẫn sử dụng](docs/user-guide.md) cho cài đặt, bảo trì và giới hạn đã biết.
+- Đọc [Hướng dẫn sử dụng](docs/user-guide.md) và [cài đặt theo Provider](docs/provider-setup.md).
 - Đọc [AGENTS.md](AGENTS.md) để bắt đầu một lượt làm việc.
 - Xem tiến độ và task được phép thực hiện trong [STATE.md](docs/STATE.md). Lượt chạy theo lịch tuân thủ [SCHEDULE.md](docs/SCHEDULE.md).
 - Đọc [yêu cầu](docs/requirements.md), [kiến trúc](docs/architecture.md), [nhật ký quyết định](docs/decisions.md), [mô hình bảo mật](docs/security-model.md) và [roadmap](docs/roadmap.md).

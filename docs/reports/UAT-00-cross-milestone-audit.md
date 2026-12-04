@@ -162,3 +162,7 @@ Chi tiết: [release-gap-register.md](release-gap-register.md).
 | Phát hành v1.0.0? | Không — ngoài phạm vi; cần quyền riêng sau UAT |
 
 Dừng tại đây để người dùng review UAT-00 và phê duyệt bước tiếp theo.
+
+## Addendum — PSS-15 (không đổi kết luận audit)
+
+Người dùng chấp nhận UAT-00 tại `898dcde` và ghi nhận: **UAT Entry Gate READY**, **v1.0.0 Release Gate NOT READY**, G05/G06 không được miễn, và cho phép xử lý G05/G06 **trong** UAT-01. Kết luận audit gốc (**NOT READY cho UAT-01** theo điều kiện Required lúc audit) được giữ nguyên trong lịch sử; cổng Entry được mở bằng quyết định PSS-15, không bằng việc sửa kết luận audit.
