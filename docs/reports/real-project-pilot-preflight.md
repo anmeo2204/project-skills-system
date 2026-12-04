@@ -2,6 +2,8 @@
 
 **READY cho onboarding, chờ phê duyệt.** Preflight chỉ đọc. UAT-02, UAT-03 và UAT-04 được gộp thành Real Project Pilot, với phê duyệt riêng trước mỗi thay đổi tài nguyên. Pilot sẽ đo trải nghiệm onboarding, khả năng bảo toàn tài nguyên AI, Management Skill, Skill Discovery, progressive loading và bàn giao công việc giữa Codex và Cursor.
 
+> Cập nhật sau preflight. Onboarding đã hoàn tất và đang chờ duyệt Global Management Skill dùng chung tại `~/.agents/skills/`. Kế hoạch project-scope ở dưới là đề xuất lịch sử. [Kết quả onboarding và kế hoạch global](real-project-pilot-onboarding.md)
+
 ## Phase A — Đánh giá project
 
 - **PSS baseline** là `18aaeedccf886e58c6dc28aa4981629f75b7311b`. Lúc preflight, `main`, `HEAD` và `origin/main` lưu local cùng trỏ tới commit này và working tree sạch. UAT-01 ghi nhận GO, G05/G06 RESOLVED và regression 8/8 PASS. Kết quả regression lấy từ closure report. [README](../../README.md) · [User Guide](../user-guide.md) · [Provider Setup](../provider-setup.md) · [Workspace Contract](../workspace.md) · [Security Model](../security-model.md) · [UAT-01 Closure](UAT-01-closure.md)
