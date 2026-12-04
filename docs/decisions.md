@@ -13,6 +13,7 @@
 | PSS-11 | Đang áp dụng | Cho phép kiểm thử runtime đã xác thực trên workspace cô lập tại M4 và M6. |
 | PSS-14 | Đang áp dụng | Người dùng chấp nhận M4 Closure `CONDITIONAL GO` tại `17c214b` và phê duyệt ngoại lệ chuyển M5. |
 | PSS-15 | Đang áp dụng | Chấp nhận UAT-00; UAT Entry Gate READY; v1.0.0 Release Gate NOT READY; UAT-01 được phép xử lý G05/G06. |
+| PSS-16 | Đang áp dụng | ALT-3: controlled G05 verification tại `~/.cursor/skills/` với runtime đã auth; dừng theo từng bước. |
 
 Đối với quyết định kiến trúc phát sinh, ghi ngày, trạng thái, phương án được xem xét, lý do, hệ quả và đường dẫn bằng chứng. Nếu thay thế quyết định cũ, liên kết mục kế nhiệm và giữ lịch sử.
 
@@ -89,3 +90,10 @@
 - **Phân biệt cổng** — **UAT Entry Gate: READY.** **v1.0.0 Release Gate: NOT READY.** G05 và G06 vẫn là Required Before Release và chưa được miễn.
 - **UAT-01** — Cho phép bắt đầu UAT-01 và xử lý G05/G06 trong UAT-01 thay vì bắt buộc hoàn thành trước Entry Gate. Ưu tiên tài liệu chính thức, cơ chế native, profile cô lập đã xác thực. Tách Native Discovery bắt buộc khỏi Desktop/Interactive Picker (G10). Không Adapter/Wrapper/nhân bản Skill. Không hạ Security Policy để đạt PASS.
 - **Giới hạn** — Giữ kiến trúc PSS, Security Policy, concurrency protection. Không mở rộng tính năng mới. Không đổi global environment hoặc project thật khi chưa được duyệt. Không phát hành v1.0.0. Dừng sau UAT-01 để người dùng review.
+
+## PSS-16 — G05 ALT-3 controlled user-scope verification
+
+- **Nguồn phê duyệt** — Ngày 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp “PSS — G05 ALT-3 Controlled Global Skill Verification”. Chấp nhận [auth analysis](reports/UAT-01-g05-auth-analysis.md); chọn ALT-3; không ALT-1/ALT-2.
+- **Phạm vi** — Cho phép controlled verification tại `~/.cursor/skills/` với Cursor Native Authenticated Runtime hiện tại. Không đổi authentication, credentials, Keychain, production settings hoặc Paseo config. Không logout/login lại. Không xóa Keychain item.
+- **Cổng từng bước** — Step 1 preflight + exact change plan → dừng phê duyệt trước khi ghi. Step 2 verification chỉ sau duyệt plan. Step 3 cleanup chỉ sau duyệt danh sách gỡ. Step 4 UAT-01 final quality sau cleanup.
+- **Giới hạn ghi** — Không ghi đè skill hiện có. Không tạo project-local cùng tên. Chỉ gỡ tài nguyên do lượt thử tạo. Không Adapter/Wrapper. Không tự miễn Acceptance Criteria. Không phát hành v1.0.0.
