@@ -1,12 +1,13 @@
 # UAT-05 Final Acceptance Report
 
-> Cập nhật UAT-05C: lịch sử Git reachable đã được scrub (Option B). Hash commit nhắc trong báo cáo này là hash trước rewrite; ánh xạ ở [UAT-05C](UAT-05C-production-history-remediation.md). Cache GitHub và credential pilot còn mở.
+> Trạng thái sau UAT-05C — Option B đã hoàn tất trên production, G23-HIST **RESOLVED** trong lịch sử Git reachable. G23-CRED và G23-GHCACHE **OPEN**. Final Acceptance và Release Authorization riêng đều chờ duyệt. `v1.0.0` chưa phát hành. [Ánh xạ commit trước rewrite](UAT-05C-production-history-remediation.md#5-ánh-xạ-commit) · [Release gates](FINAL-acceptance.md#release-gates)
 
-**Khuyến nghị** — **CONDITIONAL GO** cho PSS v1.0.0. L1–L9 đã được chấp nhận. Điều kiện còn lại: thực thi hoặc quyết định cuối về G23-HIST ([UAT-05B](UAT-05B-history-remediation-preflight.md)) và Final Acceptance.  
+**Khuyến nghị Technical Acceptance** — **CONDITIONAL GO** cho PSS v1.0.0. L1–L9 đã được chấp nhận.
+
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)  
 **Baseline PSS** — `2daccde0fbe76d456fc4bbf440989dd3c25eff98`  
 **Pilot** — `golang-core` `master` @ `e98c9b7ac1f33b64f1c8e471a6746742443c443e` (đọc chỉ đọc)  
-**Release candidate** — commit trên `main` chứa báo cáo này. Hash chính xác được báo trong bàn giao và kiểm chứng bằng `git log -1 -- docs/reports/UAT-05-final-acceptance.md`. Không tạo tag.
+**Release candidate tại UAT-05** — commit báo cáo gốc `1fdc274`, được ánh xạ sang `f427cc6` sau rewrite. [Ánh xạ UAT-05C](UAT-05C-production-history-remediation.md#5-ánh-xạ-commit)
 
 ## 1. Kết quả xác minh
 
@@ -54,7 +55,7 @@
 
 **Working tree:** quét lần 1 (`git grep`) và lần 2 (Python regex độc lập) không còn path tuyệt đối thuộc home/volume, file URI, UUID, email, hostname. Còn lại chỉ là placeholder (`<HOME>`, `<PILOT_REPO>`, `<REDACTED_*>`), `/tmp/...` minh họa, ID finding `F-01..F-06` không kèm chi tiết, và slug GitHub công khai `anmeo2204/project-skills-system` dùng cho quyền Git. Không tìm thấy token theo mẫu (API key, GitHub token, AWS key, private key, bearer). UAT-05B bổ sung quét theo ngữ cảnh và tìm thấy một giá trị dạng mật khẩu seed dev của pilot trong lịch sử; tree hiện tại sạch. Tree hiện tại không chứa giá trị này.
 
-**Lịch sử Git (repo PUBLIC, `origin/main` = `2daccde`, 32 commit):** exposure đã xác nhận.
+**Lịch sử Git tại thời điểm UAT-05, trước UAT-05C (repo PUBLIC, `origin/main` = `2daccde`, 32 commit):** exposure đã xác nhận.
 
 | Loại | Số tệp khớp | Mức độ |
 | --- | --- | --- |
@@ -67,7 +68,7 @@
 | Giá trị dạng mật khẩu seed dev của pilot | 2 tệp (cùng 2 tệp chi tiết) | Phát hiện ở UAT-05B bằng quét ngữ cảnh; phép quét mẫu token ban đầu không bắt được |
 | Token / API key / email | 0 | Không phát hiện |
 
-Chi tiết: [historical-exposure-assessment.json](evidence/g23-sanitization/historical-exposure-assessment.json). Không rewrite history, không force-push.
+UAT-05 chỉ đánh giá exposure. UAT-05C sau đó thực thi rewrite và xác minh kết quả. [Historical exposure assessment](evidence/g23-sanitization/historical-exposure-assessment.json) · [UAT-05C](UAT-05C-production-history-remediation.md#3-ma-trận-xác-minh)
 
 ## 6. Limitation đã được user chấp nhận (L1–L9)
 
@@ -107,15 +108,17 @@ Khuyến nghị gốc: B nếu finding của pilot chưa khắc phục, ngược
 - [x] User chấp nhận L1–L9
 - [x] User chọn Option B cho exposure lịch sử
 - [x] Rewrite/force-push production đã thực thi (UAT-05C)
-- [ ] GitHub Support cleanup gửi và xác nhận
-- [ ] Credential seed dev của pilot được xử lý (golang-core)
+- [ ] G23-GHCACHE: yêu cầu Support đã soạn và chưa gửi. Xác minh purge hoặc ghi nhận chấp nhận tường minh rủi ro tồn dư trước phát hành.
+- [ ] G23-CRED: xác nhận độc lập credential đã lộ không còn hợp lệ trong phiên bảo mật riêng (cổng phát hành bắt buộc được đề xuất).
 - [ ] User chấp nhận Final Acceptance
 - [ ] Quyền riêng để tạo tag/publish `v1.0.0`
 
-## 9. Khuyến nghị
+## 9. Khuyến nghị gốc trước UAT-05C
 
 **CONDITIONAL GO.** Không còn blocker kỹ thuật. Release cần các mục chưa tick ở mục 8. Nếu chi tiết finding bảo mật pilot không được phép công khai, user nên chọn B hoặc C ở mục 7.
 
-## 10. Không thực hiện
+Option B sau đó được duyệt và thực thi. [UAT-05C](UAT-05C-production-history-remediation.md) · [Release gates hiện hành](FINAL-acceptance.md#release-gates)
+
+## 10. Không thực hiện trong lượt UAT-05 gốc
 
 Không tag/publish, không đổi Paseo config, không restart daemon, không sửa Flowly hay golang-core, không rewrite history, không thêm installer/adapter/symlink, không sửa skill global.

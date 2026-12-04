@@ -1,12 +1,22 @@
 # Final Project Acceptance Report
 
-**Trạng thái** — v1.0.0 Release Gate: **AWAITING FINAL ACCEPTANCE**  
+**Trạng thái** — Final Acceptance **AWAITING APPROVAL** · Release Authorization **PENDING** · `v1.0.0` chưa phát hành
+
 **Readiness recommendation** — **CONDITIONAL GO** ([UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05B](UAT-05B-history-remediation-preflight.md) · [UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md))  
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)
 
 ## Tóm tắt
 
-PSS đã hoàn tất các hạng mục release-readiness còn lại trong phạm vi được phép: negative selection, license/portability audit (remediation golang-core đã xác minh, G21-LIC RESOLVED), G22 current-state docs, G23 working-tree sanitization, và regression 8/8. **Không** tạo tag / publish `v1.0.0` trong lượt này.
+PSS đã hoàn tất M0–M6 và các phase UAT áp dụng. L1–L9 đã được chấp nhận. UAT-05C đã thực thi targeted production history scrub theo Option B. Bằng chứng ghi nhận 12/12 safety gates PASS, regression 8/8 PASS và 0 blob nhạy cảm reachable. [Ma trận xác minh UAT-05C](UAT-05C-production-history-remediation.md#3-ma-trận-xác-minh)
+
+## Release gates
+
+| Cổng | Trạng thái hiện hành |
+| --- | --- |
+| Technical Acceptance | **CONDITIONAL GO** theo UAT-05 và UAT-05C. M0–M6 và UAT hoàn tất, L1–L9 **ACCEPTED**. |
+| Security Closure | G23-HIST **RESOLVED** trong lịch sử Git reachable. G23-CRED **OPEN** trong phiên bảo mật riêng. Đề xuất cổng phát hành bắt buộc, cần xác nhận độc lập rằng credential đã lộ không còn hợp lệ. G23-GHCACHE **OPEN**, yêu cầu GitHub Support đã soạn và chưa gửi. Nếu chưa xác minh purge trước phát hành, cần người dùng chấp nhận tường minh rủi ro tồn dư. [Gap Register](release-gap-register.md#sổ-đăng-ký) |
+| Final Acceptance | **AWAITING APPROVAL**. Người dùng quyết định tại A2. |
+| Release Authorization | **PENDING**. Tag và publish cần quyền phát hành riêng. `v1.0.0` chưa phát hành. |
 
 ## Milestone / UAT
 
@@ -20,8 +30,8 @@ PSS đã hoàn tất các hạng mục release-readiness còn lại trong phạm
 | UAT-05 | Báo cáo [UAT-05](UAT-05-final-acceptance.md): **CONDITIONAL GO** |
 | UAT-04 (pilot) | Read-only backend login review completed on golang-core (private findings not republished here) |
 | G21 | **CLOSED** — production Kiro remains rolled-back V2+`--trust-tools` |
-| G22 / G23 | Current-tree **RESOLVED**; historical git exposure assessed, rewrite not performed |
-| v1.0.0 | **AWAITING FINAL ACCEPTANCE** |
+| G22 / G23 | Current-tree **RESOLVED** |
+| UAT-05C / G23-HIST | **CONDITIONAL GO**. Targeted production rewrite hoàn tất, lịch sử reachable **RESOLVED**. [UAT-05C](UAT-05C-production-history-remediation.md) |
 
 ## Acceptance highlights
 
@@ -33,14 +43,14 @@ PSS đã hoàn tất các hạng mục release-readiness còn lại trong phạm
 | Portability (`skills-lock.json`) | **PASS** — GitHub-sourced, commit ghim |
 | Regression suite | **8/8 PASS** |
 
-## Remaining limitations (L1–L9 user-accepted 2026-12-04; G23-HIST pending)
+## Remaining limitations (L1–L9 user-accepted 2026-12-04)
 
-- Kiro via Paseo production: `.agents` shared-path discovery limitation under current launch.  
-- Flowly MCP on Kiro ACP V3: deferred; cause unverified.  
+- Kiro via Paseo production: `.agents` shared-path discovery limitation under current launch. Autonomous real task **NOT VERIFIED**.
+- Flowly MCP on Kiro ACP V3: deferred to Paseo Ecosystem; cause unverified.
 - Antigravity native catalog protocol evidence gap.  
 - G08/G09/G10 deferred surfaces.  
 - Physical portability Path-B.  
-- **G23-HIST:** lịch sử Git reachable đã scrub theo Option B ([UAT-05C](UAT-05C-production-history-remediation.md)). **Còn mở:** GitHub Support cleanup (chưa gửi; commit cũ vẫn truy cập qua SHA), bản sao bên thứ ba, và credential seed dev của pilot (golang-core, OPEN).
+- Danh sách đầy đủ và quyết định gốc nằm trong [UAT-05 L1–L9](UAT-05-final-acceptance.md#6-limitation-đã-được-user-chấp-nhận-l1l9).
 
 ## Checklist người duyệt
 
@@ -48,9 +58,10 @@ PSS đã hoàn tất các hạng mục release-readiness còn lại trong phạm
 - [x] L1–L9 accepted  
 - [x] G23-HIST: Option B chọn  
 - [x] Production history rewrite + force-push — thực thi, xác minh PASS  
-- [ ] Gửi GitHub Support và xác nhận purge  
-- [ ] Credential seed dev của pilot được xử lý  
-- [ ] Final Acceptance / quyền tag `v1.0.0` (separate from this commit)
+- [ ] G23-CRED: xác nhận độc lập credential đã lộ không còn hợp lệ (cổng phát hành bắt buộc được đề xuất).
+- [ ] G23-GHCACHE: xác minh purge hoặc ghi nhận người dùng chấp nhận tường minh rủi ro tồn dư trước phát hành. Bản sao bên thứ ba vẫn có thể tồn tại.
+- [ ] Người dùng duyệt Final Acceptance.
+- [ ] Người dùng cấp Release Authorization riêng cho `v1.0.0`.
 
 ## Liên kết
 

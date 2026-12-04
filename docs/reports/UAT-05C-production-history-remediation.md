@@ -1,6 +1,9 @@
 # UAT-05C Production History Remediation
 
-**Khuyến nghị** — **CONDITIONAL GO** cho Final Acceptance. Lịch sử Git có thể truy cập đã được làm sạch. Còn ba điều kiện ngoài lịch sử Git: GitHub Support cleanup, xử lý credential ở golang-core, và quyền release riêng.  
+**Khuyến nghị Technical Acceptance** — **CONDITIONAL GO**. Targeted production history scrub đã hoàn tất. G23-HIST **RESOLVED** trong lịch sử Git reachable.
+
+**Trạng thái phát hành** — Security Closure còn mở G23-CRED và G23-GHCACHE. Final Acceptance và Release Authorization riêng đều chờ duyệt. `v1.0.0` chưa phát hành. [Release gates](FINAL-acceptance.md#release-gates)
+
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)  
 **Quyền thực hiện** — Option B, force-with-lease tới `main` được cấp tường minh. Rollback, tag và publish không được cấp.
 
@@ -47,6 +50,8 @@ Nội dung mẫu nhận diện và giá trị mật khẩu được giữ trong 
 
 ## 4. Trạng thái theo từng bề mặt
 
+Kiểm tra truy cập qua SHA, fork, PR, tag, release và wiki bên dưới được ghi tại thời điểm xác minh UAT-05C.
+
 | Bề mặt | Trạng thái |
 | --- | --- |
 | Lịch sử Git reachable trên `origin/main` | **REMEDIATED** (mục 3) |
@@ -88,7 +93,7 @@ Kênh: https://support.github.com/contact (chọn "Remove sensitive data from a 
 > Loại dữ liệu: chi tiết một bản đánh giá bảo mật của dự án riêng, và một giá trị mật khẩu môi trường phát triển. Tôi không đính kèm giá trị trong yêu cầu này.  
 > Lịch sử mới: `main` = `1000244eb7d054c878517c10e9f5741875223158`.
 
-Trạng thái: **NOT SUBMITTED**. Kết quả purge chỉ được ghi nhận sau khi GitHub xác nhận bằng văn bản và đã kiểm tra lại bằng API.
+G23-GHCACHE **OPEN**. Yêu cầu ở trạng thái **NOT SUBMITTED**. Kết quả purge chỉ được ghi nhận sau khi GitHub xác nhận bằng văn bản và đã kiểm tra lại bằng API. Nếu purge chưa được xác minh trước phát hành, cần người dùng chấp nhận tường minh rủi ro tồn dư.
 
 ## 7. Yêu cầu bảo mật còn lại cho golang-core
 
@@ -99,7 +104,7 @@ Ghi nhận để xử lý riêng, không thực hiện trong PSS và không sử
 3. Với finding bảo mật của pilot: khắc phục theo mức độ ưu tiên, vì nội dung đã từng công khai.
 4. Nếu seed script vẫn mã hóa cứng giá trị, thay bằng giá trị sinh ngẫu nhiên hoặc biến môi trường và thêm guard cho production.
 
-Trạng thái: **OPEN**. Phía chủ pilot thực hiện.
+G23-CRED **OPEN**, do chủ pilot xử lý trong phiên bảo mật riêng. Đề xuất cổng phát hành bắt buộc cần xác nhận độc lập rằng credential đã lộ không còn hợp lệ.
 
 ## 8. Backup
 
@@ -130,7 +135,7 @@ Repository local của dự án đã được đồng bộ: `main` = `origin/mai
 
 ## 10. Rủi ro ngoài lịch sử còn lại
 
-- Commit cũ còn truy cập được qua SHA tới khi GitHub dọn.
+- GitHub vẫn trả commit cũ qua SHA tại thời điểm xác minh UAT-05C. G23-GHCACHE còn mở.
 - Bản sao bên thứ ba và bản lưu web.
 - Giá trị seed dev vẫn hợp lệ nếu chưa đổi.
 - Bundle local chưa sanitize.

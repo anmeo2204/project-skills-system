@@ -9,7 +9,7 @@ Cập nhật sau [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05
 | RELEASE BLOCKER | Chặn phát hành đến khi xử lý hoặc chấp nhận tường minh |
 | REQUIRED BEFORE RELEASE | Tiêu chí bắt buộc trước release |
 | ACCEPTED LIMITATION | Limitation đã ghi và được user chấp nhận tường minh (L1–L9, 2026-12-04; xem UAT-05) |
-| PROPOSED ACCEPTED LIMITATION | Đề xuất chấp nhận — **chưa** được user duyệt (hiện chỉ còn G23-HIST ở dạng quyết định riêng) |
+| PROPOSED ACCEPTED LIMITATION | Đề xuất chấp nhận đang chờ người dùng duyệt |
 | DEFERRED IMPROVEMENT | Hoãn lại |
 | RESOLVED | Đã PASS / xử lý |
 | NOT VERIFIED | Chưa PASS |
@@ -32,7 +32,7 @@ Cập nhật sau [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05
 | G15 | Lifecycle smoke + isolation | **RESOLVED** | |
 | G16 | architecture.md | **RESOLVED** | |
 | G17–G18 | Lịch sử matrix; stack markers | **ACCEPTED LIMITATION** (L9) | — |
-| G19 | v1.0.0 chưa duyệt | RELEASE BLOCKER (governance) | AWAITING FINAL ACCEPTANCE |
+| G19 | v1.0.0 chưa phát hành | RELEASE BLOCKER (governance) | Final Acceptance và Release Authorization riêng đều chờ người dùng duyệt |
 | G20 | Regression | **RESOLVED** | 8/8 PASS (reconfirmed release-readiness) |
 | G21 | Paseo / Kiro ACP Discovery trên `.agents` | **CLOSED** | Production remains V2+`--trust-tools`; see closure matrix |
 | G21.1 | Migrate plan V3 + Flowly | CONDITIONAL GO (plan) | |
@@ -41,10 +41,10 @@ Cập nhật sau [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05
 | G21-NEG | Negative skill selection | **RESOLVED** | Codex/Cursor/Antigravity PASS |
 | G21-LIC | License/portability golang-security | **RESOLVED** | golang-core `e98c9b7`: lock GitHub-sourced, commit ghim, MIT tại `.agents/licenses/` ([UAT-05](UAT-05-final-acceptance.md)) |
 | G22 | Stale current-state UAT wording | **RESOLVED** | Current docs reconciled in release-readiness package |
-| G23 | Evidence sanitization (working tree) | **RESOLVED** | Tracked evidence sanitized; historical git exposure separate — no rewrite |
-| G23-HIST | Historical evidence in prior commits (repo PUBLIC) | **REACHABLE HISTORY RESOLVED**; cache + credential **OPEN** | Option B executed: `main` `8a8b8b6`→`1000244`, tree identical, gates PASS ([UAT-05C](UAT-05C-production-history-remediation.md)). Old SHAs still served by GitHub until Support purge (request prepared, not submitted). Not claimed erased from third-party copies |
-| G23-CRED | Pilot dev seed password exposed in public history | **OPEN** (golang-core) | Must be rotated/disabled by pilot owner; not reproduced; golang-core untouched |
-| G23-GHCACHE | GitHub cache / unreachable-object cleanup | **OPEN** | Support request drafted in UAT-05C; status NOT SUBMITTED |
+| G23 | Evidence sanitization (working tree) | **RESOLVED** | Tracked evidence sanitized. Production history remediation recorded under G23-HIST. |
+| G23-HIST | Historical evidence in prior commits (repo PUBLIC) | **REACHABLE HISTORY RESOLVED** | Option B executed: `main` `8a8b8b6`→`1000244`, tree identical, 12/12 safety gates PASS, 0 sensitive reachable blobs. Third-party copies may persist. [UAT-05C](UAT-05C-production-history-remediation.md) |
+| G23-CRED | Pilot dev seed credential exposed in public history | **OPEN** | Separate security session. Proposed mandatory release gate requires independent confirmation that the exposed credential is invalid. |
+| G23-GHCACHE | GitHub cache / unreachable-object cleanup | **OPEN** | Support request drafted and **NOT SUBMITTED**. If purge remains unverified before release, the user must explicitly accept the residual risk. [UAT-05C](UAT-05C-production-history-remediation.md#6-yêu-cầu-github-support-đã-soạn-chưa-gửi) |
 
 ## Cổng
 
@@ -54,4 +54,7 @@ Cập nhật sau [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05
 | UAT-02 Pilot | Onboarding PASS; UAT-03 CONDITIONAL; UAT-04 completed (pilot docs) |
 | Release readiness | **CONDITIONAL GO** |
 | UAT-05 Final Acceptance report | **CONDITIONAL GO** — [report](UAT-05-final-acceptance.md) |
-| v1.0.0 Release | AWAITING FINAL ACCEPTANCE |
+| Technical Acceptance | **CONDITIONAL GO** · L1–L9 **ACCEPTED** |
+| Security Closure | **OPEN** · G23-CRED và G23-GHCACHE |
+| Final Acceptance | **AWAITING APPROVAL** |
+| Release Authorization | **PENDING** · `v1.0.0` chưa phát hành. [Release gates](FINAL-acceptance.md#release-gates) |
