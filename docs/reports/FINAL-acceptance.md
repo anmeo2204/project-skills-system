@@ -26,7 +26,7 @@ Phát hành v1.0.0 **chưa** được thực hiện.
 
 | Mục | Trạng thái | Hành động đề nghị |
 | --- | --- | --- |
-| G05 Cursor Global Management Skill | NOT VERIFIED (auth/keychain isolation) | Duyệt ALT-1/2/3 trong [auth analysis](UAT-01-g05-auth-analysis.md) |
+| G05 Cursor Global Management Skill | **PASS** (ALT-3 Step 2; cleanup pending) | Duyệt cleanup [Step 2 cleanup plan](UAT-01-g05-alt3-step2.md); rồi Step 4 |
 
 ## Checklist người duyệt
 

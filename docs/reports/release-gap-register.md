@@ -20,7 +20,7 @@ Lịch sử phân loại UAT-00 được giữ. Các dòng dưới phản ánh t
 | ID | Mục | Phân loại | Evidence / ghi chú |
 | --- | --- | --- | --- |
 | G01–G04 | Lifecycle, runtime, Antigravity global, Kiro symlink | RESOLVED | M3–M4 |
-| G05 | Cursor Global Management Skill Distribution | REQUIRED BEFORE RELEASE · **NOT VERIFIED** | Official path OK; macOS Keychain dùng chung khiến isolated HOME login fail (exit 154). Limitation auth — chờ ALT-1/2/3. [Auth analysis](UAT-01-g05-auth-analysis.md) |
+| G05 | Cursor Global Management Skill Distribution | **RESOLVED (PASS)** — cleanup chờ Step 3 | ALT-3: user-scope tại `~/.cursor/skills/manage-project-skills` verified. [Step 2](UAT-01-g05-alt3-step2.md). Tài nguyên thử còn trên disk đến khi cleanup được duyệt. |
 | G06 | Cursor Native Skill Discovery (bắt buộc) | **RESOLVED** (PASS) | Catalog session project `.agents/skills/`; tách khỏi G10. UAT-01 |
 | G07 | Cursor ACP Loading | RESOLVED | M6 |
 | G08 | Kiro nested CWD | DEFERRED / limitation workaround | — |

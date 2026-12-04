@@ -8,7 +8,7 @@ Không đánh `PASS` khi thiếu evidence. Không Adapter/Wrapper/nhân bản Sk
 
 | Mục | Trạng thái | Ảnh hưởng thực tế | Ghi chú |
 | --- | --- | --- | --- |
-| Cursor Global Management Skill Distribution (G05) | NOT VERIFIED | Không chứng minh user-global an toàn: isolated HOME vẫn dùng Login Keychain chung; login fail exit 154 | Official paths giữ nguyên. Không xóa Keychain. Phương án ALT-1/2/3: [auth analysis](UAT-01-g05-auth-analysis.md) |
+| Cursor Global Management Skill Distribution (G05) | **PASS** (ALT-3) | User-scope skill tại `~/.cursor/skills/manage-project-skills` xuất hiện catalog native, load canonical, exec + reuse 2 fixtures | [Step 2](UAT-01-g05-alt3-step2.md). Cleanup chưa chạy — chờ duyệt Step 3 |
 | Cursor Native Skill Discovery (G06) | **PASS** | Project skills trong `.agents/skills/` xuất hiện ở catalog session không qua glob | Desktop/Picker **không** thuộc tiêu chí này (G10) |
 | Cursor Loading qua ACP | PASS | Giữ evidence M6 | — |
 
