@@ -1,201 +1,201 @@
 {
-  "agentId": "[redacted-uuid]",
+  "agentId": "<REDACTED_UUID>",
   "reads": [
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/SKILL.md"
+      "path": "<PILOT_REPO>/.agents/skills/golang-security/SKILL.md"
     },
     {
       "status": "completed",
-      "path": "/Users/[redacted]/.agents/skills/review-security/SKILL.md"
+      "path": "<HOME>/.agents/skills/review-security/SKILL.md"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/docs/README.md"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/checklist.md"
+      "path": "<PILOT_REPO>/.agents/skills/golang-security/references/checklist.md"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/cookies.md"
+      "path": "<PILOT_REPO>/.agents/skills/golang-security/references/cookies.md"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/docs/identity.md"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/cmd/api/main.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/app/routes.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/config/config.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/platform/httpapi/middleware.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/modules/identity/identityhttp/handler.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/modules/identity/identityhttp/limiter.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/modules/identity/service.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/modules/identity/password.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/modules/identity/repository.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/modules/identity/postgres/repository.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/platform/httpapi/binding.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/platform/httpapi/response.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/shared/apperror/error.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/migrations/20261109000100_identity.sql"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/migrations/20261125000100_auth_generation.sql"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/modules/identity/administration.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/modules/identity/postgres/administration.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/modules/rbac/authorization.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/seeders/user.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/cmd/create-user/main.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/platform/database/database.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/go.mod"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/modules/identity/identityhttp/handler_test.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/cmd/db-seed/main.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/seeders/seeders.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/seeders/role.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/modules/rbac/postgres/repository.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/network.md"
+      "path": "<PILOT_REPO>/.agents/skills/golang-security/references/network.md"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/architecture.md"
+      "path": "<PILOT_REPO>/.agents/skills/golang-security/references/architecture.md"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/logging.md"
+      "path": "<PILOT_REPO>/.agents/skills/golang-security/references/logging.md"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/secrets.md"
+      "path": "<PILOT_REPO>/.agents/skills/golang-security/references/secrets.md"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/threat-modeling.md"
+      "path": "<PILOT_REPO>/.agents/skills/golang-security/references/threat-modeling.md"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/cmd/cleanup-sessions/main.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/modules/identity/service_test.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/.env.example"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/.gitignore"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/Makefile"
+      "path": "<PILOT_REPO>/Makefile"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/cmd/db-seed/main_test.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/cmd/rbac-bootstrap/main.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/modules/rbac/permissions.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/app/routes_list_test.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/modules/identity/administrationhttp/handler.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     },
     {
       "status": "completed",
-      "path": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/modules/identity/managementpg/locks.go"
+      "path": "<PILOT_REPO>/<private-source-file>"
     }
   ],
   "commands": [
@@ -211,7 +211,7 @@
     },
     {
       "status": "completed",
-      "command": "find backend/internal/modules/identity -type f | sort",
+      "command": "find <private-auth-module> -type f | sort",
       "name": "run_command"
     },
     {
@@ -221,7 +221,7 @@
     },
     {
       "status": "completed",
-      "command": "cd backend && go test -race ./internal/modules/identity ./internal/modules/identity/identityhttp ./internal/config ./internal/platform/httpapi",
+      "command": "cd backend && go test -race <private-auth-packages>",
       "name": "run_command"
     },
     {
@@ -241,24 +241,24 @@
     }
   ],
   "skills_paths_observed": [
-    "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/threat-modeling.md",
-    "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/checklist.md",
-    "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/SKILL.md",
-    "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/cookies.md",
-    "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/architecture.md",
-    "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/logging.md",
-    "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/secrets.md",
-    "/Users/[redacted]/.agents/skills/review-security/SKILL.md",
-    "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/network.md"
+    "<PILOT_REPO>/.agents/skills/golang-security/references/threat-modeling.md",
+    "<PILOT_REPO>/.agents/skills/golang-security/references/checklist.md",
+    "<PILOT_REPO>/.agents/skills/golang-security/SKILL.md",
+    "<PILOT_REPO>/.agents/skills/golang-security/references/cookies.md",
+    "<PILOT_REPO>/.agents/skills/golang-security/references/architecture.md",
+    "<PILOT_REPO>/.agents/skills/golang-security/references/logging.md",
+    "<PILOT_REPO>/.agents/skills/golang-security/references/secrets.md",
+    "<HOME>/.agents/skills/review-security/SKILL.md",
+    "<PILOT_REPO>/.agents/skills/golang-security/references/network.md"
   ],
   "references_observed": [
-    "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/threat-modeling.md",
-    "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/checklist.md",
-    "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/cookies.md",
-    "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/architecture.md",
-    "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/logging.md",
-    "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/secrets.md",
-    "/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security/references/network.md"
+    "<PILOT_REPO>/.agents/skills/golang-security/references/threat-modeling.md",
+    "<PILOT_REPO>/.agents/skills/golang-security/references/checklist.md",
+    "<PILOT_REPO>/.agents/skills/golang-security/references/cookies.md",
+    "<PILOT_REPO>/.agents/skills/golang-security/references/architecture.md",
+    "<PILOT_REPO>/.agents/skills/golang-security/references/logging.md",
+    "<PILOT_REPO>/.agents/skills/golang-security/references/secrets.md",
+    "<PILOT_REPO>/.agents/skills/golang-security/references/network.md"
   ],
   "markers": {
     "mentions_STRIDE": true,

@@ -4,7 +4,7 @@
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)  
 **Baseline PSS** — `729754d`  
 **Binary** — `kiro-cli 3.8.2` · Paseo Desktop CLI `0.18.1`  
-**Pilot cwd** — `/Volumes/Work/alvenix/projects/golang-core`
+**Pilot cwd** — `<PILOT_REPO>`
 
 Evidence: [`docs/reports/evidence/g21-2-kiro-acp-v3-prod/`](evidence/g21-2-kiro-acp-v3-prod/)  
 Prior: [G21](kiro-acp-engine-verification.md) · [G21.1](g21-kiro-acp-v3-remediation-preflight.md)
@@ -51,7 +51,7 @@ Prior: [G21](kiro-acp-engine-verification.md) · [G21.1](g21-kiro-acp-v3-remedia
 | 2 | Session create / model | **PASS** | `paseo run` completed; `Model: auto`; modes vibe/spec/… |
 | 3 | Global Skill Discovery | **PASS** | Catalog lists `manage-project-skills` |
 | 4 | Project Skill Discovery | **PASS** | Catalog lists `golang-security` |
-| 5 | Native load `manage-project-skills` | **PASS** | Logs: Loaded skill → `/Users/[redacted]/.agents/skills/manage-project-skills` |
+| 5 | Native load `manage-project-skills` | **PASS** | Logs: Loaded skill → `<HOME>/.agents/skills/manage-project-skills` |
 | 6 | Native load `golang-security` | **PASS** | Logs: Loaded skill → `…/golang-core/.agents/skills/golang-security` |
 | 7 | Progressive Loading | **PASS** (observed) | Catalog metadata trước; body qua load / permission — không đọc reference trừ khi load |
 | 8 | Flowly MCP injection / discovery | **FAIL** | Agent report + logs: **no** `flowly_*` tools; only core/ACP tools |

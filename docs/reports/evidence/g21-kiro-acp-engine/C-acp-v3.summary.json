@@ -4,10 +4,10 @@
     "acp",
     "--agent-engine=v3"
   ],
-  "cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "cwd": "<PILOT_REPO>",
   "agent_engine_arg": "v3",
   "exit_code": 0,
-  "session_id": "sess_[redacted]-7b12-4115-a52b-fb4c29b69407",
+  "session_id": "<REDACTED_SESSION_ID>",
   "event_count": 77,
   "prompt_sent": true,
   "available_commands_updates": [

@@ -4,7 +4,7 @@
     "model": "gpt-6.2-sol",
     "mode": "auto",
     "status": "idle",
-    "cwd": "/Volumes/Work/alvenix/projects/golang-core",
+    "cwd": "<PILOT_REPO>",
     "tool_timeline": [
       {
         "tool": "shell",
@@ -40,7 +40,7 @@
     "model": "-",
     "mode": "agent",
     "status": "idle",
-    "cwd": "/Volumes/Work/alvenix/projects/golang-core",
+    "cwd": "<PILOT_REPO>",
     "tool_timeline": [
       {
         "tool": "search",
@@ -71,13 +71,13 @@
       {
         "tool": "read",
         "status": "completed",
-        "filePath": "/Volumes/Work/alvenix/projects/golang-core/Makefile",
+        "filePath": "<PILOT_REPO>/Makefile",
         "detailType": "read"
       },
       {
         "tool": "execute",
         "status": "completed",
-        "command": "ls backend/internal/app backend/internal/config backend/internal/modules backend/internal/platform backend/internal/shared; echo '---'; find . -name 'Makefile*' -o -name 'makefile*' 2>/dev/null | head",
+        "command": "ls <private-backend-packages>; find . -name \"Makefile*\" | head",
         "detailType": "shell"
       }
     ],
@@ -89,7 +89,7 @@
     "model": "gemini-4-neon",
     "mode": "default",
     "status": "idle",
-    "cwd": "/Volumes/Work/alvenix/projects/golang-core",
+    "cwd": "<PILOT_REPO>",
     "tool_timeline": [
       {
         "tool": "run_command",
@@ -100,7 +100,7 @@
       {
         "tool": "read_file",
         "status": "completed",
-        "filePath": "/Volumes/Work/alvenix/projects/golang-core/Makefile",
+        "filePath": "<PILOT_REPO>/Makefile",
         "detailType": "read"
       },
       {
@@ -112,7 +112,7 @@
       {
         "tool": "read_file",
         "status": "completed",
-        "filePath": "/Volumes/Work/alvenix/projects/golang-core/backend/internal/app/routes.go",
+        "filePath": "<PILOT_REPO>/<private-source-file>",
         "detailType": "read"
       }
     ],

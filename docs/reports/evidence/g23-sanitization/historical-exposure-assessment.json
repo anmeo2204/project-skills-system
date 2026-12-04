@@ -1,7 +1,19 @@
 {
   "assessment_date": "2026-12-04",
-  "working_tree": "sanitized \u2014 residuals 0 for username/home/uuid/wks/sess/email patterns after G23 pass",
-  "historical_git": "Prior commits on main may still contain unsanitized evidence (personal paths, session ids, detailed pilot security narratives). No history rewrite or force-push performed.",
-  "recommendation": "Keep working tree clean; obtain explicit approval before any history scrub.",
+  "scope": "origin/main at 2daccde (32 commits), repository visibility PUBLIC",
+  "method": "git grep over every commit reachable from origin/main; counts are distinct file paths with at least one pattern match; values are not reproduced",
+  "working_tree": "sanitized: independent second scan (python regex, separate from git grep) found 0 residual home/volume paths, file URIs, UUIDs, emails, hostnames",
+  "historical_git": {
+    "home_directory_paths": {"files": 48, "status": "CONFIRMED in public history"},
+    "volume_or_project_paths": {"files": 51, "status": "CONFIRMED in public history"},
+    "file_uri_paths": {"files": 20, "status": "CONFIRMED in public history"},
+    "session_workspace_ids_uuid_pattern": {"files": 29, "status": "CONFIRMED in public history (pattern match; not all verified as live IDs)"},
+    "machine_account_username_in_paths": {"files": 57, "status": "CONFIRMED; same string is the public GitHub owner slug, so not secret by itself"},
+    "pilot_repository_name": {"files": 63, "status": "CONFIRMED; name appears intentionally in current docs"},
+    "private_pilot_security_findings": {"files": 4, "status": "CONFIRMED: severity-ranked findings F-01..F-06 with detail in earlier Antigravity evidence (assistant output, logs, matrix, report); current tree keeps only redacted summary"},
+    "credentials_or_tokens": {"files": 0, "status": "NOT FOUND (API key, GitHub token, AWS key, Slack token, private key header, bearer token patterns)"},
+    "email_addresses": {"files": 0, "status": "NOT FOUND"}
+  },
+  "recommendation": "No rewrite performed. Decision required from user: (A) accept exposure; (B) approved targeted history scrub of the files holding private pilot security findings, then force-push, notify collaborators, check forks and cached views; (C) B for all categories. Recommended: B for private security findings if the pilot findings are not yet remediated, otherwise A. Rotation is not needed because no credentials were found.",
   "user_accepted_limitation": false
 }

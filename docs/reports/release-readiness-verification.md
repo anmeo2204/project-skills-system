@@ -1,5 +1,7 @@
 # PSS Release Readiness Verification
 
+> Cập nhật: license/portability đã RESOLVED và exposure lịch sử đã được đánh giá chi tiết trong [UAT-05](UAT-05-final-acceptance.md). Các dòng bên dưới là kết quả tại baseline `2daccde`.
+
 **Recommendation** — **CONDITIONAL GO** for user Final Acceptance of PSS v1.0.0 (no tag/publish in this lượt).  
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)  
 **Baseline PSS** — `5c1105c` → commit of this package  
@@ -19,7 +21,7 @@ Deliverables: [Negative Selection](negative-skill-selection-verification.md) · 
 | Skill discovery / installation / lifecycle | **PASS** (with notes) | Shared Global Management Skill verified; project skill install via upstream skills CLI; lifecycle smoke PASS |
 | Native selection + progressive loading | **Qualified PASS** | Cursor/Codex/Antigravity demonstrated selection/loading on relevant tasks; Antigravity catalog lacks independent ACP protocol capture → **Qualified PASS** ([antigravity-real-task-verification](antigravity-real-task-verification.md)) |
 | Negative selection | **PASS** | Codex/Cursor/Antigravity: unrelated task did not load `golang-security` body/refs |
-| License and portability | **Qualified PASS** | Upstream MIT PASS; content reproducible; pilot `skills-lock.json` non-portable → golang-core remediation **awaiting approval** |
+| License and portability | **PASS** (UAT-05) | MIT preserved; golang-core `e98c9b7` lock portable and restorable |
 | Provider limitations | **Documented** | See matrix below — **not** user-accepted unless separately approved |
 | Documentation consistency (G22) | **PASS** (this package) | Current-state claims reconciled; historical reports preserved |
 | Evidence hygiene (G23) | **PASS** (working tree) | Tracked evidence sanitized; **historical git exposure** assessed separately — no history rewrite |
@@ -59,7 +61,7 @@ Public git history prior to this commit may still contain usernames, absolute ho
 ## 5. Remaining blockers / open items before claiming unconditional v1.0.0
 
 1. **User Final Acceptance** of v1.0.0 (governance) — still required.  
-2. **golang-core `skills-lock.json` portability remediation** — plan ready; awaits separate approval.  
+2. ~~golang-core `skills-lock.json` portability remediation~~ — **RESOLVED** at golang-core `e98c9b7` (UAT-05).  
 3. **Proposed ACCEPTED LIMITATION candidates** (need explicit user approval): Kiro-via-Paseo shared-path discovery under current production launch; Antigravity catalog protocol gap; skills CLI omitting root `LICENSE` beside copied skill; deferred Desktop pickers (G09/G10); Kiro nested CWD (G08); physical machine portability Path-B.  
 4. **DEFERRED**: Flowly@Kiro ACP V3 root-cause (Paseo Ecosystem); Kiro autonomous real-task via Paseo.  
 5. **Historical G23 exposure** in git history — decision pending (no force-push/rewrite without approval).

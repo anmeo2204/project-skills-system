@@ -1,5 +1,5 @@
 {
-  "Id": "[redacted-uuid]",
+  "Id": "<REDACTED_UUID>",
   "Name": "PSS G21-closure Antigravity catalog verify",
   "Provider": "antigravity",
   "Model": "gemini-4-neon",
@@ -8,7 +8,7 @@
   "Archived": false,
   "ArchivedAt": null,
   "Mode": "full-access",
-  "Cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "Cwd": "<PILOT_REPO>",
   "CreatedAt": "2026-12-04T07:59:21.345Z",
   "UpdatedAt": "2026-12-04T07:59:46.046Z",
   "LastUsage": {
@@ -47,5 +47,5 @@
   ],
   "PendingPermissions": [],
   "Worktree": null,
-  "ParentAgentId": "[redacted-uuid]"
+  "ParentAgentId": "<REDACTED_UUID>"
 }

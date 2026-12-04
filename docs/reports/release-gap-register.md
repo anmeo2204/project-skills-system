@@ -1,6 +1,6 @@
 # Release Gap Register
 
-Cập nhật sau [Release Readiness Verification](release-readiness-verification.md) · [G21 Closure](g21-closure.md) · [UAT-01 Closure](UAT-01-closure.md)
+Cập nhật sau [UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md) · [G21 Closure](g21-closure.md) · [UAT-01 Closure](UAT-01-closure.md)
 
 ## Thang phân loại
 
@@ -39,10 +39,10 @@ Cập nhật sau [Release Readiness Verification](release-readiness-verification
 | G21.2 | Production V3 migrate | **NO-GO** (rolled back) | Flowly cause unverified; deferred Ecosystem task |
 | G21-AGY | Antigravity real-task | **QUALIFIED PASS** | Runtime load PASS; catalog protocol not independently captured |
 | G21-NEG | Negative skill selection | **RESOLVED** | Codex/Cursor/Antigravity PASS |
-| G21-LIC | License/portability golang-security | **QUALIFIED PASS** | MIT PASS; lock portability remediation awaits golang-core approval |
+| G21-LIC | License/portability golang-security | **RESOLVED** | golang-core `e98c9b7`: lock GitHub-sourced, commit ghim, MIT tại `.agents/licenses/` ([UAT-05](UAT-05-final-acceptance.md)) |
 | G22 | Stale current-state UAT wording | **RESOLVED** | Current docs reconciled in release-readiness package |
 | G23 | Evidence sanitization (working tree) | **RESOLVED** | Tracked evidence sanitized; historical git exposure separate — no rewrite |
-| G23-HIST | Historical evidence in prior commits | PROPOSED ACCEPTED LIMITATION / decision pending | Needs explicit user decision; no force-push without approval |
+| G23-HIST | Historical evidence in prior commits (repo PUBLIC) | PROPOSED ACCEPTED LIMITATION / decision pending | Exposure confirmed: paths, file URI, UUID, private pilot findings F-01..F-06; no credentials. Options A/B/C in UAT-05; no force-push without approval |
 
 ## Cổng
 
@@ -51,4 +51,5 @@ Cập nhật sau [Release Readiness Verification](release-readiness-verification
 | UAT-01 | GO |
 | UAT-02 Pilot | Onboarding PASS; UAT-03 CONDITIONAL; UAT-04 completed (pilot docs) |
 | Release readiness | **CONDITIONAL GO** |
+| UAT-05 Final Acceptance report | **CONDITIONAL GO** — [report](UAT-05-final-acceptance.md) |
 | v1.0.0 Release | AWAITING FINAL ACCEPTANCE |

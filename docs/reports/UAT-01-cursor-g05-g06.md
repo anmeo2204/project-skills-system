@@ -1,6 +1,6 @@
 # UAT-01 Evidence — Cursor G05 / G06
 
-Ngày 2026-12-04 (Asia/Ho_Chi_Minh) · Cursor Agent `2026.12.02-8b70b6c` · fixture `/private/tmp/pss-uat01.a7dm__fl` · [PSS-15](../decisions.md#pss-15--chấp-nhận-uat-00-và-ủy-quyền-uat-01)
+Ngày 2026-12-04 (Asia/Ho_Chi_Minh) · Cursor Agent `2026.12.02-8b70b6c` · fixture `<TMP_FIXTURE>` · [PSS-15](../decisions.md#pss-15--chấp-nhận-uat-00-và-ủy-quyền-uat-01)
 
 Nguồn official: [Cursor Agent Skills](https://cursor.com/docs/context/skills) — project `.agents/skills/` / `.cursor/skills/`; user `~/.agents/skills/` / `~/.cursor/skills/`.
 

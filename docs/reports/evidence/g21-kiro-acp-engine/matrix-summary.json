@@ -2,13 +2,13 @@
   "kiro_cli": "3.8.2",
   "golang_core": "b173526",
   "pss_baseline": "d4ddb3f",
-  "cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "cwd": "<PILOT_REPO>",
   "cases": {
     "A": {
       "cmd": "kiro-cli chat --agent-engine v3",
       "mps": true,
       "gs": true,
-      "load_mps_path": "/Users/[redacted]/.agents/skills/manage-project-skills"
+      "load_mps_path": "<HOME>/.agents/skills/manage-project-skills"
     },
     "B": {
       "cmd": "kiro-cli acp (default)",

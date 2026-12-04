@@ -2,7 +2,7 @@
   {
     "file": "docs/reports/evidence/g05-alt3-step2/trace-summary.json",
     "hits": {
-      "username_anmeo": 6,
+      "local_username": 6,
       "users_home": 6
     }
   },
@@ -16,7 +16,7 @@
   {
     "file": "docs/reports/evidence/g05-alt3-step2/v2-load-a.stream.jsonl",
     "hits": {
-      "username_anmeo": 7,
+      "local_username": 7,
       "users_home": 7,
       "uuid": 60,
       "tokenish": 6
@@ -25,7 +25,7 @@
   {
     "file": "docs/reports/evidence/g05-alt3-step2/v3-exec-a.stream.jsonl",
     "hits": {
-      "username_anmeo": 6,
+      "local_username": 6,
       "users_home": 6,
       "uuid": 162,
       "tokenish": 6
@@ -34,7 +34,7 @@
   {
     "file": "docs/reports/evidence/g05-alt3-step2/v4-reuse-b.stream.jsonl",
     "hits": {
-      "username_anmeo": 8,
+      "local_username": 8,
       "users_home": 8,
       "uuid": 63,
       "tokenish": 6
@@ -43,7 +43,7 @@
   {
     "file": "docs/reports/evidence/g21-1-kiro-acp-v3-preflight/acp-v3-skill-load.raw.json",
     "hits": {
-      "username_anmeo": 367,
+      "local_username": 367,
       "users_home": 369,
       "uuid": 252,
       "sess": 206,
@@ -53,7 +53,7 @@
   {
     "file": "docs/reports/evidence/g21-1-kiro-acp-v3-preflight/acp-v3-skill-load.summary.json",
     "hits": {
-      "username_anmeo": 1,
+      "local_username": 1,
       "users_home": 1,
       "sess": 1
     }
@@ -115,7 +115,7 @@
   {
     "file": "docs/reports/evidence/g21-kiro-acp-engine/A-chat-v3-load.stream.jsonl",
     "hits": {
-      "username_anmeo": 124,
+      "local_username": 124,
       "users_home": 123,
       "uuid": 86,
       "sess": 61,
@@ -125,7 +125,7 @@
   {
     "file": "docs/reports/evidence/g21-kiro-acp-engine/A-chat-v3.stream.jsonl",
     "hits": {
-      "username_anmeo": 79,
+      "local_username": 79,
       "users_home": 79,
       "uuid": 148,
       "sess": 69,
@@ -148,7 +148,7 @@
   {
     "file": "docs/reports/evidence/g21-kiro-acp-engine/C-acp-v3.raw.json",
     "hits": {
-      "username_anmeo": 282,
+      "local_username": 282,
       "users_home": 282,
       "uuid": 254,
       "sess": 148,
@@ -164,49 +164,49 @@
   {
     "file": "docs/reports/evidence/g21-kiro-acp-engine/matrix-summary.json",
     "hits": {
-      "username_anmeo": 1,
+      "local_username": 1,
       "users_home": 1
     }
   },
   {
     "file": "docs/reports/evidence/global-mgmt-skill/codex-catalog-project-a-excerpt.json",
     "hits": {
-      "username_anmeo": 1,
+      "local_username": 1,
       "users_home": 1
     }
   },
   {
     "file": "docs/reports/evidence/global-mgmt-skill/codex-catalog-project-a.json",
     "hits": {
-      "username_anmeo": 44,
+      "local_username": 44,
       "users_home": 44
     }
   },
   {
     "file": "docs/reports/evidence/global-mgmt-skill/codex-catalog-project-b-excerpt.json",
     "hits": {
-      "username_anmeo": 1,
+      "local_username": 1,
       "users_home": 1
     }
   },
   {
     "file": "docs/reports/evidence/global-mgmt-skill/codex-catalog-project-b.json",
     "hits": {
-      "username_anmeo": 44,
+      "local_username": 44,
       "users_home": 44
     }
   },
   {
     "file": "docs/reports/evidence/global-mgmt-skill/codex-catalog-summary.json",
     "hits": {
-      "username_anmeo": 6,
+      "local_username": 6,
       "users_home": 6
     }
   },
   {
     "file": "docs/reports/evidence/global-mgmt-skill/codex-v3-exec-a.jsonl",
     "hits": {
-      "username_anmeo": 12,
+      "local_username": 12,
       "users_home": 3,
       "uuid": 1,
       "tokenish": 5
@@ -215,7 +215,7 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill/codex-v4-reuse-b.jsonl",
     "hits": {
-      "username_anmeo": 8,
+      "local_username": 8,
       "users_home": 4,
       "uuid": 1,
       "tokenish": 5
@@ -224,14 +224,14 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill/cursor-trace-summary.json",
     "hits": {
-      "username_anmeo": 10,
+      "local_username": 10,
       "users_home": 10
     }
   },
   {
     "file": "docs/reports/evidence/global-mgmt-skill/cursor-v1-catalog-a.stream.jsonl",
     "hits": {
-      "username_anmeo": 79,
+      "local_username": 79,
       "users_home": 79,
       "uuid": 53,
       "tokenish": 6
@@ -240,7 +240,7 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill/cursor-v2-load-a.stream.jsonl",
     "hits": {
-      "username_anmeo": 6,
+      "local_username": 6,
       "users_home": 6,
       "uuid": 36,
       "tokenish": 6
@@ -249,7 +249,7 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill/cursor-v3-exec-a.stream.jsonl",
     "hits": {
-      "username_anmeo": 7,
+      "local_username": 7,
       "users_home": 7,
       "uuid": 144,
       "tokenish": 6
@@ -258,7 +258,7 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill/cursor-v4-reuse-b.stream.jsonl",
     "hits": {
-      "username_anmeo": 17,
+      "local_username": 17,
       "users_home": 17,
       "uuid": 79,
       "tokenish": 6
@@ -267,21 +267,21 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill/meta.json",
     "hits": {
-      "username_anmeo": 2,
+      "local_username": 2,
       "users_home": 2
     }
   },
   {
     "file": "docs/reports/evidence/global-mgmt-skill-extended/agy-trace-summary-c.json",
     "hits": {
-      "username_anmeo": 10,
+      "local_username": 10,
       "users_home": 10
     }
   },
   {
     "file": "docs/reports/evidence/global-mgmt-skill-extended/agy-trace-summary.json",
     "hits": {
-      "username_anmeo": 13,
+      "local_username": 13,
       "users_home": 13,
       "uuid": 10
     }
@@ -289,7 +289,7 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill-extended/agy-v1-catalog-a.stream.jsonl",
     "hits": {
-      "username_anmeo": 10,
+      "local_username": 10,
       "users_home": 12,
       "uuid": 230,
       "tokenish": 10
@@ -298,7 +298,7 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill-extended/agy-v2c-load-a.stream.jsonl",
     "hits": {
-      "username_anmeo": 5,
+      "local_username": 5,
       "users_home": 7,
       "uuid": 75,
       "tokenish": 15
@@ -307,7 +307,7 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill-extended/agy-v3e-exec-a.stream.jsonl",
     "hits": {
-      "username_anmeo": 11,
+      "local_username": 11,
       "users_home": 10,
       "uuid": 97,
       "tokenish": 20
@@ -316,7 +316,7 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill-extended/agy-v4e-reuse-b.stream.jsonl",
     "hits": {
-      "username_anmeo": 7,
+      "local_username": 7,
       "users_home": 5,
       "uuid": 45,
       "tokenish": 15
@@ -325,14 +325,14 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill-extended/kiro-trace-summary-b.json",
     "hits": {
-      "username_anmeo": 11,
+      "local_username": 11,
       "users_home": 9
     }
   },
   {
     "file": "docs/reports/evidence/global-mgmt-skill-extended/kiro-trace-summary.json",
     "hits": {
-      "username_anmeo": 16,
+      "local_username": 16,
       "users_home": 16,
       "tokenish": 4
     }
@@ -340,7 +340,7 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill-extended/kiro-v1-catalog-a.stream.jsonl",
     "hits": {
-      "username_anmeo": 46,
+      "local_username": 46,
       "users_home": 46,
       "uuid": 244,
       "sess": 100,
@@ -350,7 +350,7 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill-extended/kiro-v2b-load-a.stream.jsonl",
     "hits": {
-      "username_anmeo": 90,
+      "local_username": 90,
       "users_home": 91,
       "uuid": 119,
       "sess": 71,
@@ -360,7 +360,7 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill-extended/kiro-v3d-exec-a.stream.jsonl",
     "hits": {
-      "username_anmeo": 99,
+      "local_username": 99,
       "users_home": 92,
       "uuid": 208,
       "sess": 107,
@@ -370,7 +370,7 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill-extended/kiro-v4b-reuse-b.stream.jsonl",
     "hits": {
-      "username_anmeo": 101,
+      "local_username": 101,
       "users_home": 96,
       "uuid": 193,
       "sess": 102,
@@ -380,21 +380,21 @@
   {
     "file": "docs/reports/evidence/global-mgmt-skill-extended/meta.json",
     "hits": {
-      "username_anmeo": 3,
+      "local_username": 3,
       "users_home": 3
     }
   },
   {
     "file": "docs/reports/evidence/global-mgmt-skill-extended/paseo-diagnostic-agy.json",
     "hits": {
-      "username_anmeo": 18,
+      "local_username": 18,
       "users_home": 18
     }
   },
   {
     "file": "docs/reports/evidence/global-mgmt-skill-extended/paseo-diagnostic-kiro.json",
     "hits": {
-      "username_anmeo": 1,
+      "local_username": 1,
       "users_home": 1
     }
   },
@@ -408,7 +408,7 @@
   {
     "file": "docs/reports/evidence/negative-skill-selection/antigravity.logs.json",
     "hits": {
-      "username_anmeo": 9,
+      "local_username": 9,
       "uuid": 3
     }
   },
@@ -434,7 +434,7 @@
   {
     "file": "docs/reports/evidence/negative-skill-selection/codex.logs.json",
     "hits": {
-      "username_anmeo": 2,
+      "local_username": 2,
       "uuid": 7,
       "tokenish": 2
     }
@@ -514,14 +514,14 @@
   {
     "file": "docs/reports/kiro-acp-engine-verification.md",
     "hits": {
-      "username_anmeo": 1,
+      "local_username": 1,
       "users_home": 1
     }
   },
   {
     "file": "docs/reports/M5-closure.md",
     "hits": {
-      "username_anmeo": 1
+      "local_username": 1
     }
   },
   {
@@ -533,7 +533,7 @@
   {
     "file": "docs/reports/UAT-01-g05-alt3-step3-cleanup.md",
     "hits": {
-      "username_anmeo": 1,
+      "local_username": 1,
       "users_home": 1
     }
   },
@@ -546,20 +546,20 @@
   {
     "file": "docs/reports/global-management-skill-installation.md",
     "hits": {
-      "username_anmeo": 8,
+      "local_username": 8,
       "users_home": 8
     }
   },
   {
     "file": "docs/reports/M2-closure.md",
     "hits": {
-      "username_anmeo": 1
+      "local_username": 1
     }
   },
   {
     "file": "docs/reports/UAT-01-g05-alt3-step2.md",
     "hits": {
-      "username_anmeo": 6,
+      "local_username": 6,
       "users_home": 6,
       "tokenish": 1
     }
@@ -567,7 +567,7 @@
   {
     "file": "docs/reports/g21-kiro-acp-v3-remediation-preflight.md",
     "hits": {
-      "username_anmeo": 1,
+      "local_username": 1,
       "users_home": 1,
       "tokenish": 1
     }
@@ -575,7 +575,7 @@
   {
     "file": "docs/reports/M4-closure.md",
     "hits": {
-      "username_anmeo": 1,
+      "local_username": 1,
       "users_home": 1,
       "tokenish": 1
     }
@@ -583,7 +583,7 @@
   {
     "file": "docs/reports/kiro-runtime-discovery-investigation.md",
     "hits": {
-      "username_anmeo": 1,
+      "local_username": 1,
       "users_home": 1,
       "uuid": 1,
       "tokenish": 2
@@ -592,7 +592,7 @@
   {
     "file": "docs/reports/UAT-00-cross-milestone-audit.md",
     "hits": {
-      "username_anmeo": 1,
+      "local_username": 1,
       "tokenish": 2
     }
   },
@@ -605,7 +605,7 @@
   {
     "file": "docs/reports/UAT-01-g05-alt3-preflight.md",
     "hits": {
-      "username_anmeo": 5,
+      "local_username": 5,
       "users_home": 5,
       "tokenish": 1
     }
@@ -613,7 +613,7 @@
   {
     "file": "docs/reports/M1-closure.md",
     "hits": {
-      "username_anmeo": 1
+      "local_username": 1
     }
   },
   {
@@ -625,14 +625,14 @@
   {
     "file": "docs/reports/M6-closure.md",
     "hits": {
-      "username_anmeo": 1,
+      "local_username": 1,
       "tokenish": 1
     }
   },
   {
     "file": "docs/reports/global-management-skill-extended-verification.md",
     "hits": {
-      "username_anmeo": 9,
+      "local_username": 9,
       "users_home": 9,
       "tokenish": 1
     }

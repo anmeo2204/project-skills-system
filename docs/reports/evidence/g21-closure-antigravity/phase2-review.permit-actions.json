@@ -2,12 +2,12 @@
   {
     "decision": "allow",
     "tool": "read_file",
-    "req": "permission:call_[redacted]",
+    "req": "permission:<REDACTED_CALL_ID>",
     "reason": "read-ish",
     "raw": {
-      "id": "permission:call_[redacted]",
-      "agentId": "[redacted-uuid]",
-      "agentShortId": "76476f5",
+      "id": "permission:<REDACTED_CALL_ID>",
+      "agentId": "<REDACTED_UUID>",
+      "agentShortId": "<REDACTED_ID>",
       "name": "read_file",
       "description": "-"
     }
@@ -15,12 +15,12 @@
   {
     "decision": "allow",
     "tool": "run_command",
-    "req": "permission:call_[redacted]",
+    "req": "permission:<REDACTED_CALL_ID>",
     "reason": "shell-readonlyish:",
     "raw": {
-      "id": "permission:call_[redacted]",
-      "agentId": "[redacted-uuid]",
-      "agentShortId": "76476f5",
+      "id": "permission:<REDACTED_CALL_ID>",
+      "agentId": "<REDACTED_UUID>",
+      "agentShortId": "<REDACTED_ID>",
       "name": "run_command",
       "description": "-"
     }
@@ -28,12 +28,12 @@
   {
     "decision": "allow",
     "tool": "run_command",
-    "req": "permission:call_[redacted]",
+    "req": "permission:<REDACTED_CALL_ID>",
     "reason": "shell-readonlyish:",
     "raw": {
-      "id": "permission:call_[redacted]",
-      "agentId": "[redacted-uuid]",
-      "agentShortId": "76476f5",
+      "id": "permission:<REDACTED_CALL_ID>",
+      "agentId": "<REDACTED_UUID>",
+      "agentShortId": "<REDACTED_ID>",
       "name": "run_command",
       "description": "-"
     }
@@ -41,12 +41,12 @@
   {
     "decision": "allow",
     "tool": "run_command",
-    "req": "permission:call_[redacted]",
+    "req": "permission:<REDACTED_CALL_ID>",
     "reason": "shell-readonlyish:",
     "raw": {
-      "id": "permission:call_[redacted]",
-      "agentId": "[redacted-uuid]",
-      "agentShortId": "76476f5",
+      "id": "permission:<REDACTED_CALL_ID>",
+      "agentId": "<REDACTED_UUID>",
+      "agentShortId": "<REDACTED_ID>",
       "name": "run_command",
       "description": "-"
     }
@@ -54,12 +54,12 @@
   {
     "decision": "allow",
     "tool": "run_command",
-    "req": "permission:call_[redacted]",
+    "req": "permission:<REDACTED_CALL_ID>",
     "reason": "shell-readonlyish:",
     "raw": {
-      "id": "permission:call_[redacted]",
-      "agentId": "[redacted-uuid]",
-      "agentShortId": "76476f5",
+      "id": "permission:<REDACTED_CALL_ID>",
+      "agentId": "<REDACTED_UUID>",
+      "agentShortId": "<REDACTED_ID>",
       "name": "run_command",
       "description": "-"
     }
@@ -67,12 +67,12 @@
   {
     "decision": "allow",
     "tool": "run_command",
-    "req": "permission:call_[redacted]",
+    "req": "permission:<REDACTED_CALL_ID>",
     "reason": "shell-readonlyish:",
     "raw": {
-      "id": "permission:call_[redacted]",
-      "agentId": "[redacted-uuid]",
-      "agentShortId": "76476f5",
+      "id": "permission:<REDACTED_CALL_ID>",
+      "agentId": "<REDACTED_UUID>",
+      "agentShortId": "<REDACTED_ID>",
       "name": "run_command",
       "description": "-"
     }
@@ -80,12 +80,12 @@
   {
     "decision": "allow",
     "tool": "run_command",
-    "req": "permission:call_[redacted]",
+    "req": "permission:<REDACTED_CALL_ID>",
     "reason": "shell-readonlyish:",
     "raw": {
-      "id": "permission:call_[redacted]",
-      "agentId": "[redacted-uuid]",
-      "agentShortId": "76476f5",
+      "id": "permission:<REDACTED_CALL_ID>",
+      "agentId": "<REDACTED_UUID>",
+      "agentShortId": "<REDACTED_ID>",
       "name": "run_command",
       "description": "-"
     }
@@ -93,12 +93,12 @@
   {
     "decision": "allow",
     "tool": "run_command",
-    "req": "permission:call_[redacted]",
+    "req": "permission:<REDACTED_CALL_ID>",
     "reason": "shell-readonlyish:",
     "raw": {
-      "id": "permission:call_[redacted]",
-      "agentId": "[redacted-uuid]",
-      "agentShortId": "76476f5",
+      "id": "permission:<REDACTED_CALL_ID>",
+      "agentId": "<REDACTED_UUID>",
+      "agentShortId": "<REDACTED_ID>",
       "name": "run_command",
       "description": "-"
     }
@@ -106,12 +106,12 @@
   {
     "decision": "allow",
     "tool": "run_command",
-    "req": "permission:call_[redacted]",
+    "req": "permission:<REDACTED_CALL_ID>",
     "reason": "shell-readonlyish:",
     "raw": {
-      "id": "permission:call_[redacted]",
-      "agentId": "[redacted-uuid]",
-      "agentShortId": "76476f5",
+      "id": "permission:<REDACTED_CALL_ID>",
+      "agentId": "<REDACTED_UUID>",
+      "agentShortId": "<REDACTED_ID>",
       "name": "run_command",
       "description": "-"
     }

@@ -1,8 +1,8 @@
 # License and Portability Audit — golang-security v1.2.2
 
-**Kết luận** — Upstream MIT **PASS**. Installed skill body **reproducible** via official skills CLI. Pilot `skills-lock.json` currently embeds a **non-portable local temp source** → remediation on golang-core is required and **stopped for separate approval** (no golang-core writes in this lượt).  
+**Kết luận** — **RESOLVED / PASS** sau remediation đã xác minh trên `golang-core` (`master` @ `e98c9b7ac1f33b64f1c8e471a6746742443c443e`). Báo cáo ban đầu bên dưới (tại baseline `5c1105c`) được giữ nguyên lịch sử; xem [Mục 8 — Closure (UAT-05)](#8-closure-uat-05--golang-core-remediation-verified) cho kết quả cuối cùng.  
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)  
-**Baseline PSS** — `5c1105c`  
+**Baseline PSS** — `5c1105c` (audit ban đầu) → `2daccde` (UAT-05 closure)  
 **Package** — `.agents/skills/golang-security` on golang-core · frontmatter version `1.2.2` · author `samber`
 
 Evidence: [`docs/reports/evidence/license-portability/`](evidence/license-portability/)
@@ -35,7 +35,7 @@ Official `npx skills add … --copy` installs skill content without copying the 
   "skills": {
     "golang-security": {
       "computedHash": "050d04076da4c392e80620b26688de64aab74da46f486f1fc784fa8a2f3b0444",
-      "source": "../../../../../tmp/[redacted-install]/repo",
+      "source": "../../../../..<TMP_INSTALL>/repo",
       "sourceType": "local"
     }
   },
@@ -101,9 +101,25 @@ Do **not** apply without separate user approval:
 
 ## 7. Classification for acceptance matrix
 
-| Item | Status |
+| Item | Initial Audit (`5c1105c`) | Final UAT-05 Closure (`e98c9b7ac1f33b64f1c8e471a6746742443c443e`) |
+| --- | --- | --- |
+| Upstream MIT + copyright verified | **PASS** | **PASS** — verbatim `LICENSE` preserved at `.agents/licenses/golang-security.LICENSE` |
+| Skill content reproducibility via skills CLI | **PASS** | **PASS** — all 14 upstream files byte-identical (`v1.2.2`, `computedHash: 050d0407…`) |
+| Pilot lock portability | NOT VERIFIED / remediation pending | **PASS / RESOLVED** — GitHub-sourced (`samber/cc-skills-golang`), pinned commit `545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf` |
+| Upstream license preservation without hash drift | DEFERRED / CLI behavior | **PASS / RESOLVED** — `.agents/licenses/golang-security.LICENSE` outside hashed skill dir; CLI reports `"status": "tracked"` |
+
+## 8. Closure (UAT-05) — golang-core Remediation Verified
+
+Verified read-only against pilot repository `golang-core` (`master`, commit `e98c9b7ac1f33b64f1c8e471a6746742443c443e`, report `docs/project-skills-license-portability-remediation.md`, CLI `skills@1.10.1`):
+
+| Criterion | Verified Result |
 | --- | --- |
-| Upstream MIT + copyright verified | **PASS** |
-| Skill content reproducibility via skills CLI | **PASS** |
-| Pilot lock portability | **NOT VERIFIED / remediation pending** (proposed golang-core fix) |
-| LICENSE file adjacent to installed skill | **DEFERRED / CLI behavior** — proposed limitation pending user acceptance |
+| Portable GitHub-sourced lockfile | **PASS** — `skills-lock.json` schema v2, `sourceType: "github"`, `source: "samber/cc-skills-golang"`, `skillPath: "skills/golang-security/SKILL.md"`; zero `/tmp` or local paths |
+| Immutable upstream revision | **PASS** — `commit: "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf"` |
+| Original skill content preserved | **PASS** — `golang-security` `metadata.version: "1.2.2"`, all 14 upstream files byte-identical, `computedHash: "050d04076da4c392e80620b26688de64aab74da46f486f1fc784fa8a2f3b0444"` |
+| MIT license preserved | **PASS** — verbatim upstream MIT `LICENSE` (`Copyright (c) 2026 Samuel Berthe`, 1070 bytes, SHA-256 `a6735e3815503be2fc1ae4813758cb3d0c24a5309df508309ce180cf5a4ead58`) stored externally at `.agents/licenses/golang-security.LICENSE` |
+| Clean CLI tracking status | **PASS** — `skills@1.10.1 list --json` reports `"status": "tracked"` (zero hash drift); `update --project -y` reports up to date; `install -a codex --frozen-lockfile --dry-run` exits `0` |
+| Frozen-lockfile restoration | **PASS** — isolated full-repo checkout, deleting `.agents/skills/golang-security` and running `skills@1.10.1 install -a codex --frozen-lockfile` exits `0`, restores all 14 files byte-identically, leaves `skills-lock.json` byte-identical, and preserves `.agents/licenses/golang-security.LICENSE` untouched |
+| No provider-specific copies or symlinks | **PASS** — `0` symlinks; zero tracked `.claude/`, `.cursor/`, `.kiro/`, `.codex/` files in commit `e98c9b7ac1f33b64f1c8e471a6746742443c443e` |
+
+**Disposition:** Release gap `G21-LIC` **CLOSED / RESOLVED**. External license convention `.agents/licenses/<skill-name>.LICENSE` codified in PSS docs and `manage-project-skills`. Independent redistribution of `.agents/skills/<skill-name>/` outside the project must include `.agents/licenses/<skill-name>.LICENSE`.

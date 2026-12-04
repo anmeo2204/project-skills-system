@@ -5,7 +5,7 @@
   "model": "gemini-4-neon",
   "mode_catalog": "full-access (provider default)",
   "mode_review": "default",
-  "cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "cwd": "<PILOT_REPO>",
   "criteria": {
     "1_global_skill_discovery": {
       "result": "PASS",

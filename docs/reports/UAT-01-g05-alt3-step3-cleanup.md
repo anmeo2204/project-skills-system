@@ -30,8 +30,8 @@ Sanitized streams + `trace-summary.json` tại `docs/reports/evidence/g05-alt3-s
 ## Cleanup executed
 
 ```text
-rm -rf /Users/[redacted]/.cursor/skills/manage-project-skills
-rm -rf /private/tmp/pss-g05-alt3.lwsby3a2
+rm -rf <HOME>/.cursor/skills/manage-project-skills
+rm -rf <TMP_FIXTURE>
 ```
 
 ## Post-cleanup

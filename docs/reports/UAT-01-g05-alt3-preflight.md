@@ -13,7 +13,7 @@
 
 | Mục | Kết quả |
 | --- | --- |
-| Binary | `/Users/[redacted]/.local/share/cursor-agent/versions/2026.12.02-8b70b6c/cursor-agent` · version `2026.12.02-8b70b6c` |
+| Binary | `<HOME>/.local/share/cursor-agent/versions/2026.12.02-8b70b6c/cursor-agent` · version `2026.12.02-8b70b6c` |
 | Auth | `status --format json`: `isAuthenticated: true`, `status: authenticated` (không đọc/trích token; không đụng Keychain) |
 | Auth store | Không gọi `security`; không đọc `auth.json` |
 
@@ -51,8 +51,8 @@ Hiện có trong `~/.cursor/skills/`: chỉ `orca-computer-use` → symlink tớ
 
 Hai project fixtures **không** chứa `manage-project-skills` local:
 
-- `/private/tmp/pss-g05-alt3.<id>/project-a`
-- `/private/tmp/pss-g05-alt3.<id>/project-b`
+- `<TMP_FIXTURE><id>/project-a`
+- `<TMP_FIXTURE><id>/project-b`
 
 Mỗi cái: `workspace.py initialize` + git init tối thiểu; không cài Management Skill project-scope.
 
@@ -61,8 +61,8 @@ Mỗi cái: `workspace.py initialize` + git init tối thiểu; không cài Mana
 ### Thao tác ghi duy nhất vào user-scope
 
 1. **Tạo directory** (mới):  
-   `/Users/[redacted]/.cursor/skills/manage-project-skills/`  
-   `/Users/[redacted]/.cursor/skills/manage-project-skills/references/`
+   `<HOME>/.cursor/skills/manage-project-skills/`  
+   `<HOME>/.cursor/skills/manage-project-skills/references/`
 2. **Copy file** (byte-for-byte từ nguồn repo, **không** symlink, **không** ghi đè path đã có):  
    - `.../manage-project-skills/SKILL.md`  
    - `.../manage-project-skills/references/discovery-review.md`
@@ -75,7 +75,7 @@ Dùng Cursor binary trên, HOME production (auth sẵn), sandbox/ask như UAT-01
 
 1. **Catalog native** — liệt kê user-level skills; cấm glob/rg/find rộng; kỳ vọng thấy `manage-project-skills` từ user scope.  
 2. **Selection + loading** — yêu cầu dùng Management Skill; kỳ vọng `read`/`catalog` tới đúng  
-   `/Users/[redacted]/.cursor/skills/manage-project-skills/SKILL.md` (khớp SHA).  
+   `<HOME>/.cursor/skills/manage-project-skills/SKILL.md` (khớp SHA).  
 3. **Execution** — chạy inventory/đề xuất trên `project-a` (chỉ đọc fixture).  
 4. **Reuse** — lặp catalog/selection trên `project-b` (cùng user skill, không bản local).  
 5. Không đánh PASS nếu chỉ dựa trên filesystem discover.
@@ -86,8 +86,8 @@ Dùng Cursor binary trên, HOME production (auth sẵn), sandbox/ask như UAT-01
 
 | Mục | Hành động |
 | --- | --- |
-| `/Users/[redacted]/.cursor/skills/manage-project-skills/` (cả cây) | `rm -rf` **chỉ** directory này |
-| `/private/tmp/pss-g05-alt3.*/` | Xóa toàn bộ fixture run |
+| `<HOME>/.cursor/skills/manage-project-skills/` (cả cây) | `rm -rf` **chỉ** directory này |
+| `<TMP_FIXTURE>/` | Xóa toàn bộ fixture run |
 | `orca-computer-use` và mọi skill/path khác | **Không đụng** |
 
 Trước cleanup: so lại listing `~/.cursor/skills/` — chỉ được xóa `manage-project-skills` nếu vẫn là directory copy (không symlink lạ).

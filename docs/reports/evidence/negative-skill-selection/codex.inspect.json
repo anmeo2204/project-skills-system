@@ -1,5 +1,5 @@
 {
-  "Id": "[redacted-uuid]",
+  "Id": "<REDACTED_UUID>",
   "Name": "PSS negative-selection codex",
   "Provider": "codex",
   "Model": "gpt-6.2-sol",
@@ -8,7 +8,7 @@
   "Archived": false,
   "ArchivedAt": null,
   "Mode": "auto",
-  "Cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "Cwd": "<PILOT_REPO>",
   "CreatedAt": "2026-12-04T08:11:42.579Z",
   "UpdatedAt": "2026-12-04T08:11:58.475Z",
   "LastUsage": {
@@ -39,5 +39,5 @@
   ],
   "PendingPermissions": [],
   "Worktree": null,
-  "ParentAgentId": "[redacted-uuid]"
+  "ParentAgentId": "<REDACTED_UUID>"
 }

@@ -1,13 +1,13 @@
 {
-  "agentId": "[redacted-uuid]",
+  "agentId": "<REDACTED_UUID>",
   "items": [
     {
       "type": "tool_call",
-      "callId": "paseo-agent-message:[redacted-uuid]",
+      "callId": "paseo-agent-message:<REDACTED_UUID>",
       "agentMessage": {
         "event": "message",
         "sender": {
-          "id": "[redacted-uuid]",
+          "id": "<REDACTED_UUID>",
           "title": "M4 Acceptance Roadmap"
         },
         "text": "PSS G21.2 runtime verification (read-only). List ONLY skill names from the native skill catalog / available slash skills in this session. Say PRESENT or ABSENT for manage-project-skills and golang-security. Do not build the catalog by scanning the filesystem. Do not modify any files."
@@ -24,7 +24,7 @@
     {
       "type": "assistant_message",
       "text": "Skill names in this session's catalog (from the `load_resource` listing, not a filesystem scan):\n\n- agent-sdk-create-agent\n- automate\n- autopilot\n- canvas\n- create-hook\n- create-rule\n- create-skill\n- create-subagent\n- deploy-with-vercel\n- goal\n- golang-security\n- graphify\n- loop\n- manage-project-skills\n- migrate-to-skills\n- new-repo\n- onboard\n- orca-computer-use\n- origin\n- rename-chat\n- review\n- review-bugbot\n- review-security\n- sdk\n- share\n- shell\n- split-to-prs\n- statusline\n- update-cli-config\n- update-cursor-settings\n- visualize\n\nResults:\n- manage-project-skills: **PRESENT**\n- golang-security: **PRESENT**\n\nI modified no files. I only checked the catalog names. I didn't load either skill or check that it works.",
-      "messageId": "[redacted-uuid]"
+      "messageId": "<REDACTED_UUID>"
     }
   ]
 }

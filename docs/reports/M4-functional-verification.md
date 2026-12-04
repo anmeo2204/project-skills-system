@@ -7,7 +7,7 @@ Ngày 2026-12-04 (Asia/Ho_Chi_Minh), macOS 27.2.1 (26B131) arm64, APFS. Phương
 Từ checkout PSS, tạo thư mục fixture riêng. Giữ repo PSS và báo cáo kỳ vọng bên ngoài CWD của Agent.
 
 ```sh
-pss_run=$(mktemp -d /private/tmp/pss-m4-workflow.XXXXXXXX)
+pss_run=$(mktemp -d <TMP_FIXTURE>)
 mkdir "$pss_run/workspace"
 cp -R tests/fixtures/m4-workspace/. "$pss_run/workspace/"
 git init -q --template= "$pss_run/workspace"

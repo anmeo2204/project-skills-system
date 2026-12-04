@@ -14,8 +14,8 @@
   "paseo_cli": "0.18.1",
   "agy_version": "1.5.24",
   "kiro_cli": "kiro-cli 3.8.2",
-  "workspace": "wks_[redacted]",
-  "cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "workspace": "<REDACTED_WORKSPACE_ID>",
+  "cwd": "<PILOT_REPO>",
   "config_changed": false,
   "daemon_restart": false
 }

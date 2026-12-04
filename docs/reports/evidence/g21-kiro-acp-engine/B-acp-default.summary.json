@@ -4,10 +4,10 @@
     "acp",
     "--trust-tools="
   ],
-  "cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "cwd": "<PILOT_REPO>",
   "agent_engine_arg": null,
   "exit_code": 0,
-  "session_id": "[redacted-uuid]",
+  "session_id": "<REDACTED_UUID>",
   "event_count": 27,
   "kiro_commands_available": {
     "commands": 25,

@@ -64,8 +64,8 @@ Probe: `acp-v3-skill-load.*` · CWD golang-core · `mcpServers: []` · client au
 
 | Skill | Catalog | Permission | Loaded path |
 | --- | --- | --- | --- |
-| `manage-project-skills` | PRESENT | `Load skill: manage-project-skills` → `accept` (capability `skill`) | `/Users/[redacted]/.agents/skills/manage-project-skills` |
-| `golang-security` | PRESENT | `Load skill: golang-security` → `accept` | `/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security` |
+| `manage-project-skills` | PRESENT | `Load skill: manage-project-skills` → `accept` (capability `skill`) | `<HOME>/.agents/skills/manage-project-skills` |
+| `golang-security` | PRESENT | `Load skill: golang-security` → `accept` | `<PILOT_REPO>/.agents/skills/golang-security` |
 
 `_kiro/mcp/status` trong probe: `servers: []` (đúng vì không inject Flowly).
 

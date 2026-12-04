@@ -1,8 +1,8 @@
 {
-  "run_dir": "/private/tmp/pss-global-mgmt-verify.hxwJX3",
-  "canonical_skill": "/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md",
+  "run_dir": "<TMP_FIXTURE>",
+  "canonical_skill": "<HOME>/.agents/skills/manage-project-skills/SKILL.md",
   "source_rev": "18aaeedccf886e58c6dc28aa4981629f75b7311b",
-  "cursor_binary": "/Users/[redacted]/.local/share/cursor-agent/versions/2026.12.02-8b70b6c/cursor-agent",
+  "cursor_binary": "<HOME>/.local/share/cursor-agent/versions/2026.12.02-8b70b6c/cursor-agent",
   "cursor_version": "2026.12.02-8b70b6c",
   "codex_version": "codex-cli 0.173.0",
   "pss_head_at_start": "8dd071b96cf29a93e130d39b93184771744a51d6",

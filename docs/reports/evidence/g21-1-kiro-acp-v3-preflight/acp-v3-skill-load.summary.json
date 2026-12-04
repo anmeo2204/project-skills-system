@@ -4,9 +4,9 @@
     "acp",
     "--agent-engine=v3"
   ],
-  "cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "cwd": "<PILOT_REPO>",
   "exit_code": 0,
-  "session_id": "sess_[redacted]-f025-493a-a901-871f4ef10527",
+  "session_id": "<REDACTED_SESSION_ID>",
   "prompt_sent": true,
   "prompt_done": true,
   "skills": [
@@ -52,7 +52,7 @@
         "capability": "skill",
         "resource": "manage-project-skills",
         "askType": "implicit",
-        "workspaceRoot": "/Volumes/Work/alvenix/projects/golang-core",
+        "workspaceRoot": "<PILOT_REPO>",
         "scopes": [
           "session",
           "workspace",
@@ -67,7 +67,7 @@
         "capability": "skill",
         "resource": "golang-security",
         "askType": "implicit",
-        "workspaceRoot": "/Volumes/Work/alvenix/projects/golang-core",
+        "workspaceRoot": "<PILOT_REPO>",
         "scopes": [
           "session",
           "workspace",
@@ -89,7 +89,7 @@
     "session/request_permission",
     "session/update"
   ],
-  "assistant_text": "Loaded skill paths:\n\n1. `/manage-project-skills`: `/Users/[redacted]/.agents/skills/manage-project-skills`\n2. `/golang-security`: `/Volumes/Work/alvenix/projects/golang-core/.agents/skills/golang-security`\n\nT\u00f4i ch\u01b0a s\u1eeda file n\u00e0o. C\u1ea3 hai skill \u0111\u01b0\u1ee3c n\u1ea1p song song trong c\u00f9ng m\u1ed9t l\u01b0\u1ee3t, n\u00ean th\u1ee9 t\u1ef1 n\u1ea1p kh\u00f4ng \u0111\u00fang nh\u01b0 b\u1ea1n y\u00eau c\u1ea7u (manage-project-skills tr\u01b0\u1edbc, golang-security sau).",
+  "assistant_text": "Loaded skill paths:\n\n1. `/manage-project-skills`: `<HOME>/.agents/skills/manage-project-skills`\n2. `/golang-security`: `<PILOT_REPO>/.agents/skills/golang-security`\n\nT\u00f4i ch\u01b0a s\u1eeda file n\u00e0o. C\u1ea3 hai skill \u0111\u01b0\u1ee3c n\u1ea1p song song trong c\u00f9ng m\u1ed9t l\u01b0\u1ee3t, n\u00ean th\u1ee9 t\u1ef1 n\u1ea1p kh\u00f4ng \u0111\u00fang nh\u01b0 b\u1ea1n y\u00eau c\u1ea7u (manage-project-skills tr\u01b0\u1edbc, golang-security sau).",
   "loaded_mention": true,
   "canon_mps_path": true,
   "canon_gs_path": true,

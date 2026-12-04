@@ -2,7 +2,7 @@
   "skills": {
     "golang-security": {
       "computedHash": "050d04076da4c392e80620b26688de64aab74da46f486f1fc784fa8a2f3b0444",
-      "source": "../../../../../tmp/[redacted-install]/repo",
+      "source": "../../../../..<TMP_INSTALL>/repo",
       "sourceType": "local"
     }
   },

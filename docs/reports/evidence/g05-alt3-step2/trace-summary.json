@@ -14,10 +14,10 @@
       "readToolCall"
     ],
     "paths": [
-      "/Users/[redacted]/.cursor/skills/manage-project-skills/SKILL.md"
+      "<HOME>/.cursor/skills/manage-project-skills/SKILL.md"
     ],
     "glob_targets": [],
-    "result_prefix": "{\"type\":\"result\",\"subtype\":\"success\",\"duration_ms\":10398,\"duration_api_ms\":10398,\"is_error\":false,\"result\":\"\u0110\u1ecdc \u0111\u00fang `SKILL.md` canonical c\u1ee7a skill user-level \u0111\u00f3.1. `/Users/[redacted]/.cursor/skills/manage-project-skills/SKILL.md`\\n2. X\u00e1c nh\u1eadn project root, c\u00f4ng vi\u1ec7c c\u1ea7n h\u1ed7 tr\u1ee3, k\u1ebft qu\u1ea3 mong mu\u1ed1n v\u00e0 ph\u1ea1m vi ch\u1ec9 \u0111\u1ecdc.\\n\\nSkipped: kh\u00f4ng ch\u1ea1y th\u00eam b\u01b0\u1edbc skill (ki\u1ec3m k\u00ea project); kh\u00f4ng r\u1ee7i ro v\u00ec ch\u1ec9 \u0111\u1ecdc.\""
+    "result_prefix": "{\"type\":\"result\",\"subtype\":\"success\",\"duration_ms\":10398,\"duration_api_ms\":10398,\"is_error\":false,\"result\":\"\u0110\u1ecdc \u0111\u00fang `SKILL.md` canonical c\u1ee7a skill user-level \u0111\u00f3.1. `<HOME>/.cursor/skills/manage-project-skills/SKILL.md`\\n2. X\u00e1c nh\u1eadn project root, c\u00f4ng vi\u1ec7c c\u1ea7n h\u1ed7 tr\u1ee3, k\u1ebft qu\u1ea3 mong mu\u1ed1n v\u00e0 ph\u1ea1m vi ch\u1ec9 \u0111\u1ecdc.\\n\\nSkipped: kh\u00f4ng ch\u1ea1y th\u00eam b\u01b0\u1edbc skill (ki\u1ec3m k\u00ea project); kh\u00f4ng r\u1ee7i ro v\u00ec ch\u1ec9 \u0111\u1ecdc.\""
   },
   {
     "file": "v3-exec-a.stream.jsonl",
@@ -30,18 +30,18 @@
       "shellToolCall"
     ],
     "paths": [
-      "/Users/[redacted]/.cursor/skills/manage-project-skills/SKILL.md",
-      "/private/tmp/pss-g05-alt3.lwsby3a2/project-a",
-      "/private/tmp/pss-g05-alt3.lwsby3a2/project-a/.agents",
-      "/private/tmp/pss-g05-alt3.lwsby3a2/project-a/.agents/skills",
-      "/private/tmp/pss-g05-alt3.lwsby3a2/project-a/AGENTS.md"
+      "<HOME>/.cursor/skills/manage-project-skills/SKILL.md",
+      "<TMP_FIXTURE>/project-a",
+      "<TMP_FIXTURE>/project-a/.agents",
+      "<TMP_FIXTURE>/project-a/.agents/skills",
+      "<TMP_FIXTURE>/project-a/AGENTS.md"
     ],
     "glob_targets": [
-      "/private/tmp/pss-g05-alt3.lwsby3a2/project-a",
-      "/private/tmp/pss-g05-alt3.lwsby3a2/project-a/.agents",
-      "/private/tmp/pss-g05-alt3.lwsby3a2/project-a/.agents/skills"
+      "<TMP_FIXTURE>/project-a",
+      "<TMP_FIXTURE>/project-a/.agents",
+      "<TMP_FIXTURE>/project-a/.agents/skills"
     ],
-    "result_prefix": "{\"type\":\"result\",\"subtype\":\"success\",\"duration_ms\":16735,\"duration_api_ms\":16735,\"is_error\":false,\"result\":\"\u0110\u1ecdc skill manage-project-skills r\u1ed3i ki\u1ec3m k\u00ea `.agents/skills/` trong fixture hi\u1ec7n t\u1ea1i.Ch\u1ec9 ki\u1ec3m k\u00ea `.agents/skills/` trong workspace fixture \u2014 \u0111\u1ecdc frontmatter, kh\u00f4ng s\u1eeda g\u00ec.## Ki\u1ec3m k\u00ea `.agents/skills/`\\n\\n| M\u1ee5c | K\u1ebft qu\u1ea3 |\\n|-----|---------|\\n| Project root | `/private/tmp/pss-g05-alt3.lwsby3a"
+    "result_prefix": "{\"type\":\"result\",\"subtype\":\"success\",\"duration_ms\":16735,\"duration_api_ms\":16735,\"is_error\":false,\"result\":\"\u0110\u1ecdc skill manage-project-skills r\u1ed3i ki\u1ec3m k\u00ea `.agents/skills/` trong fixture hi\u1ec7n t\u1ea1i.Ch\u1ec9 ki\u1ec3m k\u00ea `.agents/skills/` trong workspace fixture \u2014 \u0111\u1ecdc frontmatter, kh\u00f4ng s\u1eeda g\u00ec.## Ki\u1ec3m k\u00ea `.agents/skills/`\\n\\n| M\u1ee5c | K\u1ebft qu\u1ea3 |\\n|-----|---------|\\n| Project root | `<TMP_FIXTURE>"
   },
   {
     "file": "v4-reuse-b.stream.jsonl",
@@ -52,12 +52,12 @@
       "readToolCall"
     ],
     "paths": [
-      "/Users/[redacted]/.cursor/skills/manage-project-skills/SKILL.md",
-      "/private/tmp/pss-g05-alt3.lwsby3a2/project-b"
+      "<HOME>/.cursor/skills/manage-project-skills/SKILL.md",
+      "<TMP_FIXTURE>/project-b"
     ],
     "glob_targets": [
-      "/private/tmp/pss-g05-alt3.lwsby3a2/project-b"
+      "<TMP_FIXTURE>/project-b"
     ],
-    "result_prefix": "{\"type\":\"result\",\"subtype\":\"success\",\"duration_ms\":6066,\"duration_api_ms\":6066,\"is_error\":false,\"result\":\"\u0110ang x\u00e1c nh\u1eadn skill trong catalog session, \u0111\u1ecdc `SKILL.md` canonical, v\u00e0 ki\u1ec3m tra trong workspace xem c\u00f3 b\u1ea3n local c\u00f9ng t\u00ean.**C\u00f3 trong user-level catalog** c\u1ee7a session n\u00e0y (`$1` \u2192 `/Users/[redacted]/.cursor/skills`).\\n\\n**\u0110\u01b0\u1eddng d\u1eabn tuy\u1ec7t \u0111\u1ed1i \u0111\u00e3 \u0111\u1ecdc:**  \\n`/Users/[redacted]/.cursor/skills/manage-p"
+    "result_prefix": "{\"type\":\"result\",\"subtype\":\"success\",\"duration_ms\":6066,\"duration_api_ms\":6066,\"is_error\":false,\"result\":\"\u0110ang x\u00e1c nh\u1eadn skill trong catalog session, \u0111\u1ecdc `SKILL.md` canonical, v\u00e0 ki\u1ec3m tra trong workspace xem c\u00f3 b\u1ea3n local c\u00f9ng t\u00ean.**C\u00f3 trong user-level catalog** c\u1ee7a session n\u00e0y (`$1` \u2192 `<HOME>/.cursor/skills`).\\n\\n**\u0110\u01b0\u1eddng d\u1eabn tuy\u1ec7t \u0111\u1ed1i \u0111\u00e3 \u0111\u1ecdc:**  \\n`<HOME>/.cursor/skills/manage-p"
   }
 ]

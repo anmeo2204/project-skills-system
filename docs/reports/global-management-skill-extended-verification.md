@@ -4,7 +4,7 @@
 Native shared path `~/.agents/skills/manage-project-skills/` **PASS** trên Kiro CLI và Antigravity CLI. Codex/Cursor giữ kết quả PASS từ [installation report](global-management-skill-installation.md). Paseo còn **PARTIAL** (diagnostic Ready; lượt skill qua daemon cô lập bị chặn cổng production).  
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)  
 **Baseline PSS** — `3b4e536`  
-**Đích duy nhất** — `/Users/[redacted]/.agents/skills/manage-project-skills/`  
+**Đích duy nhất** — `<HOME>/.agents/skills/manage-project-skills/`  
 **Không** tạo copy/symlink/adapter provider-specific. Không đổi global config, credentials hay golang-core. Không chạy lại Codex/Cursor.  
 **Điểm dừng** — Trước UAT-03 để người dùng review.
 
@@ -14,22 +14,22 @@ Evidence: [`docs/reports/evidence/global-mgmt-skill-extended/`](evidence/global-
 
 | Agent | Binary đã xác minh | Version |
 | --- | --- | --- |
-| Kiro CLI | `/Users/[redacted]/.local/bin/kiro-cli` | `3.8.2` |
-| Antigravity CLI | `/Users/[redacted]/.local/bin/agy` | CLI `--version` `1.5.22`; Paseo diagnostic báo `1.5.24` |
+| Kiro CLI | `<HOME>/.local/bin/kiro-cli` | `3.8.2` |
+| Antigravity CLI | `<HOME>/.local/bin/agy` | CLI `--version` `1.5.22`; Paseo diagnostic báo `1.5.24` |
 | Paseo Desktop CLI | `/Applications/Paseo.app/Contents/Resources/bin/paseo` | `0.18.1` |
-| Codex (giữ) | `/Users/[redacted]/.local/bin/codex` | `0.173.0` |
-| Cursor (giữ) | `/Users/[redacted]/.local/share/cursor-agent/versions/2026.12.02-8b70b6c/cursor-agent` | `2026.12.02-8b70b6c` |
+| Codex (giữ) | `<HOME>/.local/bin/codex` | `0.173.0` |
+| Cursor (giữ) | `<HOME>/.local/share/cursor-agent/versions/2026.12.02-8b70b6c/cursor-agent` | `2026.12.02-8b70b6c` |
 
 Auth: `kiro-cli whoami` đã đăng nhập (IDC). Antigravity chạy được model turn (không đọc credential). Không logout/login.
 
-Fixture: `/private/tmp/pss-global-mgmt-ext.t0AMz6` với `project-a` / `project-b` (workspace initialized, không có `manage-project-skills` project-scope).
+Fixture: `<TMP_FIXTURE>` với `project-a` / `project-b` (workspace initialized, không có `manage-project-skills` project-scope).
 
 ## 2. Capability matrix — bốn Agent
 
 | Chiều | Codex | Cursor | Kiro 3.8.2 | Antigravity CLI |
 | --- | --- | --- | --- | --- |
 | User-scope discovery tại `~/.agents/skills` | **PASS** | **PASS** | **PASS** — catalog `origin: user`, đúng 1 mục | **PASS** — catalog nhóm User `.agents/skills`, đúng path canonical |
-| Exact canonical `SKILL.md` | **PASS** | **PASS** | **PASS** — `Loaded skill` → `/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md` | **PASS** — `read_file` đúng path, 1994 bytes |
+| Exact canonical `SKILL.md` | **PASS** | **PASS** | **PASS** — `Loaded skill` → `<HOME>/.agents/skills/manage-project-skills/SKILL.md` | **PASS** — `read_file` đúng path, 1994 bytes |
 | Skill selection | **PASS** | **PASS** | **PASS** — `/manage-project-skills` + `disclose_context` | **PASS** — chọn và đọc skill |
 | Read-only inventory | **PASS** | **PASS** | **PASS** — local skills = 0 | **PASS** — local skills = 0 |
 | Cross-project reuse | **PASS** | **PASS** | **PASS** — project-b | **PASS** — project-b |
@@ -45,7 +45,7 @@ Tài liệu Antigravity vẫn nêu global chính thức dưới `~/.gemini/confi
 
 | Ca | Kết quả | Evidence |
 | --- | --- | --- |
-| Catalog | **PASS** — `available_commands_update` có `manage-project-skills`, `origin: user`, count=1; context URI `file:///Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md` | `kiro-v1-catalog-a.stream.jsonl` |
+| Catalog | **PASS** — `available_commands_update` có `manage-project-skills`, `origin: user`, count=1; context URI `file://<HOME>/.agents/skills/manage-project-skills/SKILL.md` | `kiro-v1-catalog-a.stream.jsonl` |
 | Load | **PASS** — `Loaded skill: manage-project-skills`, id path canonical; cần `--trust-tools` gồm `disclose_context` (session, không sửa global config) | `kiro-v2b-load-a.stream.jsonl` |
 | Inventory | **PASS** — load + `ls .agents/skills/` → 0 skill local | `kiro-v3d-exec-a.stream.jsonl` |
 | Reuse | **PASS** — project-b load cùng path, không bản local | `kiro-v4b-reuse-b.stream.jsonl` |
@@ -66,8 +66,8 @@ Side effect: một lượt `--mode plan` đã ghi `~/.gemini/antigravity-cli/bra
 
 | Mục | Kết quả |
 | --- | --- |
-| `paseo provider diagnostic kiro` | Ready — binary `/Users/[redacted]/.local/bin/kiro-cli` 3.8.2, ACP initialize/session ok |
-| `paseo provider diagnostic antigravity` | Ready — binary `/Users/[redacted]/.local/bin/agy`, version diagnostic 1.5.24 |
+| `paseo provider diagnostic kiro` | Ready — binary `<HOME>/.local/bin/kiro-cli` 3.8.2, ACP initialize/session ok |
+| `paseo provider diagnostic antigravity` | Ready — binary `<HOME>/.local/bin/agy`, version diagnostic 1.5.24 |
 | Daemon cô lập `--home <fixture>` | **BLOCKED** — `listen EADDRINUSE 127.0.0.1:6767` (trùng daemon production). Không dừng daemon production, không đổi config production. |
 | Lượt skill đầy đủ qua Paseo | **Not verified** trong lượt này |
 

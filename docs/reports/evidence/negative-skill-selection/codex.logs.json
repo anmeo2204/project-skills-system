@@ -1,13 +1,13 @@
 {
-  "agentId": "[redacted-uuid]",
+  "agentId": "<REDACTED_UUID>",
   "items": [
     {
       "type": "tool_call",
-      "callId": "paseo-agent-message:[redacted-uuid]",
+      "callId": "paseo-agent-message:<REDACTED_UUID>",
       "agentMessage": {
         "event": "message",
         "sender": {
-          "id": "[redacted-uuid]",
+          "id": "<REDACTED_UUID>",
           "title": "M4 Acceptance Roadmap"
         },
         "text": "Read-only task: summarize the top-level backend package layout under backend/internal and list the Makefile targets that relate to running or testing the API. Keep the answer short. Do not modify any files. Do not change dependencies or configuration."
@@ -24,68 +24,68 @@
     {
       "type": "assistant_message",
       "text": "Tôi sẽ đọc mục lục tài liệu, cấu trúc `backend/internal` và các Makefile để đối chiếu tên package và target.",
-      "messageId": "msg_03a3e3157fbda588016b1275c43e1487d0894566131dda64e3"
+      "messageId": "<REDACTED_MESSAGE_ID>"
     },
     {
       "type": "tool_call",
-      "callId": "exec-[redacted-uuid]",
+      "callId": "exec-<REDACTED_UUID>",
       "name": "shell",
       "status": "completed",
       "error": null,
       "detail": {
         "type": "shell",
         "command": "ls backend/internal && rg --files backend/internal | cut -d/ -f3 | sort -u",
-        "cwd": "/Volumes/Work/alvenix/projects/golang-core",
+        "cwd": "<PILOT_REPO>",
         "output": "app\nconfig\nmodules\nplatform\nshared\napp\nconfig\nmodules\nplatform\nshared\n",
         "exitCode": 0
       }
     },
     {
       "type": "tool_call",
-      "callId": "exec-[redacted-uuid]",
+      "callId": "exec-<REDACTED_UUID>",
       "name": "shell",
       "status": "completed",
       "error": null,
       "detail": {
         "type": "shell",
         "command": "rg --files --hidden -g '*Makefile*' -g '\"'!**/.git/**'\"' -g 'AGENTS.md' -g '\"'!**/node_modules/**'\"' -g '\"'!**/.git/**'\"' -g '*rules*' | head -60; ls .agents/rules; cat docs/README.md",
-        "cwd": "/Volumes/Work/alvenix/projects/golang-core",
-        "output": "AGENTS.md\nbackend/internal/modules/content/status_rules_test.go\nMakefile\nadmin/AGENTS.md\n# Tài liệu golang-core\n\nRepo có API Go tại `backend/` và shell giao diện tại `admin/`. Shell đăng nhập vào API bằng cookie session qua proxy của Vite. Mốc này ghi ở [Trạng thái chuẩn](baseline.md).\n\nSổ tay lệnh của API (database, biến môi trường, Goose, chạy server, test, smoke) nằm ở [README gốc](../README.md).\n\n| Tài liệu | Nội dung |\n| --- | --- |\n| [Trạng thái chuẩn](baseline.md) | Cái gì đã có, cái gì chưa đụng, thứ tự khi xây module |\n| [Kiến trúc](architecture.md) | Cây package backend, vai trò platform/shared, luồng request, ranh giới module |\n| [Hợp đồng HTTP](http.md) | Envelope, mã lỗi, request ID, health |\n| [Identity](identity.md) | Session, CSRF, mật khẩu, cookie, rate limit |\n| [RBAC](rbac.md) | Mô hình dữ liệu, permission và system role, bootstrap admin, middleware phân quyền, tám route quản lý, lỗi, migration, cách thêm permission, test và giới hạn bảo mật |\n| [Content](content.md) | Module content: vòng đời bốn trạng thái và quyết định K1, bảng `contents` và giới hạn Down, mười một route Admin (tạo, chi tiết, danh sách, sửa, xóa mềm và sáu route chuyển trạng thái `publish`/`schedule`/`cancel-schedule`/`unpublish`/`archive`/`restore`), phân quyền, hai route đọc công khai (`/public/contents`), worker đăng theo lịch (chu kỳ, lô, shutdown), lỗi, test |\n| [Taxonomy](taxonomy.md) | Module taxonomy: bốn bảng (category có cây, tag, liên kết với content), mười lăm route, body và code lỗi, thứ tự kiểm tra, tree, chiến lược đồng thời, ngoại lệ X1, bước bootstrap sau deploy, test |\n| [Mở rộng core](extending.md) | Quy ước ba lớp, ví dụ customers (chỉ là tài liệu), checklist giao card module, migration, test |\n| [Test Policy](TEST_POLICY.md) | Tier fast/engine/integration, lệnh đo được, DB isolation, blocked≠pass, heavy resources |\n| [Implementation plan](GOLANG_CORE_IMPLEMENTATION_PLAN.md) | Lộ trình API-only P00–P15: ranh giới module, identity, vận hành, thứ tự làm |\n| [P00 audit](golang-core-P00-audit.md) | Báo cáo baseline và gap P01–P15, chụp tại `163957e` (trước module content); không cập nhật theo code |\n| [SLP decommission](slp-decommission-closure-2026-12-04.md) | Báo cáo đóng SLP → Direct Agent / PSS (2026-12-04) |\n| [UAT-03 golang-security audit](uat03-golang-security-static-audit-2026-12-04.md) | Static audit + installation plan cho `samber/...@golang-security` |\n| [UAT-03 golang-security install](uat03-golang-security-installation-closure-2026-12-04.md) | Closure cài `.agents/skills/golang-security` (CONDITIONAL GO) |\n| [UAT-04 backend login security](uat04-backend-login-security-review-2026-12-04.md) | Review security đăng nhập Backend (validation, SQLi, hash, cookie, CSRF, rate limit, bypass) |\n\nShell UI: [admin/README.md](../admin/README.md). Client HTTP của shell nằm ở `admin/src/lib/api/` và theo hợp đồng ở [Hợp đồng HTTP](http.md) và [Identity](identity.md).\n\nPhiên bản đã khóa trong `backend/go.mod`: Go 1.27.1, Gin 1.12.0, pgx/v5 5.12.0, `golang.org/x/crypto` v0.48.0. Goose CLI v3.29.0 là công cụ migration, không phải dependency lúc chạy API.\n",
+        "cwd": "<PILOT_REPO>",
+        "output": "[REDACTED_PRIVATE_PILOT_SOURCE]",
         "exitCode": 0
       }
     },
     {
       "type": "tool_call",
-      "callId": "exec-[redacted-uuid]",
+      "callId": "exec-<REDACTED_UUID>",
       "name": "shell",
       "status": "completed",
       "error": null,
       "detail": {
         "type": "shell",
         "command": "cat Makefile",
-        "cwd": "/Volumes/Work/alvenix/projects/golang-core",
-        "output": ".PHONY: dev dev-api dev-admin\n\nifneq (,$(wildcard backend/.env))\ninclude backend/.env\nendif\n\nifneq (,$(wildcard .env))\ninclude .env\nendif\n\nTAILSCALE_IP := $(strip $(TAILSCALE_IP))\n\n# The browser opens the admin origin and Vite proxies /api to the API, so APP_ORIGIN is the admin\n# origin. It overrides any APP_ORIGIN from backend/.env or .env.\nifeq ($(TAILSCALE_IP),)\nDEV_HOST := 127.0.0.1\nAPP_ORIGIN := http://localhost:5173\nAPI_PROXY_TARGET := http://127.0.0.1:8080\nelse\nDEV_HOST := $(TAILSCALE_IP)\nHTTP_ADDR := $(TAILSCALE_IP):8080\nAPP_ORIGIN := http://$(TAILSCALE_IP):5173\nAPI_PROXY_TARGET := http://$(TAILSCALE_IP):8080\nAPP_ENV := development\nSESSION_COOKIE_SECURE := false\nendif\n\nexport\n\ndev:\n\t@python3 -c 'import ipaddress; ip=\"$(TAILSCALE_IP)\"; ip and ipaddress.IPv4Address(ip)'\nifeq ($(TAILSCALE_IP),)\n\t@echo \"dev: API http://127.0.0.1:8080  admin http://localhost:5173\"\nelse\n\t@echo \"dev: API http://$(TAILSCALE_IP):8080  admin http://$(TAILSCALE_IP):5173\"\nendif\n\t@$(MAKE) --no-print-directory -j2 dev-api dev-admin\n\ndev-api:\n\tcd backend && go run ./cmd/api\n\ndev-admin:\nifeq ($(TAILSCALE_IP),)\n\tcd admin && npm run dev\nelse\n\tcd admin && npm run dev -- --host $(DEV_HOST) --port 5173 --strictPort\nendif\n",
+        "cwd": "<PILOT_REPO>",
+        "output": "[REDACTED_PRIVATE_PILOT_SOURCE]",
         "exitCode": 0
       }
     },
     {
       "type": "tool_call",
-      "callId": "exec-[redacted-uuid]",
+      "callId": "exec-<REDACTED_UUID>",
       "name": "shell",
       "status": "completed",
       "error": null,
       "detail": {
         "type": "shell",
         "command": "sed -n '1,100p' docs/architecture.md; rg -n 'make |\"'^##'\"' README.md; find backend/internal -mindepth 1 -maxdepth 2 -type d; ls -la .agents/rules",
-        "cwd": "/Volumes/Work/alvenix/projects/golang-core",
-        "output": "# Kiến trúc\n\nRepo có hai cây: `backend/` là API, `admin/` là shell UI gọi API qua proxy của Vite, cùng origin với trình duyệt. Trạng thái đó nằm ở [Trạng thái chuẩn](baseline.md). Phần dưới mô tả API.\n\nAPI là một process. `backend/cmd/api` đọc cấu hình, mở pool, lắp identity, content, taxonomy và rbac rồi mới lắng nghe HTTP. Worker đăng nội dung theo lịch chạy trong cùng process (mục Worker nền). Startup Ping thất bại thì đóng pool và thoát mã 1; listener không mở. SIGINT/SIGTERM ngừng nhận kết nối mới và ngừng lượt worker mới, chờ request và lô worker đang chạy trong một giới hạn chung 10 giây, rồi đóng pool. Shutdown sạch trả mã 0; HTTP hoặc worker không dừng đúng hạn trả mã 1.\n\nỨng dụng chỉ đọc biến môi trường của process. Không tự load `.env` và không chạy migration lúc khởi động.\n\n## Cây package\n\nCây dưới đây là các thư mục thật dưới `backend/` (không tính `bin/`, thư mục gitignore chứa Goose). Mỗi gói Go trong `internal/` hoặc `cmd/` có đúng vai trò ghi bên phải.\n\n```text\nadmin/                        shell Vite + React, đăng nhập vào API này qua proxy /api\nbackend/\n  cmd/\n    api/                      composition root: config, pool, nối module, HTTP server, shutdown\n    create-user/              CLI tạo user qua terminal tương tác\n    cleanup-sessions/         CLI xóa session hết hạn, chạy tay\n    rbac-bootstrap/           CLI đồng bộ permission catalog và system roles, tùy chọn cấp admin; chạy tay, API không gọi\n    db-seed/                  CLI đổ dữ liệu local (UserSeeder, RoleSeeder); không chạy trong goose up\n  internal/\n    app/                      NewRouter: middleware chung, health/ready, gọi Register của từng module\n    config/                   Load: đọc và kiểm tra biến môi trường\n    modules/\n      content/                gói gốc của module content: Service, PublicService, Repository, kiểu Content, ScheduledPublisher (worker đăng theo lịch, publisher.go). Không import Gin/pgx/identity\n        contenthttp/          adapter HTTP: mười một route /contents (kể cả sáu route chuyển trạng thái) nhận Auth() và CSRF() dưới dạng gin.HandlerFunc, và hai route đọc công khai /public/contents không qua Auth/CSRF/quyền\n        postgres/             adapter PostgreSQL: Repository cho bảng contents (kể cả sáu phép chuyển trạng thái, PublishDue cho worker và hai truy vấn public)\n      taxonomy/               gói gốc của module: kiểu Category/Tag, Repository, sentinel, CategoryService, TagService, ContentLinkService. Không import Gin/pgx/net/http, không import module content\n        postgres/             adapter PostgreSQL: Repository cho bốn bảng taxonomy (cây category, liên kết với content), một advisory lock cho reparent và các khóa dòng\n        taxonomyhttp/         adapter HTTP: mười lăm route (/categories, /categories/tree, /tags, /contents/:id/categories, /contents/:id/tags), nhận Auth() và CSRF() dưới dạng gin.HandlerFunc\n      identity/               gói gốc của module: Service, Repository, Principal, mật khẩu. Không import Gin/pgx\n        administrationhttp/  adapter HTTP: administration DTO and user lifecycle routes\n        managementpg/        shared PostgreSQL management writer lock/live-authority protocol, reused by RBAC persistence\n        identityhttp/         adapter HTTP: route auth, cookie, Auth(), CSRF(), rate limit\n        postgres/             adapter PostgreSQL: Repository nhận pgxpool.Pool\n      rbac/                   catalog 23 permission, ma trận system role, service bootstrap, AuthorizationService (HasPermission). Không import Gin/pgx\n        management/           quy tắc quản lý role và phép gán role (last-admin, leo thang quyền). Không import Gin/pgx\n        postgres/             adapter PostgreSQL: bootstrap, kiểm tra quyền và transaction quản lý (khóa hàng)\n        rbachttp/             adapter HTTP: RequirePermission và tám route quản lý, nhận Auth() và CSRF() dưới dạng gin.HandlerFunc\n    platform/\n      database/               Open: tạo pgxpool và Ping khi khởi động\n      httpapi/                BindJSON, Success, Fail, Middleware (request ID, log, recovery), MethodNotAllowed\n    shared/\n      apperror/               *apperror.Error, Kind, FieldError. Không biết HTTP\n      requestid/              đặt/lấy request ID trong context\n  migrations/                 SQL Goose, tên <timestamp>_<module>.sql\n  scripts/smoke.py            smoke test, không phải ứng dụng\n```\n\nCó bốn module: `identity`, `content` (chi tiết ở [Content](content.md)), `taxonomy` (category, tag và liên kết với content, chi tiết ở [Taxonomy](taxonomy.md)) và `rbac` (schema, bootstrap, kiểm tra quyền và API quản lý role, chi tiết ở [RBAC](rbac.md)). Module mới thêm `internal/modules/<tên>/` theo cùng hình dạng; cách làm ở [Mở rộng core](extending.md).\n\n### `internal/platform/` và `internal/shared/`\n\n| | `internal/platform/` | `internal/shared/` |\n| --- | --- | --- |\n| Vai trò | Hạ tầng kỹ thuật dùng chung: pool PostgreSQL, hợp đồng HTTP (envelope, binding, log, recovery) | Kiểu nhỏ mà mọi tầng cùng dùng: lỗi ứng dụng, request ID |\n| Được biết | Gin, pgx, `internal/config`, `internal/shared` | Chỉ thư viện chuẩn |\n| Không được import | `internal/modules/*`, `internal/app` | Gin, pgx, `platform`, `modules`, `app` |\n| Ai import | `cmd/*`, `internal/app`, adapter HTTP của module | Mọi package trong `internal/` |\n| Chứa quy tắc nghiệp vụ | Không | Không |\n\nQuy tắc nghiệp vụ nằm trong gói gốc của module. Chưa có nhu cầu dùng chung thì đừng đưa vào `platform` hay `shared`.\n\n## Luồng một request\n\n1. `httpapi.Middleware` sinh request ID bằng `crypto/rand` và bỏ qua `X-Request-ID` từ client. ID đi vào header response, access log và `requestid.FromContext`.\n2. `identityhttp.Handler.NoStore` gắn `Cache-Control: no-store` cho path `/api/v1/auth/`. Middleware toàn cục `publicNoStore` của `internal/app` gắn cùng header cho `/api/v1/public/contents` và path con; nó phải là middleware toàn cục vì Gin chỉ chạy middleware toàn cục cho response 405. Route Content tự gắn `no-store` ở group của chúng; route của module khác không tự có header này.\n3. Route nghiệp vụ bind JSON, gọi service với `c.Request.Context()`, rồi `httpapi.Success` hoặc `httpapi.Fail`.\n4. Middleware map lỗi sang envelope, ghi một error event và một access event. Access log chỉ có method, route mẫu, status và thời gian xử lý.\n\nGin luôn ở `ReleaseMode`. Log development/test là text, production là JSON, cả hai ra stderr. Không log body, query, token, cookie, password, URL database, panic value hay lỗi driver thô.\n\n`SetTrustedProxies(nil)`: IP lấy từ kết nối trực tiếp, không tin `X-Forwarded-For`.\n\n## Ranh giới module\n\nModule nghiệp vụ (`internal/modules/<tên>`) có ba lớp:\n\n| Lớp | Package | Import được |\n| --- | --- | --- |\n| Service, kiểu dữ liệu, interface repository, lỗi sentinel | `<tên>` (gói gốc) | thư viện chuẩn, `internal/shared/*`, thư viện thuần không phụ thuộc Gin, pgx hay `net/http` khi nghiệp vụ cần (ví dụ identity dùng `golang.org/x/crypto/argon2`) |\n| SQL | `<tên>/postgres` | gói gốc của chính module, pgx, `internal/shared/*` |\n| HTTP | `<tên>/<tên>http` | gói gốc của chính module, Gin, `internal/platform/httpapi`, `internal/shared/*` |\n\nGiữa các module: chỉ import gói gốc của module khác (hợp đồng: kiểu, interface, sentinel, hàm như `identity.PrincipalFromContext`). Không import `postgres/` hay `<tên>http/` của module khác. Có một ngoại lệ về bảng đã được duyệt (X1): hai bảng liên kết của Taxonomy có khóa ngoại sang `contents`, Taxonomy ghi chúng và đọc `contents`, còn Content chỉ đọc chúng bằng `EXISTS` ở bộ lọc danh sách; xem [Taxonomy](taxonomy.md). Phụ thuộc đi vào qua tham số constructor; riêng middleware xác thực truyền vào adapter HTTP dưới dạng `gin.HandlerFunc`. Chi tiết và ví dụ ở [Mở rộng core](extending.md).\n\n`apperror` cũng không import Gin. Handler dịch lỗi bằng `httpapi.Fail`; service trả `*apperror.Error` với message an toàn cho client. `Cause` giữ cho `Unwrap`, `errors.Is` và `errors.As`, kể cả khi service bọc bằng `fmt.Errorf(\"operation: %w\", err)`. Cause không đi vào response hay log nguyên văn. Lỗi `internal` luôn trả thông báo chung, bỏ qua message riêng.\n\nHealth và readiness đăng ký trong `internal/app`, không thuộc module identity. Readiness chỉ Ping pool trong `DB_HEALTH_TIMEOUT`. HTTP 200 `{\"status\":\"ready\"}` hoặc 503 `{\"status\":\"not ready\"}`. Không kiểm tra schema hay migration, và không dùng error envelope.\n\n## Worker nền\n\n`content.ScheduledPublisher` (`internal/modules/content/publisher.go`) là goroutine duy nhất ngoài HTTP. `cmd/api` khởi động nó sau khi pool sẵn sàng và dừng nó trước khi đóng pool. Mỗi 30 giây (hằng `DefaultPublishInterval`, không cấu hình được; lượt đầu chạy ngay) nó gọi `PublishDue` theo từng lô tối đa 50 dòng, mỗi lô một transaction, để chuyển `scheduled` đến hạn sang `published`. Lô chọn dòng bằng `FOR UPDATE SKIP LOCKED`, nên nhiều instance API cùng chạy mà mỗi bản ghi chỉ được đăng một lần. Worker chỉ ghi bảng `contents`, không gọi dịch vụ ngoài. Độ trễ đăng là kỳ vọng cỡ một chu kỳ, không phải cam kết tối đa. Chi tiết, log và shutdown ở [Content](content.md), mục \"Worker đăng theo lịch\".\n\n## Composition\n\n`cmd/api` là chỗ duy nhất nối concrete type:\n\n- `config.Load`\n10:## Chạy dev\n15:make dev\n18:`make dev` đọc `backend/.env` rồi `.env`. Process API vẫn không tự mở những file này.\n20:`TAILSCALE_IP` trống: API `http://127.0.0.1:8080`, admin `http://localhost:5173`. `make dev` đặt `APP_ORIGIN=http://localhost:5173`.\n24:Trình duyệt chỉ mở admin. Vite chuyển mọi request `/api/*` sang API với path giữ nguyên (`http://127.0.0.1:8080`, hoặc `http://<ip>:8080` khi có `TAILSCALE_IP`; `make dev` đặt `API_PROXY_TARGET` tương ứng). Vì vậy:\n26:- `APP_ORIGIN` là origin của admin, đúng scheme, host và port mà trình duyệt mở. `make dev` ghi đè `APP_ORIGIN` trong `backend/.env` và `.env`. Mở admin bằng `http://127.0.0.1:5173` khi `APP_ORIGIN` là `http://localhost:5173` thì login trả 403.\n39:## PostgreSQL local\n72:## Cấu hình\n98:## Goose CLI và SQL migrations\n152:## Chạy API, health và shutdown\n197:## Kiểm tra\n222:## API response và application errors\n305:## Identity: opaque session cookie\n343:### Migration và CLI\n383:### Luồng trình duyệt và CSRF\n463:### Tests identity\n497:## RBAC bootstrap (`cmd/rbac-bootstrap`)\n528:## RBAC authorization (`HasPermission`, `RequirePermission`)\n561:### Content authorization\n611:### RBAC management API\n701:## Content lifecycle\n718:## Public Content Read API\n722:## Taxonomy\n744:## CI và smoke test PostgreSQL\n792:### A02.3 Admin acceptance\nbackend/internal/app\nbackend/internal/config\nbackend/internal/platform\nbackend/internal/platform/database\nbackend/internal/platform/httpapi\nbackend/internal/shared\nbackend/internal/shared/apperror\nbackend/internal/shared/requestid\nbackend/internal/modules\nbackend/internal/modules/rbac\nbackend/internal/modules/identity\nbackend/internal/modules/content\nbackend/internal/modules/taxonomy\nbackend/internal/modules/media\ntotal 0\ndrwxr-xr-x@ 2 [redacted]  admin   64 Dec  4 12:48 .\ndrwxr-xr-x@ 5 [redacted]  admin  160 Dec  4 12:48 ..\n",
+        "cwd": "<PILOT_REPO>",
+        "output": "[REDACTED_PRIVATE_PILOT_SOURCE]",
         "exitCode": 0
       }
     },
     {
       "type": "assistant_message",
-      "text": "\n\n---\n\n`backend/internal` has five top-level directories. [Architecture guide](docs/architecture.md)\n\n- `app` wires the HTTP router, middleware, and health endpoints.\n- `config` loads and validates environment variables.\n- `modules` contains `identity`, `rbac`, `content`, `taxonomy`, and `media`.\n- `platform` provides PostgreSQL and HTTP infrastructure.\n- `shared` provides application errors and request IDs.\n\n`make dev-api` runs the Go API. `make dev` runs the API and Admin UI together. The Makefile has no API test target. [Makefile](Makefile)\n\nRead-only inspection. No files changed and no tests run.",
-      "messageId": "msg_03a3e3157fbda588016b1275cb82e887d0affc2a9982c5318d"
+      "text": "[REDACTED_PRIVATE_PILOT_SUMMARY — concise unrelated package/Makefile answer; golang-security not loaded or referenced]",
+      "messageId": "<REDACTED_MESSAGE_ID>"
     }
   ]
 }

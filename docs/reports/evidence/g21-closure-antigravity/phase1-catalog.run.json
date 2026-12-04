@@ -1,7 +1,7 @@
 {
-  "agentId": "[redacted-uuid]",
+  "agentId": "<REDACTED_UUID>",
   "status": "completed",
   "provider": "antigravity",
-  "cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "cwd": "<PILOT_REPO>",
   "title": "PSS G21-closure Antigravity catalog verify"
 }

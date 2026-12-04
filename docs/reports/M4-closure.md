@@ -21,7 +21,7 @@ Nguồn theo bề mặt gồm [M4 Codex verification](M4-codex-verification.md),
 
 ### Kiro Direct Native — Trước khi profile thử nghiệm đăng nhập
 
-- Phiên này kiểm lại fixture `/private/tmp/pss-m4-workflow.oJ7aDSCD/kiro-workspace` khớp bản trong repo ngoài `.git` và ánh xạ `.kiro/skills -> ../.agents/skills`. Profile HOME riêng vẫn báo chưa đăng nhập khi gọi `whoami`.
+- Phiên này kiểm lại fixture `<TMP_FIXTURE>/kiro-workspace` khớp bản trong repo ngoài `.git` và ánh xạ `.kiro/skills -> ../.agents/skills`. Profile HOME riêng vẫn báo chưa đăng nhập khi gọi `whoami`.
 - Thử Kiro CLI V3 trực tiếp bằng `KIRO_HOME` mới, HOME runtime đã xác thực, preset `read-workspace`, policy từ chối ghi, shell, MCP và mạng của tool. `kiro-cli chat --agent-engine v3 --no-interactive --output-format stream-json --trust-tools=` trả đối chứng `23 + 48 = 71.`, `runFinished: success`. Trong `available_commands_update` có `pss-release-card` và metadata của lệnh người dùng ngoài fixture. Đây là evidence model invocation và catalog có mục fixture, với giới hạn phân lập nguồn discovery. [Kiro CLI changelog về KIRO_HOME](https://kiro.dev/changelog/cli/2-31/)
 - Thử thẻ ngắn với ranh giới OS chặn đọc nguồn tài nguyên production. Kiro dừng trước turn do lỗi `EPERM` khi stat `~/.agents`. Cho phép riêng stat metadata các thư mục, giữ giới hạn đọc nội dung, vẫn chưa có turn hoàn tất. Tách hai sự kiện này khỏi lỗi ACP V3 yêu cầu đăng nhập và ACP V2 yêu cầu lock production tại checkpoint cũ. Chưa có bằng chứng Kiro đọc nội dung canonical qua symlink.
 
@@ -55,8 +55,8 @@ Giữ kết quả `PARTIAL` cho CLI discovery, `BLOCKED` cho xác minh phân ph�
 Người dùng đã hoàn tất đăng nhập qua CLI chính thức trong profile thử nghiệm. Giữ hướng dẫn dưới đây để tái lập. Fixture sẵn có và không chứa dữ liệu production. Từ Terminal, dùng HOME riêng cho cả đăng nhập và phiên V3. Nếu chính sách tổ chức yêu cầu browser flow mặc định, dùng `login` với cùng môi trường và bỏ `--use-device-flow`. [Kiro Authentication](https://kiro.dev/docs/cli/authentication/)
 
 ```sh
-pss_run=/private/tmp/pss-m4-workflow.oJ7aDSCD
-pss_kiro=/Users/[redacted]/.local/bin/kiro-cli
+pss_run=<TMP_FIXTURE>
+pss_kiro=<HOME>/.local/bin/kiro-cli
 cd "$pss_run/kiro-workspace"
 env HOME="$pss_run/kiro-home" KIRO_HOME="$pss_run/kiro-home/.kiro" \
   "$pss_kiro" login --use-device-flow

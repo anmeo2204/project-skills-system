@@ -30,7 +30,7 @@ Không đổi thí nghiệm im lặng: lần C đầu dùng `--trust-tools=` đ�
 | Global `~/.agents/skills` Discovery | **PASS** — `manage-project-skills` origin `user` | **FAIL** — không có trong `prompts` | **PASS** — `manage-project-skills` origin `user` |
 | Project `.agents/skills` Discovery | **PASS** — `golang-security` origin `workspace` | **FAIL** | **PASS** — `golang-security` origin `workspace` |
 | Catalog size (skill) | 31 (incl. cả hai) | **2** (`graphify`, `orca-computer-use`) | 31 skill commands (+ `general-task-execution`) |
-| Selection / Loading | **PASS** load native → `/Users/[redacted]/.agents/skills/manage-project-skills` | Catalog-only confirm ABSENT; load body **không** áp dụng (skill vắng) | Catalog PRESENT; body load qua ACP **NOT VERIFIED** (không `--trust-tools` trên v3; không auto-approve production) |
+| Selection / Loading | **PASS** load native → `<HOME>/.agents/skills/manage-project-skills` | Catalog-only confirm ABSENT; load body **không** áp dụng (skill vắng) | Catalog PRESENT; body load qua ACP **NOT VERIFIED** (không `--trust-tools` trên v3; không auto-approve production) |
 | ACP notifications | n/a (chat stream-json) | `_kiro.dev/commands/available` (`prompts: 2`); `_kiro.dev/metadata`; `_kiro.dev/subagent/list_update` | `session/update` / `available_commands_update`; `_kiro/*` V3 extensions — **không** dùng `_kiro.dev/commands/available` |
 | Khớp Paseo production? | Không (Paseo dùng `acp`) | **Có** — Paseo command = `kiro-cli acp --trust-tools @flowly/…` **không** `--agent-engine` | Chưa — cần đổi launch (và bỏ `--trust-tools`) |
 

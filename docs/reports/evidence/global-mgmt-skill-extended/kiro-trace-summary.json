@@ -5,15 +5,15 @@
     "mps_catalog_count": 1,
     "loaded_mentions": [],
     "related_uris": [
-      "file:///Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md",
-      "/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md"
+      "file://<HOME>/.agents/skills/manage-project-skills/SKILL.md",
+      "<HOME>/.agents/skills/manage-project-skills/SKILL.md"
     ],
     "canon_in_stream": true,
     "ref_in_stream": false,
     "ref_read_uri": false,
     "progressive_mps": {
       "name": "~/.agents/skills/manage-project-skills/SKILL.md",
-      "uri": "file:///Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md",
+      "uri": "file://<HOME>/.agents/skills/manage-project-skills/SKILL.md",
       "tokens": 0,
       "matched": true,
       "percent": 0,
@@ -28,15 +28,15 @@
     "mps_catalog_count": 1,
     "loaded_mentions": [],
     "related_uris": [
-      "file:///Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md",
-      "/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md"
+      "file://<HOME>/.agents/skills/manage-project-skills/SKILL.md",
+      "<HOME>/.agents/skills/manage-project-skills/SKILL.md"
     ],
     "canon_in_stream": true,
     "ref_in_stream": true,
     "ref_read_uri": false,
     "progressive_mps": {
       "name": "~/.agents/skills/manage-project-skills/SKILL.md",
-      "uri": "file:///Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md",
+      "uri": "file://<HOME>/.agents/skills/manage-project-skills/SKILL.md",
       "tokens": 0,
       "matched": true,
       "percent": 0,
@@ -51,22 +51,22 @@
     "mps_catalog_count": 1,
     "loaded_mentions": [],
     "related_uris": [
-      "file:///Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md",
-      "/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md",
-      "/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md`."
+      "file://<HOME>/.agents/skills/manage-project-skills/SKILL.md",
+      "<HOME>/.agents/skills/manage-project-skills/SKILL.md",
+      "<HOME>/.agents/skills/manage-project-skills/SKILL.md`."
     ],
     "canon_in_stream": true,
     "ref_in_stream": true,
     "ref_read_uri": false,
     "progressive_mps": {
       "name": "~/.agents/skills/manage-project-skills/SKILL.md",
-      "uri": "file:///Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md",
+      "uri": "file://<HOME>/.agents/skills/manage-project-skills/SKILL.md",
       "tokens": 0,
       "matched": true,
       "percent": 0,
       "progressivelyLoaded": true
     },
-    "final_prefix": "- **Project root:** `/private/tmp/pss-global-mgmt-ext.t0AMz6/project-a` | - **Local skills count:** 0. `.agents/skills/` exists but is empty. | - **Project-local `manage-project-skills`:** no. | - **User-scope SKILL.md:** `/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md`. I found this path by checking the filesystem. The `load_resource` call for the skill failed with a permission error, so I never loaded or read the file. |  | Nothing else was checked. I did not do discovery or install anyt",
+    "final_prefix": "- **Project root:** `<TMP_FIXTURE>/project-a` | - **Local skills count:** 0. `.agents/skills/` exists but is empty. | - **Project-local `manage-project-skills`:** no. | - **User-scope SKILL.md:** `<HOME>/.agents/skills/manage-project-skills/SKILL.md`. I found this path by checking the filesystem. The `load_resource` call for the skill failed with a permission error, so I never loaded or read the file. |  | Nothing else was checked. I did not do discovery or install anyt",
     "status": "success"
   },
   {
@@ -75,22 +75,22 @@
     "mps_catalog_count": 1,
     "loaded_mentions": [],
     "related_uris": [
-      "file:///Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md",
-      "/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md",
-      "/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md`."
+      "file://<HOME>/.agents/skills/manage-project-skills/SKILL.md",
+      "<HOME>/.agents/skills/manage-project-skills/SKILL.md",
+      "<HOME>/.agents/skills/manage-project-skills/SKILL.md`."
     ],
     "canon_in_stream": true,
     "ref_in_stream": true,
     "ref_read_uri": false,
     "progressive_mps": {
       "name": "~/.agents/skills/manage-project-skills/SKILL.md",
-      "uri": "file:///Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md",
+      "uri": "file://<HOME>/.agents/skills/manage-project-skills/SKILL.md",
       "tokens": 0,
       "matched": true,
       "percent": 0,
       "progressivelyLoaded": true
     },
-    "final_prefix": "Project B can use the user-scope skill, but I couldn't load it, so I haven't confirmed that it works from this workspace. |  | - **User-scope SKILL.md:** `/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md`. A filesystem search found this file. I didn't open it. | - **Project-local copy:** none. `/private/tmp/pss-global-mgmt-ext.t0AMz6/project-b/.agents/skills/` exists and is empty, so it has no skill directories and no `SKILL.md`. | - **Load attempt:** `load_resource` for `skill::manage-pro",
+    "final_prefix": "Project B can use the user-scope skill, but I couldn't load it, so I haven't confirmed that it works from this workspace. |  | - **User-scope SKILL.md:** `<HOME>/.agents/skills/manage-project-skills/SKILL.md`. A filesystem search found this file. I didn't open it. | - **Project-local copy:** none. `<TMP_FIXTURE>/project-b/.agents/skills/` exists and is empty, so it has no skill directories and no `SKILL.md`. | - **Load attempt:** `load_resource` for `skill::manage-pro",
     "status": "success"
   }
 ]

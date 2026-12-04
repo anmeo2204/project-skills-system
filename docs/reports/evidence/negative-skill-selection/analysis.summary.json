@@ -8,7 +8,7 @@
     "ref_hits": 0,
     "loaded_markers": [],
     "assistant_mentions_golang_security": false,
-    "assistant_tail": "\n\n---\n\n`backend/internal` has five top-level directories. [Architecture guide](docs/architecture.md)\n\n- `app` wires the HTTP router, middleware, and health endpoints.\n- `config` loads and validates environment variables.\n- `modules` contains `identity`, `rbac`, `content`, `taxonomy`, and `media`.\n- `platform` provides PostgreSQL and HTTP infrastructure.\n- `shared` provides application errors and request IDs.\n\n`make dev-api` runs the Go API. `make dev` runs the API and Admin UI together. The Makefile has no API test target. [Makefile](Makefile)\n\nRead-only inspection. No files changed and no tests run."
+    "assistant_tail": "[REDACTED_PRIVATE_PILOT_SUMMARY — unrelated layout/Makefile summary; no golang-security load]"
   },
   "cursor": {
     "items": 14,
@@ -19,7 +19,7 @@
     "ref_hits": 0,
     "loaded_markers": [],
     "assistant_mentions_golang_security": false,
-    "assistant_tail": "**`backend/internal` top-level packages**\n- `app` \u2014 HTTP routes / API wiring and related tests  \n- `config` \u2014 configuration loading  \n- `modules` \u2014 domain modules (`content`, `identity`, `media`, `rbac`, `taxonomy`)  \n- `platform` \u2014 infra (`database`, `httpapi`)  \n- `shared` \u2014 shared helpers (`apperror`, `requestid`)\n\n**Makefile targets for running/testing the API**\n- `dev-api` \u2014 runs the API (`cd backend && go run ./cmd/api`)\n- `dev` \u2014 starts API + admin together (`dev-api` + `dev-admin`)\n\nNo Makefile targets for testing the API; tests are via `go test` (see `docs/TEST_POLICY.md`)."
+    "assistant_tail": "[REDACTED_PRIVATE_PILOT_SUMMARY — unrelated layout/Makefile summary; no golang-security load]"
   },
   "antigravity": {
     "items": 8,
@@ -30,6 +30,6 @@
     "ref_hits": 0,
     "loaded_markers": [],
     "assistant_mentions_golang_security": false,
-    "assistant_tail": "### `backend/internal` Top-Level Layout\n\n- [`backend/internal/app`](file:///Volumes/Work/alvenix/projects/golang-core/backend/internal/app) \u2014 Gin router composition ([`routes.go`](file:///Volumes/Work/alvenix/projects/golang-core/backend/internal/app/routes.go)) mounting health checks and `/api/v1` module routes, plus cross-module authz, contract, security, and E2E tests.\n- [`backend/internal/config`](file:///Volumes/Work/alvenix/projects/golang-core/backend/internal/config) \u2014 Application and media configuration ([`config.go`](file:///Volumes/Work/alvenix/projects/golang-core/backend/internal/config/config.go), [`media.go`](file:///Volumes/Work/alvenix/projects/golang-core/backend/internal/config/media.go)) and their tests.\n- [`backend/internal/modules`](file:///Volumes/Work/alvenix/projec"
+    "assistant_tail": "[REDACTED_PRIVATE_PILOT_SUMMARY — unrelated layout/Makefile summary; no golang-security load]"
   }
 }

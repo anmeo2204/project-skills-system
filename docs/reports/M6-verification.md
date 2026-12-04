@@ -1,6 +1,6 @@
 # M6 Verification — Pilot & Release Preparation
 
-Ngày 2026-12-04 (Asia/Ho_Chi_Minh) · macOS Darwin 27.2.0 arm64 · Python 3.15.2 · Cursor Agent `2026.12.02-8b70b6c` · Paseo Desktop CLI `0.18.1` · Codex CLI `0.173.0`. Run root tạm: `/private/tmp/pss-m6.ewhzh_hz`. [Compatibility Backlog](compatibility-backlog.md) · [User Guide](../user-guide.md)
+Ngày 2026-12-04 (Asia/Ho_Chi_Minh) · macOS Darwin 27.2.0 arm64 · Python 3.15.2 · Cursor Agent `2026.12.02-8b70b6c` · Paseo Desktop CLI `0.18.1` · Codex CLI `0.173.0`. Run root tạm: `<TMP_FIXTURE>`. [Compatibility Backlog](compatibility-backlog.md) · [User Guide](../user-guide.md)
 
 ## Clean Project Pilot
 

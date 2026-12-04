@@ -17,7 +17,7 @@ Giữ nguyên kết luận [UAT-00](UAT-00-cross-milestone-audit.md). Không t�
 
 ## Priority 2 — Distribution & User Experience
 
-Trên fixture `/private/tmp/pss-uat01.*/fresh-install`:
+Trên fixture `<TMP_FIXTURE>/fresh-install`:
 
 1. `workspace.py initialize` → cấu trúc PSS
 2. `rules_knowledge` init rule/knowledge

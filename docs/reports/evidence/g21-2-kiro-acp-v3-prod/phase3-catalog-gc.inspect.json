@@ -1,5 +1,5 @@
 {
-  "Id": "[redacted-uuid]",
+  "Id": "<REDACTED_UUID>",
   "Name": "PSS G21.2 catalog verify golang-core",
   "Provider": "kiro",
   "Model": "auto",
@@ -8,7 +8,7 @@
   "Archived": false,
   "ArchivedAt": null,
   "Mode": "vibe",
-  "Cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "Cwd": "<PILOT_REPO>",
   "CreatedAt": "2026-12-04T07:51:25.326Z",
   "UpdatedAt": "2026-12-04T07:51:30.501Z",
   "LastUsage": null,
@@ -50,5 +50,5 @@
   ],
   "PendingPermissions": [],
   "Worktree": null,
-  "ParentAgentId": "[redacted-uuid]"
+  "ParentAgentId": "<REDACTED_UUID>"
 }

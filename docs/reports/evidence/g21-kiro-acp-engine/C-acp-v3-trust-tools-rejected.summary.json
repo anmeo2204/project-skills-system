@@ -5,7 +5,7 @@
     "--agent-engine=v3",
     "--trust-tools="
   ],
-  "cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "cwd": "<PILOT_REPO>",
   "agent_engine_arg": "v3",
   "exit_code": 2,
   "session_id": null,

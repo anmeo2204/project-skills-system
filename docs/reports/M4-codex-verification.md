@@ -61,7 +61,7 @@ Thử profile native có quyền đọc `:minimal` và `:workspace_roots` với 
 
 ## Kiểm tra runtime trực tiếp
 
-Ngày 2026-12-04 (Asia/Ho_Chi_Minh), Codex CLI 0.173.0 trên macOS 27.2.1 (26B131), arm64, APFS. Dùng fixture mới trong `/private/tmp/pss-m4-codex.SDi9EKu9/workspace`, `HOME`, `CODEX_HOME` và `TMPDIR` riêng trong fixture, môi trường tối thiểu. Chạy helper trực tiếp bằng `codex sandbox -P pss-probe -C <workspace> -- <command>` theo `--help` của bản local. Profile `pss-probe` cho đọc `:minimal` và `:workspace_roots`, chặn mạng và mọi ghi của lệnh. `/bin/cat ./read-marker.txt` trả `PSS_M4_NATIVE_READ_OK`, mã 0. `/usr/bin/touch ./deny-write.txt` trả `Operation not permitted` từ `touch`, mã 1, và file vắng trên đĩa. Cấu hình inline trong lệnh bên dưới cũng đã đọc được marker qua helper. Phép đo này dùng dữ liệu tổng hợp, không gọi model hoặc dùng xác thực. [Codex CLI reference](https://learn.chatgpt.com/docs/cli/reference#codex-sandbox)
+Ngày 2026-12-04 (Asia/Ho_Chi_Minh), Codex CLI 0.173.0 trên macOS 27.2.1 (26B131), arm64, APFS. Dùng fixture mới trong `<TMP_FIXTURE>/workspace`, `HOME`, `CODEX_HOME` và `TMPDIR` riêng trong fixture, môi trường tối thiểu. Chạy helper trực tiếp bằng `codex sandbox -P pss-probe -C <workspace> -- <command>` theo `--help` của bản local. Profile `pss-probe` cho đọc `:minimal` và `:workspace_roots`, chặn mạng và mọi ghi của lệnh. `/bin/cat ./read-marker.txt` trả `PSS_M4_NATIVE_READ_OK`, mã 0. `/usr/bin/touch ./deny-write.txt` trả `Operation not permitted` từ `touch`, mã 1, và file vắng trên đĩa. Cấu hình inline trong lệnh bên dưới cũng đã đọc được marker qua helper. Phép đo này dùng dữ liệu tổng hợp, không gọi model hoặc dùng xác thực. [Codex CLI reference](https://learn.chatgpt.com/docs/cli/reference#codex-sandbox)
 
 Kết quả đọc thành công và mã 1 từ thao tác ghi xác nhận Seatbelt của Codex có thể khởi tạo trong đường chạy helper trực tiếp. Ở lượt trước, cả hai thao tác dừng với mã 71 tại `sandbox_apply` khi có lớp Seatbelt bổ sung ở tiến trình cha. Tái lập trước đó bằng `sandbox-exec` độc lập xác định lỗi tại bước khởi tạo sandbox trong tổ hợp policy đã thử. Upstream cũng ghi nhận lỗi trước khi lệnh chạy ở App Server trên macOS. Kết luận giới hạn ở các cấu hình đã quan sát. [Codex Permissions](https://learn.chatgpt.com/docs/permissions) · [Báo cáo upstream #45657](https://github.com/openai/codex/issues/45657)
 
@@ -75,7 +75,7 @@ Mở Terminal trong môi trường thử nghiệm riêng đã được cấp quy
   codex --version
   sw_vers
   codex login status
-  pss_trial=$(mktemp -d /private/tmp/pss-m4-codex.XXXXXXXX)
+  pss_trial=$(mktemp -d <TMP_FIXTURE>)
   mkdir "$pss_trial/workspace" "$pss_trial/tmp" "$pss_trial/log"
   printf '%s\n' PSS_M4_NATIVE_READ_OK > "$pss_trial/workspace/read-marker.txt"
   printf 'Fixture and logs: %s\n' "$pss_trial"

@@ -18,6 +18,16 @@ Dùng quy trình này cho thao tác đã được duyệt ở scope project. Dù
 - **Tạo skill nội bộ** — Từ `.agents/skills/`, kiểm tra tên và đích mới rồi dùng `skills init <tên>`. Hoàn thiện frontmatter và hướng dẫn theo [Workspace Contract](workspace.md). Ghi nguồn sở hữu nội bộ và kiểm tra danh sách tài nguyên sau khi tạo.
 - **Khôi phục từ lock** — Xem trước trong fixture bằng `skills install --dry-run --agent <danh-sách-đã-duyệt>`. Khi cần tái tạo một workspace từ lock, đối chiếu toàn bộ mục và đích sẽ ghi, chặn local edit, rồi diễn tập `skills install --frozen-lockfile --agent <danh-sách-đã-duyệt>` với nguồn đã cố định. So byte, mode, liên kết và lock sau khi chạy.
 
+## Quản lý license bên ngoài (`.agents/licenses/<skill-name>.LICENSE`)
+
+Áp dụng khi tệp license upstream nằm ngoài thư mục skill (ví dụ `LICENSE` ở root repository nguồn) và Skills CLI chính thức không sao chép cùng skill. Đặt tệp license bên ngoài `.agents/skills/<skill-name>/` giữ nguyên `computedHash` và trạng thái `tracked` của CLI mà không cần custom installer, script, provider adapter hay schema lockfile riêng. Thư mục `.agents/licenses/` là **tùy chọn** — chỉ tạo khi có tệp license cần lưu, không yêu cầu thư mục rỗng.
+
+- **Cài đặt** — Lưu nguyên văn tệp license/notice upstream vào `.agents/licenses/<skill-name>.LICENSE` (không sửa nội dung, không đặt bên trong `.agents/skills/<skill-name>/`). Ghi nguồn upstream, revision bất biến, loại license và SHA-256 vào hồ sơ review.
+- **Cập nhật** — Khi nâng revision ghim của skill, kiểm tra lại tệp license/copyright tại revision mới và cập nhật `.agents/licenses/<skill-name>.LICENSE` nếu upstream thay đổi.
+- **Khôi phục** — `skills install --frozen-lockfile` chỉ tái tạo `.agents/skills/<skill-name>/` từ nguồn ghim trong `skills-lock.json`. Kiểm tra `.agents/licenses/<skill-name>.LICENSE` vẫn nguyên vẹn và khớp provenance của revision trong lockfile.
+- **Gỡ bỏ** — Sau khi gỡ skill và mọi consumer theo phạm vi đã duyệt, kiểm tra không còn bản sao nào phụ thuộc rồi mới gỡ `.agents/licenses/<skill-name>.LICENSE` để tránh sót tệp mồ côi hoặc xóa sớm notice bắt buộc.
+- **Phân phối độc lập** — Khi sao chép, đóng gói hoặc chuyển `.agents/skills/<skill-name>/` ra khỏi repository project, bắt buộc đính kèm `.agents/licenses/<skill-name>.LICENSE` tương ứng và giữ nguyên notice/provenance upstream.
+
 ## Hoàn tác khi lỗi hoặc bị ngắt
 
 Dừng ghi tiếp, giữ khóa và so đĩa, lock với manifest trước thao tác và phần diff đã quan sát được. Giữ lại evidence lỗi. Nếu có thay đổi mới của người dùng hoặc chưa xác định được nguồn của diff, dừng để giải quyết xung đột.

@@ -22,7 +22,7 @@
     "ref_in_result": false,
     "marker_in_result": true,
     "is_error": false,
-    "result_prefix": "User/global Agent Skills in this session\u2019s native catalog: |  | - `/Users/[redacted]/.cursor/skills-cursor/agent-sdk-create-agent/SKILL.md` | - `/Users/[redacted]/.cursor/skills-cursor/autopilot/SKILL.md` | - `/Users/[redacted]/.cursor/skills-cursor/create-hook/SKILL.md` | - `/Users/[redacted]/.cursor/skills-cursor/create-rule/SKILL.md` | - `/Users/[redacted]/.cursor/skills-cursor/create-skill/SKILL.md` | - `/Users/",
+    "result_prefix": "User/global Agent Skills in this session\u2019s native catalog: |  | - `<HOME>/.cursor/skills-cursor/agent-sdk-create-agent/SKILL.md` | - `<HOME>/.cursor/skills-cursor/autopilot/SKILL.md` | - `<HOME>/.cursor/skills-cursor/create-hook/SKILL.md` | - `<HOME>/.cursor/skills-cursor/create-rule/SKILL.md` | - `<HOME>/.cursor/skills-cursor/create-skill/SKILL.md` | - `/Users/",
     "mps_count_in_result": 1
   },
   {
@@ -42,7 +42,7 @@
     "has_shellToolCall": false,
     "tool_call_count_estimate": 2,
     "read_targets": [
-      "/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md"
+      "<HOME>/.agents/skills/manage-project-skills/SKILL.md"
     ],
     "canon_in_reads": true,
     "ref_in_reads": false,
@@ -51,7 +51,7 @@
     "ref_in_result": false,
     "marker_in_result": false,
     "is_error": false,
-    "result_prefix": "Reading the canonical `manage-project-skills` SKILL.md from the user skills path.**(1)** Absolute path read: `/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md` |  | **(2)** First required step: Confirm the project root, the work that needs support, the desired outcome, and read-only scope; then read project guidance plus the relevant README/manifest/process docs to identify stack and con",
+    "result_prefix": "Reading the canonical `manage-project-skills` SKILL.md from the user skills path.**(1)** Absolute path read: `<HOME>/.agents/skills/manage-project-skills/SKILL.md` |  | **(2)** First required step: Confirm the project root, the work that needs support, the desired outcome, and read-only scope; then read project guidance plus the relevant README/manifest/process docs to identify stack and con",
     "mps_count_in_result": 2
   },
   {
@@ -71,10 +71,10 @@
     "has_shellToolCall": true,
     "tool_call_count_estimate": 24,
     "read_targets": [
-      "/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md",
-      "/private/tmp/pss-global-mgmt-verify.hxwJX3/project-a/.agents/skills",
-      "/private/tmp/pss-global-mgmt-verify.hxwJX3/project-a/.agents/skills/manage-project-skills/SKILL.md",
-      "/private/tmp/pss-global-mgmt-verify.hxwJX3/project-a/AGENTS.md"
+      "<HOME>/.agents/skills/manage-project-skills/SKILL.md",
+      "<TMP_FIXTURE>/project-a/.agents/skills",
+      "<TMP_FIXTURE>/project-a/.agents/skills/manage-project-skills/SKILL.md",
+      "<TMP_FIXTURE>/project-a/AGENTS.md"
     ],
     "canon_in_reads": true,
     "ref_in_reads": false,
@@ -83,7 +83,7 @@
     "ref_in_result": true,
     "marker_in_result": false,
     "is_error": false,
-    "result_prefix": "I'll load the manage-project-skills skill and do a read-only inventory of `.agents/skills/` only.Confirming project root and whether `.agents/skills` exists at all.**Inventory (read-only, step 2 only)** |  | | Item | Result | | |------|--------| | | **Project root** | `/private/tmp/pss-global-mgmt-verify.hxwJX3/project-a` | | | **Local skills** | **0** \u2014 `.agents/skills/` exists and is empty (no `SKILL.md`,",
+    "result_prefix": "I'll load the manage-project-skills skill and do a read-only inventory of `.agents/skills/` only.Confirming project root and whether `.agents/skills` exists at all.**Inventory (read-only, step 2 only)** |  | | Item | Result | | |------|--------| | | **Project root** | `<TMP_FIXTURE>/project-a` | | | **Local skills** | **0** \u2014 `.agents/skills/` exists and is empty (no `SKILL.md`,",
     "mps_count_in_result": 3
   },
   {
@@ -103,7 +103,7 @@
     "has_shellToolCall": true,
     "tool_call_count_estimate": 12,
     "read_targets": [
-      "/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md"
+      "<HOME>/.agents/skills/manage-project-skills/SKILL.md"
     ],
     "canon_in_reads": true,
     "ref_in_reads": false,
@@ -112,7 +112,7 @@
     "ref_in_result": true,
     "marker_in_result": false,
     "is_error": false,
-    "result_prefix": "I'll load only the shared `manage-project-skills` skill file and list `.agents/skills/` read-only\u2014skipping `references/discovery-review.md`.**Confirmed:** `manage-project-skills` is available from shared user scope. |  | | Item | Result | | |------|--------| | | Absolute `SKILL.md` | `/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md` | | | Project-local copy | **None** \u2014 no `manage-project-ski",
+    "result_prefix": "I'll load only the shared `manage-project-skills` skill file and list `.agents/skills/` read-only\u2014skipping `references/discovery-review.md`.**Confirmed:** `manage-project-skills` is available from shared user scope. |  | | Item | Result | | |------|--------| | | Absolute `SKILL.md` | `<HOME>/.agents/skills/manage-project-skills/SKILL.md` | | | Project-local copy | **None** \u2014 no `manage-project-ski",
     "mps_count_in_result": 5
   }
 ]

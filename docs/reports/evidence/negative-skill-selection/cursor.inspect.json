@@ -1,5 +1,5 @@
 {
-  "Id": "[redacted-uuid]",
+  "Id": "<REDACTED_UUID>",
   "Name": "PSS negative-selection cursor",
   "Provider": "cursor",
   "Model": "-",
@@ -8,7 +8,7 @@
   "Archived": false,
   "ArchivedAt": null,
   "Mode": "agent",
-  "Cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "Cwd": "<PILOT_REPO>",
   "CreatedAt": "2026-12-04T08:12:08.882Z",
   "UpdatedAt": "2026-12-04T08:12:26.976Z",
   "LastUsage": null,
@@ -34,5 +34,5 @@
   ],
   "PendingPermissions": [],
   "Worktree": null,
-  "ParentAgentId": "[redacted-uuid]"
+  "ParentAgentId": "<REDACTED_UUID>"
 }

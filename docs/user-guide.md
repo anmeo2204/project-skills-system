@@ -34,6 +34,7 @@ Chi tiết định dạng: [Rules & Knowledge](rules-knowledge.md).
 - Đề xuất skill: dùng [Management Skill](../.agents/skills/manage-project-skills/SKILL.md).
 - Lifecycle đã duyệt: [Skill Lifecycle](skill-lifecycle.md) với Skills CLI đã đánh giá.
 - Giữ một nguồn nội dung dưới `.agents/skills/`. Không nhân bản skill chỉ để đạt tương thích agent.
+- Nếu skill cài từ ngoài có tệp license ở root repo upstream mà Skills CLI không tự sao chép, lưu nguyên văn tại `.agents/licenses/<skill-name>.LICENSE` (tùy chọn, tạo khi cần) và đính kèm tệp này khi phân phối skill độc lập. Xem [Skill Lifecycle](skill-lifecycle.md).
 
 ## Làm việc với agent
 

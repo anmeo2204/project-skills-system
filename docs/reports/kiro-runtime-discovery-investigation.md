@@ -39,11 +39,11 @@ Topology đĩa tại thời điểm điều tra:
 
 | Chiều | Kiro CLI native (`chat`, engine v3) | Paseo → `kiro-cli acp` (production) |
 | --- | --- | --- |
-| Binary | `/Users/[redacted]/.local/bin/kiro-cli` **3.8.2** | Cùng binary **3.8.2** |
+| Binary | `<HOME>/.local/bin/kiro-cli` **3.8.2** | Cùng binary **3.8.2** |
 | Launch | `kiro-cli chat --agent-engine v3 …` (extended) | `kiro-cli acp --trust-tools @flowly/…` — **không** `--agent-engine` |
 | `chat.agentEngine` | `v3` (global) | n/a cho ACP |
 | `acp.agentEngine` | — | **unset** |
-| Session UAT | Fixture extended | Paseo agent `[redacted-uuid]`, mode `kiro_default`, CWD Git root golang-core |
+| Session UAT | Fixture extended | Paseo agent `<REDACTED_UUID>`, mode `kiro_default`, CWD Git root golang-core |
 | Discover `~/.kiro/skills` | Có | Có (2 prompts) |
 | Discover `~/.agents/skills` | **PASS** | **FAIL** quan sát được (0 Global Management Skill) |
 | Discover project `.agents/skills` | Docs ≥3.7.1 có; **chưa đo** trên golang-core native trong lượt này | **FAIL** (`golang-security` vắng catalog) |

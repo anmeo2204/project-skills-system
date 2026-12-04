@@ -4,7 +4,7 @@
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)  
 **Baseline PSS** — `b68ced3`  
 **Runtime** — Paseo Desktop CLI `0.18.1` · `agy` `1.5.24` · model `gemini-4-neon`  
-**Pilot cwd** — `/Volumes/Work/alvenix/projects/golang-core` · HEAD `b173526` (git clean sau review)
+**Pilot cwd** — `<PILOT_REPO>` · HEAD `b173526` (git clean sau review)
 
 Evidence: [`docs/reports/evidence/g21-closure-antigravity/`](evidence/g21-closure-antigravity/)  
 Related: [G21 Closure](g21-closure.md)

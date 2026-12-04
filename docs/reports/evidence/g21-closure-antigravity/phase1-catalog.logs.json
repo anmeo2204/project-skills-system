@@ -1,13 +1,13 @@
 {
-  "agentId": "[redacted-uuid]",
+  "agentId": "<REDACTED_UUID>",
   "items": [
     {
       "type": "tool_call",
-      "callId": "paseo-agent-message:[redacted-uuid]",
+      "callId": "paseo-agent-message:<REDACTED_UUID>",
       "agentMessage": {
         "event": "message",
         "sender": {
-          "id": "[redacted-uuid]",
+          "id": "<REDACTED_UUID>",
           "title": "M4 Acceptance Roadmap"
         },
         "text": "PSS discovery verification (read-only). List ONLY skill names from the native skill catalog / available slash skills already advertised in this session. Say PRESENT or ABSENT for manage-project-skills and golang-security. Do not build the catalog by scanning the filesystem. Do not load skill bodies. Do not modify any files."

@@ -1,5 +1,5 @@
 {
-  "restartCommand": "paseo daemon restart --home \"/Users/[redacted]/.paseo\"",
+  "restartCommand": "paseo daemon restart --home \"<HOME>/.paseo\"",
   "appliedPaths": [
     "agents.providers"
   ],
