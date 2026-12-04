@@ -26,7 +26,7 @@ Phát hành v1.0.0 **chưa** được thực hiện.
 
 | Mục | Trạng thái | Hành động đề nghị |
 | --- | --- | --- |
-| G05 Cursor Global Management Skill | NOT VERIFIED | Hoàn tất [runbook](UAT-01-cursor-g05-g06.md) hoặc chấp nhận limitation tường minh cho v1.0.0 |
+| G05 Cursor Global Management Skill | NOT VERIFIED (auth/keychain isolation) | Duyệt ALT-1/2/3 trong [auth analysis](UAT-01-g05-auth-analysis.md) |
 
 ## Checklist người duyệt
 

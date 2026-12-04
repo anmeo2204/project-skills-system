@@ -52,5 +52,5 @@ Chi tiết định dạng: [Rules & Knowledge](rules-knowledge.md).
 Xem [Compatibility Backlog](reports/compatibility-backlog.md).
 
 - Cursor **Native Discovery** project-scope: đã PASS ở UAT-01 (catalog session; không gộp Desktop/Picker).
-- Cursor **Global** Management Skill (`~/.cursor/skills`): vẫn NOT VERIFIED trên HOME cô lập đã xác thực — Required Before Release.
+- Cursor **Global** Management Skill (`~/.cursor/skills`): NOT VERIFIED — trên macOS, login CLI mặc định dùng Login Keychain dùng chung (không tách theo `HOME`). Xem [auth analysis](reports/UAT-01-g05-auth-analysis.md).
 - Desktop/Picker tương tác và Kiro nested CWD: deferred / workaround.

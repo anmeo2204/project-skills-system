@@ -24,7 +24,7 @@ Gỡ skill project: `npx skills@1.10.0 remove manage-project-skills --yes` trong
 - Project skills (official): `.agents/skills/` và `.cursor/skills/`. PSS dùng `.agents/skills/` làm canonical.
 - User skills (official): `~/.cursor/skills/` và `~/.agents/skills/` — [Cursor Agent Skills](https://cursor.com/docs/context/skills). **Không** dùng `CURSOR_CONFIG_DIR/skills` làm giả thuyết phân phối (đã bác bỏ ở UAT-01).
 - Native Discovery project-scope: UAT-01 xác minh catalog session liệt kê skill trong `.agents/skills/` **không** qua glob filesystem ([UAT-01](reports/UAT-01-readiness.md)).
-- User-global distribution (G05): cần profile HOME cô lập đã đăng nhập; xem runbook trong UAT-01.
+- User-global distribution (G05): path official `~/.cursor/skills`; isolated `HOME` **không** tách macOS Keychain. Xem [auth analysis](reports/UAT-01-g05-auth-analysis.md).
 - Desktop/Interactive Picker: deferred (G10). CLI/ACP đủ cho workflow đã đo.
 - Evidence Loading ACP: M6 PASS.
 

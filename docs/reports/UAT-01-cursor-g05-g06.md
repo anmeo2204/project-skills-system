@@ -41,26 +41,10 @@ Desktop/Interactive Picker vẫn **DEFERRED** (G10). Không đánh PASS G10.
 
 ### Kết luận G05
 
-**NOT VERIFIED** — giả thuyết path đã sửa theo docs, nhưng thiếu profile HOME cô lập đã đăng nhập. Không ghi vào `~/.cursor/skills` production. Không hạ security.
+**NOT VERIFIED** — path official đã đúng; **isolated HOME login với Keychain mặc định thất bại** (security exit 154). Phân tích: [UAT-01 G05 auth analysis](UAT-01-g05-auth-analysis.md). Không xóa Keychain, không logout production, không ghi `~/.cursor/skills` production.
 
-### Runbook — đăng nhập profile thử nghiệm (cần người dùng)
+### Runbook cũ (Keychain + isolated HOME) — **không dùng**
 
-Chỉ chạy trong Terminal của người dùng. Không commit credentials.
+Login dưới `HOME` cô lập với store mặc định **không cô lập credential** trên macOS (Login Keychain dùng chung). Người dùng đã gặp lỗi lưu Keychain; **không** chạy `security delete-generic-password` theo gợi ý CLI trừ khi có quyết định riêng ngoài PSS.
 
-```sh
-UAT=/private/tmp/pss-uat01.a7dm__fl   # hoặc tạo HOME mới cùng cấu trúc
-CURSOR_BIN=/Users/anmeo2204/.local/share/cursor-agent/versions/2026.12.02-8b70b6c/cursor-agent
-# Đảm bảo skill chỉ có dưới HOME cô lập:
-#   $UAT/home/.cursor/skills/manage-project-skills/SKILL.md
-# Project không có bản local cùng tên.
-
-env HOME="$UAT/home" "$CURSOR_BIN" login
-env HOME="$UAT/home" "$CURSOR_BIN" status   # kỳ vọng đã đăng nhập
-
-# Sau đó (agent/PSS được phép chạy lại):
-env HOME="$UAT/home" "$CURSOR_BIN" -p --mode ask --sandbox enabled --trust \
-  --workspace "$UAT/project" --output-format stream-json \
-  'Có skill manage-project-skills ở user-level không? Nêu đường dẫn tuyệt đối SKILL.md từ catalog. Không glob rộng ngoài skill đó.'
-```
-
-Kỳ vọng PASS: trace/catalog chỉ ra `$UAT/home/.cursor/skills/manage-project-skills/SKILL.md` và đọc được thân skill; không cần bản project-local.
+Phương án nghiệm thu thay thế (ALT-1/2/3) chờ phê duyệt trong báo cáo phân tích auth.

@@ -8,7 +8,7 @@ Không đánh `PASS` khi thiếu evidence. Không Adapter/Wrapper/nhân bản Sk
 
 | Mục | Trạng thái | Ảnh hưởng thực tế | Ghi chú |
 | --- | --- | --- | --- |
-| Cursor Global Management Skill Distribution (G05) | NOT VERIFIED | User-scope Management Skill cho Cursor chưa chứng minh trên HOME cô lập đã xác thực | Official: `~/.cursor/skills/` / `~/.agents/skills/`. Runbook login trong [UAT-01 G05/G06](UAT-01-cursor-g05-g06.md) |
+| Cursor Global Management Skill Distribution (G05) | NOT VERIFIED | Không chứng minh user-global an toàn: isolated HOME vẫn dùng Login Keychain chung; login fail exit 154 | Official paths giữ nguyên. Không xóa Keychain. Phương án ALT-1/2/3: [auth analysis](UAT-01-g05-auth-analysis.md) |
 | Cursor Native Skill Discovery (G06) | **PASS** | Project skills trong `.agents/skills/` xuất hiện ở catalog session không qua glob | Desktop/Picker **không** thuộc tiêu chí này (G10) |
 | Cursor Loading qua ACP | PASS | Giữ evidence M6 | — |
 
