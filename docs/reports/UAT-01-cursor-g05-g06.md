@@ -39,12 +39,17 @@ Desktop/Interactive Picker vẫn **DEFERRED** (G10). Không đánh PASS G10.
 - `env HOME=$ISOLATED_HOME cursor-agent status` → `Not logged in`
 - Lượt prompt với isolated HOME → `Authentication required. Please run 'agent login' first`
 
-### Kết luận G05
+### Kết luận G05 (lịch sử bước isolated-HOME)
 
-**NOT VERIFIED** — path official đã đúng; **isolated HOME login với Keychain mặc định thất bại** (security exit 154). Phân tích: [UAT-01 G05 auth analysis](UAT-01-g05-auth-analysis.md). Không xóa Keychain, không logout production, không ghi `~/.cursor/skills` production.
+**NOT VERIFIED** dưới isolated HOME — path official đúng; login Keychain mặc định thất bại (exit 154). Phân tích: [auth analysis](UAT-01-g05-auth-analysis.md).
+
+### Amendment — ALT-3 PASS (PSS-16)
+
+Người dùng chọn ALT-3. Controlled verification tại production `~/.cursor/skills/manage-project-skills` với runtime đã auth:
+
+- [Preflight](UAT-01-g05-alt3-preflight.md) · [Step 2 PASS](UAT-01-g05-alt3-step2.md) · [Step 3 Cleanup PASS](UAT-01-g05-alt3-step3-cleanup.md)
+- **G05: RESOLVED / PASS** trong phạm vi ALT-3 (không chứng minh isolated-HOME Keychain).
 
 ### Runbook cũ (Keychain + isolated HOME) — **không dùng**
 
-Login dưới `HOME` cô lập với store mặc định **không cô lập credential** trên macOS (Login Keychain dùng chung). Người dùng đã gặp lỗi lưu Keychain; **không** chạy `security delete-generic-password` theo gợi ý CLI trừ khi có quyết định riêng ngoài PSS.
-
-Phương án nghiệm thu thay thế (ALT-1/2/3) chờ phê duyệt trong báo cáo phân tích auth.
+Login dưới `HOME` cô lập với store mặc định **không cô lập credential** trên macOS. **Không** chạy `security delete-generic-password` theo gợi ý CLI trừ khi có quyết định riêng ngoài PSS.

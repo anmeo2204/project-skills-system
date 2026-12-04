@@ -2,16 +2,17 @@
 
 **Baseline implementation** — `898dcde` (+ commit UAT-01 này) · 2026-12-04 (Asia/Ho_Chi_Minh)  
 **Ủy quyền** — [PSS-15](../decisions.md#pss-15--chấp-nhận-uat-00-và-ủy-quyền-uat-01)  
-**Cổng** — UAT Entry Gate: **READY** (đã mở). v1.0.0 Release Gate: **NOT READY**.
+**Cổng** — UAT-01 **GO** · UAT-02 Entry **READY** · v1.0.0 **AWAITING FINAL ACCEPTANCE**.  
+**Closure** — [UAT-01 Closure](UAT-01-closure.md)
 
-Giữ nguyên kết luận [UAT-00](UAT-00-cross-milestone-audit.md). Không tự miễn G05/G06. Không phát hành v1.0.0.
+Giữ nguyên kết luận [UAT-00](UAT-00-cross-milestone-audit.md). Không tự miễn tiêu chí. Không phát hành v1.0.0.
 
 ## Priority 1 — Cursor Compatibility
 
 | ID | Kết quả UAT-01 | Evidence |
 | --- | --- | --- |
-| G06 Native Skill Discovery | **PASS** (bắt buộc; tách khỏi G10) | [UAT-01 Cursor G05/G06](UAT-01-cursor-g05-g06.md) — catalog session liệt kê `pss-native-probe` với 0 filesystem tool |
-| G05 Global Management Skill | **PASS** (ALT-3 Step 2) | [Step 2](UAT-01-g05-alt3-step2.md). Cleanup chờ Step 3 |
+| G06 Native Skill Discovery | **PASS / RESOLVED** | [UAT-01 Cursor G05/G06](UAT-01-cursor-g05-g06.md) |
+| G05 Global Management Skill | **PASS / RESOLVED** | ALT-3 [Step 2](UAT-01-g05-alt3-step2.md) + [Cleanup](UAT-01-g05-alt3-step3-cleanup.md) |
 | G10 Desktop/Picker | DEFERRED | Không đổi |
 
 ## Priority 2 — Distribution & User Experience
@@ -27,38 +28,29 @@ Trên fixture `/private/tmp/pss-uat01.*/fresh-install`:
 
 Hướng dẫn theo Provider: [provider-setup.md](../provider-setup.md).
 
-Management Skill Distribution theo Provider: Codex/Kiro/Antigravity giữ evidence M4; Cursor project-scope OK; Cursor user-global = G05 còn mở.
+Management Skill Distribution: Codex/Kiro/Antigravity (M4); Cursor project-scope + user-global ALT-3 (UAT-01) **PASS**.
 
 ## Priority 3 — Quality & Documentation
 
 | Mục | Kết quả |
 | --- | --- |
-| G15 Lifecycle smoke | Đã thêm `tests/test_skill_lifecycle_smoke.py` (npx skills 1.10.0 add/remove, fixture cô lập) |
-| G16 architecture.md | Đồng bộ mục quyết định PSS-07; giữ khối lịch sử M0 |
-| Compatibility Backlog / Gap Register / Final Acceptance | Cập nhật theo UAT-01 |
-| README / User Guide | Liên kết provider-setup và trạng thái G05/G06 |
-| Regression | Xem bên dưới |
+| G15 Lifecycle smoke | PASS — isolated HOME / npm cache / XDG |
+| G16 architecture.md | PASS |
+| Compatibility Backlog / Gap Register / Final Acceptance | Đồng bộ G05/G06 RESOLVED |
+| README / User Guide / Provider Setup | Đồng bộ |
+| Regression | **8/8 PASS** (thực tế) |
 
 ## Regression tests
 
 ```text
 python3 -B -m unittest discover -s tests -v
+# Ran 8 tests · OK · 0 FAIL · 0 SKIP
 ```
-
-Kỳ vọng: Workspace + RulesKnowledge + SkillLifecycleSmoke đều OK (smoke cần `npx`).
 
 ## Đề xuất UAT-02 trên project thật
 
-1. Người dùng hoàn tất runbook G05 (login HOME cô lập) hoặc chấp nhận limitation tường minh cho user-global Cursor.
-2. Chọn **một** project thật ngoài production critical (hoặc bản sao được phép).
-3. Chạy initialize → optional Management Skill → một task workflow đại diện trên ≥2 Provider.
-4. Xác nhận không ghi ngoài project; gỡ skill thử nếu đã cài.
-5. Ghi evidence và quyết định Release Gate.
+Xem [UAT-01 Closure](UAT-01-closure.md#đề-xuất-uat-02-trên-project-thật). Chờ người dùng chọn project và phê duyệt.
 
 ## Kết luận UAT-01 → UAT-02
 
-G05 verification **PASS** (ALT-3). **Cleanup và Step 4 chưa xong** → chưa kết luận READY cho UAT-02 trong báo cáo này.
-
-Sau Step 3 cleanup + Step 4 regression/isolation: cập nhật kết luận UAT-02 readiness.
-
-Dừng sau Step 2. Không phát hành v1.0.0.
+G05/G06 **RESOLVED**. Cleanup + Step 4 hoàn tất. Xem [UAT-01 Closure — GO](UAT-01-closure.md): **UAT-02 Entry READY**; Release Gate AWAITING FINAL ACCEPTANCE.

@@ -12,8 +12,8 @@
 | PSS-10 | Đang áp dụng | Người dùng chấp nhận M1–M2, mở M3 và cấp trước quyền có điều kiện cho M4–M6. Dừng tại M6 Release Gate. |
 | PSS-11 | Đang áp dụng | Cho phép kiểm thử runtime đã xác thực trên workspace cô lập tại M4 và M6. |
 | PSS-14 | Đang áp dụng | Người dùng chấp nhận M4 Closure `CONDITIONAL GO` tại `17c214b` và phê duyệt ngoại lệ chuyển M5. |
-| PSS-15 | Đang áp dụng | Chấp nhận UAT-00; UAT Entry Gate READY; v1.0.0 Release Gate NOT READY; UAT-01 được phép xử lý G05/G06. |
-| PSS-16 | Đang áp dụng | ALT-3: controlled G05 verification tại `~/.cursor/skills/` với runtime đã auth; dừng theo từng bước. |
+| PSS-15 | Đang áp dụng | Chấp nhận UAT-00; UAT-01 GO; UAT-02 Entry READY; v1.0.0 AWAITING FINAL ACCEPTANCE. |
+| PSS-16 | Đã kết thúc (PASS) | ALT-3 Steps 1–4 hoàn tất; G05 RESOLVED; cleanup verified. |
 
 Đối với quyết định kiến trúc phát sinh, ghi ngày, trạng thái, phương án được xem xét, lý do, hệ quả và đường dẫn bằng chứng. Nếu thay thế quyết định cũ, liên kết mục kế nhiệm và giữ lịch sử.
 
@@ -97,3 +97,4 @@
 - **Phạm vi** — Cho phép controlled verification tại `~/.cursor/skills/` với Cursor Native Authenticated Runtime hiện tại. Không đổi authentication, credentials, Keychain, production settings hoặc Paseo config. Không logout/login lại. Không xóa Keychain item.
 - **Cổng từng bước** — Step 1 preflight + exact change plan → dừng phê duyệt trước khi ghi. Step 2 verification chỉ sau duyệt plan. Step 3 cleanup chỉ sau duyệt danh sách gỡ. Step 4 UAT-01 final quality sau cleanup.
 - **Giới hạn ghi** — Không ghi đè skill hiện có. Không tạo project-local cùng tên. Chỉ gỡ tài nguyên do lượt thử tạo. Không Adapter/Wrapper. Không tự miễn Acceptance Criteria. Không phát hành v1.0.0.
+- **Kết thúc** — 2026-12-04: Step 2 PASS, Step 3 Cleanup PASS, Step 4 Final Quality PASS. G05 **RESOLVED**. Xem [UAT-01 Closure](reports/UAT-01-closure.md).

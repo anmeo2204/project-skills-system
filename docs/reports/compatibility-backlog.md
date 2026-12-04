@@ -1,16 +1,14 @@
 # Compatibility Backlog
 
-Cập nhật sau UAT-01 · [PSS-15](../decisions.md#pss-15--chấp-nhận-uat-00-và-ủy-quyền-uat-01) · [UAT-01 Readiness](UAT-01-readiness.md)
-
-Không đánh `PASS` khi thiếu evidence. Không Adapter/Wrapper/nhân bản Skill chỉ để đạt PASS. Không hạ Security Policy.
+Cập nhật sau UAT-01 Closure · [UAT-01 Closure](UAT-01-closure.md)
 
 ## Required Verification Before Release
 
-| Mục | Trạng thái | Ảnh hưởng thực tế | Ghi chú |
-| --- | --- | --- | --- |
-| Cursor Global Management Skill Distribution (G05) | **PASS** (ALT-3) | User-scope skill tại `~/.cursor/skills/manage-project-skills` xuất hiện catalog native, load canonical, exec + reuse 2 fixtures | [Step 2](UAT-01-g05-alt3-step2.md). Cleanup chưa chạy — chờ duyệt Step 3 |
-| Cursor Native Skill Discovery (G06) | **PASS** | Project skills trong `.agents/skills/` xuất hiện ở catalog session không qua glob | Desktop/Picker **không** thuộc tiêu chí này (G10) |
-| Cursor Loading qua ACP | PASS | Giữ evidence M6 | — |
+| Mục | Trạng thái | Ghi chú |
+| --- | --- | --- |
+| Cursor Global Management Skill (G05) | **PASS / RESOLVED** | ALT-3 controlled `~/.cursor/skills` + cleanup |
+| Cursor Native Skill Discovery (G06) | **PASS / RESOLVED** | Catalog session; tách G10 |
+| Cursor Loading qua ACP | PASS | M6 |
 
 ## Deferred Compatibility Improvements
 
@@ -22,6 +20,6 @@ Không đánh `PASS` khi thiếu evidence. Không Adapter/Wrapper/nhân bản Sk
 
 ## Nguyên tắc
 
-1. Required items chưa PASS phải hiện diện tại Release Gate.
-2. G06 PASS không suy ra G05 hoặc G10 PASS.
+1. Required G05/G06 đã RESOLVED tại UAT-01.  
+2. Deferred items không tự miễn nếu Final Acceptance yêu cầu chúng.  
 3. Ghi agent, phiên bản, môi trường và cách kiểm tra.

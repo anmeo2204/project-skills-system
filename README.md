@@ -20,4 +20,4 @@ Xem [Workspace Contract](docs/workspace.md) để khởi tạo hoặc kiểm tra
 - Đọc [AGENTS.md](AGENTS.md) để bắt đầu một lượt làm việc.
 - Xem tiến độ và task được phép thực hiện trong [STATE.md](docs/STATE.md). Lượt chạy theo lịch tuân thủ [SCHEDULE.md](docs/SCHEDULE.md).
 - Đọc [yêu cầu](docs/requirements.md), [kiến trúc](docs/architecture.md), [nhật ký quyết định](docs/decisions.md), [mô hình bảo mật](docs/security-model.md) và [roadmap](docs/roadmap.md).
-- Release Gate hiện tại: [M6 Closure](docs/reports/M6-closure.md) và [Final Acceptance](docs/reports/FINAL-acceptance.md).
+- UAT-01: [Closure GO](docs/reports/UAT-01-closure.md). UAT-02 Entry READY. Release: [Final Acceptance](docs/reports/FINAL-acceptance.md) (AWAITING FINAL ACCEPTANCE).

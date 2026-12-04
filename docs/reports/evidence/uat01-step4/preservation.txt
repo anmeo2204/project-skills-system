@@ -1,0 +1,4 @@
+DEST_GONE=yes
+RUN_GONE=yes
+ORCA_SYMLINK=intact (orca-computer-use -> ../../.agents/skills/orca-computer-use)
+AUTH=isAuthenticated=true (email redacted; no credential read)

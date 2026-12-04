@@ -1,5 +1,6 @@
 """Minimal Skills CLI install/remove smoke on an isolated fixture."""
 
+import os
 import shutil
 import subprocess
 import sys
@@ -23,9 +24,20 @@ class SkillLifecycleSmokeTest(unittest.TestCase):
     def setUp(self):
         fixture = tempfile.TemporaryDirectory()
         self.addCleanup(fixture.cleanup)
-        self.root = Path(fixture.name).resolve() / "project"
+        base = Path(fixture.name).resolve()
+        self.home = base / "home"
+        self.home.mkdir()
+        self.npm_cache = base / "npm-cache"
+        self.npm_cache.mkdir()
+        self.xdg_cache = base / "xdg-cache"
+        self.xdg_config = base / "xdg-config"
+        self.xdg_data = base / "xdg-data"
+        self.xdg_cache.mkdir()
+        self.xdg_config.mkdir()
+        self.xdg_data.mkdir()
+        self.root = base / "project"
         self.root.mkdir()
-        self.source = Path(fixture.name).resolve() / "skill-source"
+        self.source = base / "skill-source"
         self.source.mkdir()
         shutil.copytree(SOURCE_SKILL, self.source / "manage-project-skills")
         subprocess.run(
@@ -34,34 +46,46 @@ class SkillLifecycleSmokeTest(unittest.TestCase):
             capture_output=True,
             text=True,
         )
+        self.env = os.environ.copy()
+        self.env.update(
+            {
+                "HOME": str(self.home),
+                "npm_config_cache": str(self.npm_cache),
+                "NPM_CONFIG_CACHE": str(self.npm_cache),
+                "XDG_CACHE_HOME": str(self.xdg_cache),
+                "XDG_CONFIG_HOME": str(self.xdg_config),
+                "XDG_DATA_HOME": str(self.xdg_data),
+                # Keep agent detection local to fixture home
+                "CURSOR_CONFIG_DIR": str(self.home / ".cursor"),
+            }
+        )
+        (self.home / ".cursor").mkdir()
 
-    def test_skills_cli_add_and_remove_project_skill(self):
-        add = subprocess.run(
-            [
-                "npx",
-                "--yes",
-                "skills@1.10.0",
-                "add",
-                str(self.source),
-                "--skill",
-                "manage-project-skills",
-                "--agent",
-                "cursor",
-                "--yes",
-            ],
+    def run_skills(self, *args):
+        return subprocess.run(
+            ["npx", "--yes", "skills@1.10.0", *args],
             cwd=self.root,
+            env=self.env,
             capture_output=True,
             text=True,
+        )
+
+    def test_skills_cli_add_and_remove_project_skill(self):
+        add = self.run_skills(
+            "add",
+            str(self.source),
+            "--skill",
+            "manage-project-skills",
+            "--agent",
+            "cursor",
+            "--yes",
         )
         self.assertEqual(add.returncode, 0, add.stdout + add.stderr)
         installed = self.root / ".agents/skills/manage-project-skills/SKILL.md"
         self.assertTrue(installed.is_file())
-        remove = subprocess.run(
-            ["npx", "--yes", "skills@1.10.0", "remove", "manage-project-skills", "--yes"],
-            cwd=self.root,
-            capture_output=True,
-            text=True,
-        )
+        # Skills under isolated HOME should not appear as production user skills
+        self.assertFalse((Path.home() / ".cursor/skills/manage-project-skills").exists())
+        remove = self.run_skills("remove", "manage-project-skills", "--yes")
         self.assertEqual(remove.returncode, 0, remove.stdout + remove.stderr)
         self.assertFalse((self.root / ".agents/skills/manage-project-skills").exists())
 
