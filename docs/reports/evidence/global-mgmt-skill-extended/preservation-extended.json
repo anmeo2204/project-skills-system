@@ -1,0 +1,27 @@
+{
+  "files": {
+    "SKILL.md": "0b551e30b4cb1f13d6b50746685a02cd07ebb2aebe27b680b68892067728eb93",
+    "references/discovery-review.md": "25a90b7e641cd13df7752d4827c159df8522131e34e53101e4cb64631d55df46"
+  },
+  "expected": {
+    "SKILL.md": "0b551e30b4cb1f13d6b50746685a02cd07ebb2aebe27b680b68892067728eb93",
+    "references/discovery-review.md": "25a90b7e641cd13df7752d4827c159df8522131e34e53101e4cb64631d55df46"
+  },
+  "absent_provider_copies": {
+    "~/.kiro/skills/manage-project-skills": true,
+    "~/.gemini/config/skills/manage-project-skills": true,
+    "~/.gemini/antigravity-cli/skills/manage-project-skills": true,
+    "~/.cursor/skills/manage-project-skills": true,
+    "~/.codex/skills/manage-project-skills": true,
+    "golang-core project-scope": true
+  },
+  "golang_core_head": "938dcab39f97b619083ce90e1e1cdabf38a6fd53",
+  "golang_core_clean": false,
+  "pss_head": "3b4e53616f06924c4cadda220e64ae67bb919831",
+  "checksums_match": true,
+  "golang_core_untracked_unrelated": [
+    "docs/skills-coverage-review-2026-12-04.md",
+    "docs/slp-legacy-audit-pss-transition-2026-12-04.md"
+  ],
+  "golang_core_modified_by_this_run": false
+}

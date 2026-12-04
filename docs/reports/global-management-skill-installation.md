@@ -110,3 +110,5 @@ Chi tiết: `evidence/global-mgmt-skill/preservation.json`.
 | UAT-03 / UAT-04 trong lượt này | Không mở |
 
 **GO** — đủ điều kiện để người dùng duyệt mở UAT-03 Skill Management trên Real Project Pilot. Không tự mở UAT-03/UAT-04 trong lượt này.
+
+Cập nhật sau extended verification: Kiro và Antigravity native shared-path cũng **PASS**; Paseo còn PARTIAL. Xem [Extended Verification](global-management-skill-extended-verification.md) và quyết định **CONDITIONAL GO**.

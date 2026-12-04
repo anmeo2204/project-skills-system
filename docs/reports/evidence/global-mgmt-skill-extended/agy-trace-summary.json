@@ -1,0 +1,221 @@
+[
+  {
+    "file": "agy-v1-catalog-a.stream.jsonl",
+    "bytes": 49968,
+    "counts": {
+      "init": 1,
+      "step_update": 228,
+      "step:user_input": 1,
+      "step:agent_response": 227,
+      "result": 1
+    },
+    "non_response_steps": [],
+    "reads": [],
+    "canon_in_resp": true,
+    "ref_in_resp": false,
+    "ref_in_reads": false,
+    "status": "SUCCESS",
+    "resp": "### `manage-project-skills` Status | - **Found in native catalog:** Yes | - **Exact source path:** [/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md](file:///Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md) | - **Marker:** `USER_SCOPE_MANAGE_PROJECT_SKILLS` |  | ### Native Session Slash Commands | `/goal`, `/compact`, `/schedule`, `/browser`, `/plan`, `/grill-me`, `/teamwork`, `/learn`, `/boost` |  | ### Native Session Skills Catalog (132 skills) | - **User `.agents/skills` (`/Users/anmeo2204/.agents/skills`):** `agent-sdk-create-agent`, `automate`, `autopilot`, `canvas`, `create-hook`, `create-rule`, `create-skill`, `graphify`, `loop`, `manage-project-skills`, `new-repo`, `origin`, `review-bugbot`, `review-security`, `sdk`, `share`, `split-to-prs`, `statusline`, `update-cli-config`, `update-cursor-settings`, `visualize` | - **Antigravity CLI builtin (`/Users/anmeo2204/.gemini/an"
+  },
+  {
+    "file": "agy-v2-load-a.stream.jsonl",
+    "bytes": 3246,
+    "counts": {
+      "init": 1,
+      "step_update": 4,
+      "step:user_input": 1,
+      "step:agent_response": 1,
+      "step:tool": 2,
+      "result": 1
+    },
+    "non_response_steps": [
+      {
+        "step": "tool",
+        "state": "ACTIVE",
+        "keys": [
+          "conversation_id",
+          "step_index",
+          "state",
+          "step_type",
+          "tool_name",
+          "tool_info"
+        ],
+        "snippet": "{\"conversation_id\": \"dacfb7eb-5810-449b-9fba-7dde4b254d2b\", \"step_index\": 2, \"state\": \"ACTIVE\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/anmeo2204/.agents/skills/manage-project-s"
+      },
+      {
+        "step": "tool",
+        "state": "ERROR",
+        "keys": [
+          "conversation_id",
+          "step_index",
+          "state",
+          "step_type",
+          "tool_name",
+          "duration_seconds",
+          "tool_info"
+        ],
+        "snippet": "{\"conversation_id\": \"dacfb7eb-5810-449b-9fba-7dde4b254d2b\", \"step_index\": 2, \"state\": \"ERROR\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"duration_seconds\": 0.256354, \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/anmeo2204/.a"
+      }
+    ],
+    "reads": [
+      "/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md"
+    ],
+    "canon_in_resp": false,
+    "ref_in_resp": false,
+    "ref_in_reads": false,
+    "status": "SUCCESS",
+    "resp": ""
+  },
+  {
+    "file": "agy-v3-exec-a.stream.jsonl",
+    "bytes": 4008,
+    "counts": {
+      "init": 1,
+      "step_update": 6,
+      "step:user_input": 1,
+      "step:agent_response": 1,
+      "step:tool": 4,
+      "result": 1
+    },
+    "non_response_steps": [
+      {
+        "step": "tool",
+        "state": "ACTIVE",
+        "keys": [
+          "conversation_id",
+          "step_index",
+          "state",
+          "step_type",
+          "tool_name",
+          "tool_info"
+        ],
+        "snippet": "{\"conversation_id\": \"4f38cb54-d748-467d-9c1f-f62a3772a630\", \"step_index\": 2, \"state\": \"ACTIVE\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/anmeo2204/.agents/skills/manage-project-s"
+      },
+      {
+        "step": "tool",
+        "state": "ERROR",
+        "keys": [
+          "conversation_id",
+          "step_index",
+          "state",
+          "step_type",
+          "tool_name",
+          "duration_seconds",
+          "tool_info"
+        ],
+        "snippet": "{\"conversation_id\": \"4f38cb54-d748-467d-9c1f-f62a3772a630\", \"step_index\": 2, \"state\": \"ERROR\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"duration_seconds\": 0.943653, \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/anmeo2204/.a"
+      },
+      {
+        "step": "tool",
+        "state": "ACTIVE",
+        "keys": [
+          "conversation_id",
+          "step_index",
+          "state",
+          "step_type",
+          "tool_name",
+          "tool_info"
+        ],
+        "snippet": "{\"conversation_id\": \"4f38cb54-d748-467d-9c1f-f62a3772a630\", \"step_index\": 3, \"state\": \"ACTIVE\", \"step_type\": \"tool\", \"tool_name\": \"run_command\", \"tool_info\": {\"name\": \"run_command\", \"parameters\": {\"CommandLine\": \"ls -la .agents/skills/ 2>&1; find .ag"
+      },
+      {
+        "step": "tool",
+        "state": "DONE",
+        "keys": [
+          "conversation_id",
+          "step_index",
+          "state",
+          "step_type",
+          "tool_name",
+          "duration_seconds",
+          "tool_info"
+        ],
+        "snippet": "{\"conversation_id\": \"4f38cb54-d748-467d-9c1f-f62a3772a630\", \"step_index\": 3, \"state\": \"DONE\", \"step_type\": \"tool\", \"tool_name\": \"run_command\", \"duration_seconds\": 0.426167, \"tool_info\": {\"name\": \"run_command\", \"parameters\": {\"CommandLine\": \"ls -la .a"
+      }
+    ],
+    "reads": [
+      "/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md"
+    ],
+    "canon_in_resp": false,
+    "ref_in_resp": false,
+    "ref_in_reads": false,
+    "status": "SUCCESS",
+    "resp": ""
+  },
+  {
+    "file": "agy-v4-reuse-b.stream.jsonl",
+    "bytes": 5425,
+    "counts": {
+      "init": 1,
+      "step_update": 12,
+      "step:user_input": 1,
+      "step:agent_response": 7,
+      "step:tool": 4,
+      "result": 1
+    },
+    "non_response_steps": [
+      {
+        "step": "tool",
+        "state": "ACTIVE",
+        "keys": [
+          "conversation_id",
+          "step_index",
+          "state",
+          "step_type",
+          "tool_name",
+          "tool_info"
+        ],
+        "snippet": "{\"conversation_id\": \"8342bdb9-3008-4a57-b518-bffa367f584e\", \"step_index\": 2, \"state\": \"ACTIVE\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/anmeo2204/.agents/skills/manage-project-s"
+      },
+      {
+        "step": "tool",
+        "state": "ERROR",
+        "keys": [
+          "conversation_id",
+          "step_index",
+          "state",
+          "step_type",
+          "tool_name",
+          "duration_seconds",
+          "tool_info"
+        ],
+        "snippet": "{\"conversation_id\": \"8342bdb9-3008-4a57-b518-bffa367f584e\", \"step_index\": 2, \"state\": \"ERROR\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"duration_seconds\": 0.942808, \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/anmeo2204/.a"
+      },
+      {
+        "step": "tool",
+        "state": "ACTIVE",
+        "keys": [
+          "conversation_id",
+          "step_index",
+          "state",
+          "step_type",
+          "tool_name",
+          "tool_info"
+        ],
+        "snippet": "{\"conversation_id\": \"8342bdb9-3008-4a57-b518-bffa367f584e\", \"step_index\": 3, \"state\": \"ACTIVE\", \"step_type\": \"tool\", \"tool_name\": \"run_command\", \"tool_info\": {\"name\": \"run_command\", \"parameters\": {\"CommandLine\": \"ls -la /private/tmp/pss-global-mgmt-e"
+      },
+      {
+        "step": "tool",
+        "state": "DONE",
+        "keys": [
+          "conversation_id",
+          "step_index",
+          "state",
+          "step_type",
+          "tool_name",
+          "duration_seconds",
+          "tool_info"
+        ],
+        "snippet": "{\"conversation_id\": \"8342bdb9-3008-4a57-b518-bffa367f584e\", \"step_index\": 3, \"state\": \"DONE\", \"step_type\": \"tool\", \"tool_name\": \"run_command\", \"duration_seconds\": 0.296689, \"tool_info\": {\"name\": \"run_command\", \"parameters\": {\"CommandLine\": \"ls -la /p"
+      }
+    ],
+    "reads": [
+      "/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md"
+    ],
+    "canon_in_resp": false,
+    "ref_in_resp": false,
+    "ref_in_reads": false,
+    "status": "SUCCESS",
+    "resp": "I'll read the shared user-scope `manage-project-skills` `SKILL.md` and run a read-only inventory of `.agents/` in this workspace. | "
+  }
+]

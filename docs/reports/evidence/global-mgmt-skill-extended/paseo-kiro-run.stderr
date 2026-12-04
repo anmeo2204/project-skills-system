@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "DAEMON_NOT_RUNNING",
+    "message": "Cannot connect to daemon at home /private/tmp/pss-global-mgmt-ext.t0AMz6/paseo-home: Daemon is not running for /private/tmp/pss-global-mgmt-ext.t0AMz6/paseo-home. Start with: paseo daemon start --home \"/private/tmp/pss-global-mgmt-ext.t0AMz6/paseo-home\"",
+    "details": "Start with: paseo daemon start --home \"/private/tmp/pss-global-mgmt-ext.t0AMz6/paseo-home\""
+  }
+}
