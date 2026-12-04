@@ -1,5 +1,7 @@
 # UAT-05B History Remediation Preflight
 
+> Cập nhật: rewrite production đã thực thi và xác minh trong [UAT-05C](UAT-05C-production-history-remediation.md). Hash commit trong tài liệu này là hash trước rewrite; xem bảng ánh xạ trong UAT-05C.
+
 **Khuyến nghị** — **CONDITIONAL GO** cho việc rewrite production (Option B). Cần phê duyệt riêng của người dùng cho rewrite và force-push, cùng quyết định ở mục 9.  
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)  
 **Baseline** — `1fdc274a4c7347b2001f8f49fc33733bd404eed4`  

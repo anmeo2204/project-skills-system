@@ -46,7 +46,7 @@
       "status": "CONFIRMED in public history (revision 5c1105c; logs also 2daccde); found by contextual scan; value not reproduced"
     }
   },
-  "recommendation": "Option B approved in principle; production rewrite and force-push await explicit approval. Chủ pilot nên đổi hoặc vô hiệu giá trị seed dev nếu đã dùng ngoài máy phát triển.",
+  "recommendation": "Gửi GitHub Support cleanup; chủ pilot đổi hoặc vô hiệu giá trị seed dev. Xem UAT-05C.",
   "user_accepted_limitation": false,
-  "update": "UAT-05B 2026-12-04: Option B chosen; dry run PASS in isolated clone; production history unchanged"
+  "update": "UAT-05C 2026-12-04: Option B executed on production; reachable history remediated; GitHub cache and pilot credential remain open"
 }

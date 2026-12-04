@@ -1,6 +1,6 @@
 # Release Gap Register
 
-Cập nhật sau [UAT-05B](UAT-05B-history-remediation-preflight.md) · [UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md) · [G21 Closure](g21-closure.md) · [UAT-01 Closure](UAT-01-closure.md)
+Cập nhật sau [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05B](UAT-05B-history-remediation-preflight.md) · [UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md) · [G21 Closure](g21-closure.md) · [UAT-01 Closure](UAT-01-closure.md)
 
 ## Thang phân loại
 
@@ -42,7 +42,9 @@ Cập nhật sau [UAT-05B](UAT-05B-history-remediation-preflight.md) · [UAT-05]
 | G21-LIC | License/portability golang-security | **RESOLVED** | golang-core `e98c9b7`: lock GitHub-sourced, commit ghim, MIT tại `.agents/licenses/` ([UAT-05](UAT-05-final-acceptance.md)) |
 | G22 | Stale current-state UAT wording | **RESOLVED** | Current docs reconciled in release-readiness package |
 | G23 | Evidence sanitization (working tree) | **RESOLVED** | Tracked evidence sanitized; historical git exposure separate — no rewrite |
-| G23-HIST | Historical evidence in prior commits (repo PUBLIC) | **PENDING** production remediation approval | Option B (targeted scrub) chosen. Dry run PASS in isolated clone: [UAT-05B](UAT-05B-history-remediation-preflight.md). No production rewrite/force-push yet. Not user-accepted as a limitation |
+| G23-HIST | Historical evidence in prior commits (repo PUBLIC) | **REACHABLE HISTORY RESOLVED**; cache + credential **OPEN** | Option B executed: `main` `8a8b8b6`→`1000244`, tree identical, gates PASS ([UAT-05C](UAT-05C-production-history-remediation.md)). Old SHAs still served by GitHub until Support purge (request prepared, not submitted). Not claimed erased from third-party copies |
+| G23-CRED | Pilot dev seed password exposed in public history | **OPEN** (golang-core) | Must be rotated/disabled by pilot owner; not reproduced; golang-core untouched |
+| G23-GHCACHE | GitHub cache / unreachable-object cleanup | **OPEN** | Support request drafted in UAT-05C; status NOT SUBMITTED |
 
 ## Cổng
 

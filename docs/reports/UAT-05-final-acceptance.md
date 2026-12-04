@@ -1,5 +1,7 @@
 # UAT-05 Final Acceptance Report
 
+> Cập nhật UAT-05C: lịch sử Git reachable đã được scrub (Option B). Hash commit nhắc trong báo cáo này là hash trước rewrite; ánh xạ ở [UAT-05C](UAT-05C-production-history-remediation.md). Cache GitHub và credential pilot còn mở.
+
 **Khuyến nghị** — **CONDITIONAL GO** cho PSS v1.0.0. L1–L9 đã được chấp nhận. Điều kiện còn lại: thực thi hoặc quyết định cuối về G23-HIST ([UAT-05B](UAT-05B-history-remediation-preflight.md)) và Final Acceptance.  
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)  
 **Baseline PSS** — `2daccde0fbe76d456fc4bbf440989dd3c25eff98`  
@@ -82,7 +84,7 @@ Cập nhật UAT-05B (2026-12-04): người dùng **ACCEPTED** tường minh L1�
 | L7 | G11 chỉ đo portability path-B cùng host | **ACCEPTED** |
 | L8 | G12–G14 catalog biến động, conflict ngữ nghĩa, ước lượng token | **ACCEPTED** |
 | L9 | G17–G18 matrix lịch sử, stack markers | **ACCEPTED** |
-| L10 | Exposure lịch sử G23-HIST | **Option B được chọn**; chờ phê duyệt thực thi production ([UAT-05B](UAT-05B-history-remediation-preflight.md)) |
+| L10 | Exposure lịch sử G23-HIST | **Option B đã thực thi**: lịch sử reachable REMEDIATED; cache GitHub và credential pilot OPEN ([UAT-05C](UAT-05C-production-history-remediation.md)) |
 
 Đã bỏ khỏi danh sách: "skills CLI không sao chép LICENSE gốc". Quy ước `.agents/licenses/` đã xử lý và có xác minh pilot.
 
@@ -104,7 +106,9 @@ Khuyến nghị gốc: B nếu finding của pilot chưa khắc phục, ngược
 - [x] Pilot license + portability PASS
 - [x] User chấp nhận L1–L9
 - [x] User chọn Option B cho exposure lịch sử
-- [ ] Phê duyệt thực thi rewrite/force-push production
+- [x] Rewrite/force-push production đã thực thi (UAT-05C)
+- [ ] GitHub Support cleanup gửi và xác nhận
+- [ ] Credential seed dev của pilot được xử lý (golang-core)
 - [ ] User chấp nhận Final Acceptance
 - [ ] Quyền riêng để tạo tag/publish `v1.0.0`
 
