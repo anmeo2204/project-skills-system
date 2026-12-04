@@ -4,10 +4,11 @@
 | --- | --- |
 | Current milestone | M4 |
 | Current task | Tích hợp Codex |
+| Development mode | Direct Agent Development theo [PSS-12](decisions.md#pss-12--direct-agent-development) |
 | Approved scope | M4 |
 | Pre-approved next milestones | M5, M6, theo điều kiện của [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) |
 | Status | BLOCKED |
-| Next action | Xác lập runtime cô lập đã được cấp quyền, cho phép sandbox native của Codex khởi tạo trong khi vẫn giới hạn ghi của tiến trình cha. Chạy lại probe thực thi và các phép đo còn mở theo [M4 Codex verification](reports/M4-codex-verification.md#nested-discovery-và-kiểm-thử-runtime). |
+| Next action | Chạy lượt model qua Codex native trên fixture từ môi trường cô lập có xác thực sẵn và kiểm soát đích ghi của tiến trình cha. Dùng lệnh và tiêu chí tại [kiểm tra runtime trực tiếp](reports/M4-codex-verification.md#kiểm-tra-runtime-trực-tiếp). |
 | Stop boundary | M6 Release Gate |
 | Git Authorization | Bàn giao governance và thay đổi M3–M6 đã xác minh. Commit và push thông thường lên `main` của `anmeo2204/project-skills-system`. |
 | Last updated | 2026-12-04 (Asia/Ho_Chi_Minh) |
@@ -39,8 +40,11 @@
 ## Quyền phát triển và Git
 
 - [PSS-10](decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) thay thế quyền phát triển qua đêm trong PSS-09. Điều kiện chuyển milestone, giới hạn Git và thao tác tại M6 Release Gate áp dụng theo [Development Schedule](SCHEDULE.md#quyền-triển-khai-roadmap-còn-lại).
+- [PSS-12](decisions.md#pss-12--direct-agent-development) áp dụng quy trình khóa và nghiệm thu hiện hành cho phiên trực tiếp. Paseo Development Runner đã tạm dừng.
 
 ## Verification evidence
+
+- [M4 Codex kiểm tra runtime trực tiếp](reports/M4-codex-verification.md#kiểm-tra-runtime-trực-tiếp) đo sandbox helper native của Codex CLI 0.173.0 trên fixture cô lập và chưa xác thực. Đọc marker thành công, tạo file bị từ chối, đối chiếu file vắng trên đĩa. Còn chờ lượt model trong môi trường đủ điều kiện PSS-11.
 
 - [M4 Codex nested discovery và runtime](reports/M4-codex-verification.md#nested-discovery-và-kiểm-thử-runtime) xác minh catalog root/nested/user, marker AGENTS.md và sáu lượt model trên Codex CLI 0.173.0. Phép thử độc lập tái lập lỗi macOS từ chối sandbox lồng nhau trước khi script fixture chạy.
 

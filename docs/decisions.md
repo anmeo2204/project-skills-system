@@ -59,3 +59,9 @@
 - **Nguồn phê duyệt** — Người dùng cấp quyền ngày 2026-12-04 (Asia/Ho_Chi_Minh) trong thông điệp “PSS — M4 Runtime Verification Unblock”.
 - **Phạm vi** — Tại M4 và M6, cho phép phiên thử riêng trên fixture cô lập qua cơ chế chính thức của Codex, Cursor, Kiro, Antigravity và Paseo. Phiên có thể dùng xác thực đã có trong runtime và gọi model hoặc truy cập mạng ở mức bài kiểm thử yêu cầu. Ưu tiên native runtime hoặc phiên Paseo trên fixture. Cô lập profile vẫn áp dụng khi thử phân phối, cài đặt hoặc gỡ bỏ có thể ảnh hưởng profile đang dùng.
 - **Giới hạn** — Áp dụng [kiểm soát runtime](security-model.md#kiểm-tra-runtime-đã-xác-thực-tại-m4-và-m6) và [Development Schedule](SCHEDULE.md#kiểm-thử-runtime-tại-m4-và-m6). Quyền này bổ sung ngoại lệ có phạm vi cho việc dùng xác thực sẵn có và để runtime tự ghi trạng thái thông thường. Giữ nguyên thẩm quyền Git, điều kiện tự chuyển milestone theo PSS-10, tiêu chí nghiệm thu, toàn bộ verification gaps và điểm dừng M6 Release Gate.
+
+## PSS-12 — Direct Agent Development
+
+- **Nguồn phê duyệt** — Ngày 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp “PSS — Direct Development Continuation”. Xác minh Paseo 0.12.0 báo `PSS - Development Runner` ở trạng thái `paused`. Checkout sạch, `HEAD`, `origin/main` và GitHub `refs/heads/main` cùng ở `83cd83f` khi bàn giao.
+- **Vận hành** — Phiên trực tiếp tiếp tục từ M4 Codex Integration theo [STATE.md](STATE.md), giữ evidence M0–M4 đã xác minh. Checkpoint theo tiến độ công việc, độc lập với lịch và giới hạn thời gian của lượt Schedule. Dùng [quy trình hiện hành](SCHEDULE.md) cho khóa ghi, evidence và cổng nghiệm thu.
+- **Phạm vi và quyền** — Giữ PSS-10 và PSS-11 cho M4–M6, mô hình bảo mật, khóa `pss-run.lock` và quyền commit/push thông thường lên `main`. Tiếp tục qua các task đủ điều kiện. M6 Release Gate giữ `AWAITING_APPROVAL` và phát hành v1.0.0 cần quyền riêng.

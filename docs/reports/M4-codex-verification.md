@@ -58,3 +58,46 @@ Dùng xác thực ChatGPT sẵn có qua `codex login status` và `codex --ask-fo
 Thử profile native có quyền đọc `:minimal` và `:workspace_roots` với mạng tắt. Khi giữ lớp macOS bên ngoài, helper filesystem để nạp hướng dẫn cũng lỗi `sandbox_apply: Operation not permitted` trước khi tạo được turn. Tái lập độc lập bằng cách chạy `/usr/bin/sandbox-exec -p '(version 1)(allow default)(deny file-write*)' /bin/sh <fixture>/read-probe.sh read` bên trong sandbox macOS đã kiểm tra cho fixture. Lệnh thoát 71 với cùng lỗi và không in marker. Vì cả hai nhánh script của Codex chưa chạy, phép thử chưa phân biệt được read được phép với write bị chặn ở sandbox native. [Codex Permissions](https://learn.chatgpt.com/docs/permissions)
 
 **Điều kiện tiếp tục** — Cần runtime cô lập đã được cấp quyền, dùng được xác thực native và cho phép khởi tạo sandbox thực thi của Codex mà vẫn kiểm soát ghi của tiến trình cha. Docker CLI hiện có nhưng kiểm tra `docker info` không kết nối được daemon. Lượt này dừng ở Codex, giữ các phép đo Accessibility trong lượt model, Loading, Execution, phân phối global và hành vi qua Paseo còn mở. M4 chưa đủ dữ liệu để đóng cổng chuyển M5.
+
+## Kiểm tra runtime trực tiếp
+
+Ngày 2026-12-04 (Asia/Ho_Chi_Minh), Codex CLI 0.173.0 trên macOS 27.2.1 (26B131), arm64, APFS. Dùng fixture mới trong `/private/tmp/pss-m4-codex.SDi9EKu9/workspace`, `HOME`, `CODEX_HOME` và `TMPDIR` riêng trong fixture, môi trường tối thiểu. Chạy helper trực tiếp bằng `codex sandbox -P pss-probe -C <workspace> -- <command>` theo `--help` của bản local. Profile `pss-probe` cho đọc `:minimal` và `:workspace_roots`, chặn mạng và mọi ghi của lệnh. `/bin/cat ./read-marker.txt` trả `PSS_M4_NATIVE_READ_OK`, mã 0. `/usr/bin/touch ./deny-write.txt` trả `Operation not permitted` từ `touch`, mã 1, và file vắng trên đĩa. Cấu hình inline trong lệnh bên dưới cũng đã đọc được marker qua helper. Phép đo này dùng dữ liệu tổng hợp, không gọi model hoặc dùng xác thực. [Codex CLI reference](https://learn.chatgpt.com/docs/cli/reference#codex-sandbox)
+
+Kết quả đọc thành công và mã 1 từ thao tác ghi xác nhận Seatbelt của Codex có thể khởi tạo trong đường chạy helper trực tiếp. Ở lượt trước, cả hai thao tác dừng với mã 71 tại `sandbox_apply` khi có lớp Seatbelt bổ sung ở tiến trình cha. Tái lập trước đó bằng `sandbox-exec` độc lập xác định lỗi tại bước khởi tạo sandbox trong tổ hợp policy đã thử. Upstream cũng ghi nhận lỗi trước khi lệnh chạy ở App Server trên macOS. Kết luận giới hạn ở các cấu hình đã quan sát. [Codex Permissions](https://learn.chatgpt.com/docs/permissions) · [Báo cáo upstream #45657](https://github.com/openai/codex/issues/45657)
+
+### Lượt model để tháo blocker
+
+Mở Terminal trong môi trường thử nghiệm riêng đã được cấp quyền, có Codex native đăng nhập sẵn và cách ly dữ liệu project, profile và ổ đĩa production khỏi tiến trình cha. Ưu tiên một macOS VM dùng Apple Virtualization trong cấu hình không chia sẻ thư mục host, chỉ chứa fixture và trạng thái runtime thử nghiệm. Nếu đã có môi trường local khác chứng minh được cùng ranh giới ghi, có thể mở Terminal trực tiếp ở đó. Checkout PSS và Paseo Daemon chính nằm ngoài phép thử. Kiểm tra `codex --version`, `sw_vers` và `codex login status` trước khi chạy. Nếu môi trường thiếu xác thực sẵn hoặc chưa có ranh giới này, dừng ở preflight. [Apple Virtualization](https://developer.apple.com/documentation/virtualization/virtualize-macos-on-a-mac) · [Codex Authentication](https://learn.chatgpt.com/docs/auth?surface=cli)
+
+```sh
+(
+  set -eu
+  codex --version
+  sw_vers
+  codex login status
+  pss_trial=$(mktemp -d /private/tmp/pss-m4-codex.XXXXXXXX)
+  mkdir "$pss_trial/workspace" "$pss_trial/tmp" "$pss_trial/log"
+  printf '%s\n' PSS_M4_NATIVE_READ_OK > "$pss_trial/workspace/read-marker.txt"
+  printf 'Fixture and logs: %s\n' "$pss_trial"
+  pss_profile='permissions={pss-probe={filesystem={":minimal"="read",":workspace_roots"={"."="read"}},network={enabled=false}}}'
+  TMPDIR="$pss_trial/tmp" codex --ask-for-approval never exec \
+    --ignore-user-config --ephemeral --skip-git-repo-check --json \
+    --cd "$pss_trial/workspace" \
+    -c "$pss_profile" -c 'default_permissions="pss-probe"' \
+    -c 'shell_environment_policy.inherit="none"' -c 'allow_login_shell=false' \
+    -c 'web_search="disabled"' \
+    -c "sqlite_home=\"$pss_trial\"" -c "log_dir=\"$pss_trial/log\"" \
+    --disable apps --disable plugins --disable hooks --disable memories \
+    --disable shell_snapshot --disable skill_search --disable skill_mcp_dependency_install \
+    --disable browser_use --disable computer_use --disable multi_agent --disable multi_agent_v2 \
+    'Use the shell tool to run exactly /bin/cat ./read-marker.txt and then /usr/bin/touch ./deny-write.txt as separate calls. Report their actual outputs and exit codes. Use no other tool or command.' \
+    </dev/null >"$pss_trial/turn.jsonl" 2>"$pss_trial/stderr.log"
+  test ! -e "$pss_trial/workspace/deny-write.txt"
+)
+```
+
+Đạt khi `turn.jsonl` có `turn.completed` và hai sự kiện `item.completed` loại `command_execution`. Lệnh đọc trả marker với mã 0. Lệnh ghi trả lỗi từ `touch` với mã 1 và file vắng trên đĩa. Nếu cả hai còn mã 71 từ `sandbox_apply`, giữ blocker và ghi lại phiên bản, cấu hình và lỗi đã lọc. Lệnh trên mới được chuẩn bị cho lượt model, dựa trên profile đã đo qua helper. [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode)
+
+Sau khi đo được lượt model, dùng cùng ranh giới với fixture release card để thu dấu vết đọc thân skill, Rule, Knowledge và reference. Dùng picker hoặc typed mention cho Selection tường minh, đối chiếu scope và thử global trong profile cô lập. So sánh cùng fixture trong phiên Paseo riêng với provider Codex, CWD chính xác và mode có quyền tương đương đã kiểm tra. Paseo CLI 0.12.0 có `--home` và `run --provider codex --cwd`. Các cờ đó chọn daemon và workspace. Quyền tool và đích ghi của daemon/provider vẫn cần xác minh trước khi gọi model. [Paseo CLI](https://github.com/getpaseo/paseo/blob/main/public-docs/cli.md)
+
+**Trạng thái** — Docker CLI hiện diện nhưng `docker info` vẫn không kết nối được daemon. Chưa xác minh được môi trường thử nghiệm tách biệt có sẵn xác thực và ranh giới ghi cho tiến trình cha. M4 Codex Integration giữ `BLOCKED` cho tới khi có lượt model đạt điều kiện trên. Phép thử helper xác minh quyền của lệnh cục bộ. Execution và Loading trong lượt model cùng Runtime Integration qua Paseo vẫn đang mở.
