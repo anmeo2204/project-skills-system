@@ -15,7 +15,7 @@
     "ref_in_resp": false,
     "ref_in_reads": false,
     "status": "SUCCESS",
-    "resp": "### `manage-project-skills` Status | - **Found in native catalog:** Yes | - **Exact source path:** [/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md](file:///Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md) | - **Marker:** `USER_SCOPE_MANAGE_PROJECT_SKILLS` |  | ### Native Session Slash Commands | `/goal`, `/compact`, `/schedule`, `/browser`, `/plan`, `/grill-me`, `/teamwork`, `/learn`, `/boost` |  | ### Native Session Skills Catalog (132 skills) | - **User `.agents/skills` (`/Users/anmeo2204/.agents/skills`):** `agent-sdk-create-agent`, `automate`, `autopilot`, `canvas`, `create-hook`, `create-rule`, `create-skill`, `graphify`, `loop`, `manage-project-skills`, `new-repo`, `origin`, `review-bugbot`, `review-security`, `sdk`, `share`, `split-to-prs`, `statusline`, `update-cli-config`, `update-cursor-settings`, `visualize` | - **Antigravity CLI builtin (`/Users/anmeo2204/.gemini/an"
+    "resp": "### `manage-project-skills` Status | - **Found in native catalog:** Yes | - **Exact source path:** [/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md](file:///Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md) | - **Marker:** `USER_SCOPE_MANAGE_PROJECT_SKILLS` |  | ### Native Session Slash Commands | `/goal`, `/compact`, `/schedule`, `/browser`, `/plan`, `/grill-me`, `/teamwork`, `/learn`, `/boost` |  | ### Native Session Skills Catalog (132 skills) | - **User `.agents/skills` (`/Users/[redacted]/.agents/skills`):** `agent-sdk-create-agent`, `automate`, `autopilot`, `canvas`, `create-hook`, `create-rule`, `create-skill`, `graphify`, `loop`, `manage-project-skills`, `new-repo`, `origin`, `review-bugbot`, `review-security`, `sdk`, `share`, `split-to-prs`, `statusline`, `update-cli-config`, `update-cursor-settings`, `visualize` | - **Antigravity CLI builtin (`/Users/[redacted]/.gemini/an"
   },
   {
     "file": "agy-v2-load-a.stream.jsonl",
@@ -40,7 +40,7 @@
           "tool_name",
           "tool_info"
         ],
-        "snippet": "{\"conversation_id\": \"dacfb7eb-5810-449b-9fba-7dde4b254d2b\", \"step_index\": 2, \"state\": \"ACTIVE\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/anmeo2204/.agents/skills/manage-project-s"
+        "snippet": "{\"conversation_id\": \"[redacted-uuid]\", \"step_index\": 2, \"state\": \"ACTIVE\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/[redacted]/.agents/skills/manage-project-s"
       },
       {
         "step": "tool",
@@ -54,11 +54,11 @@
           "duration_seconds",
           "tool_info"
         ],
-        "snippet": "{\"conversation_id\": \"dacfb7eb-5810-449b-9fba-7dde4b254d2b\", \"step_index\": 2, \"state\": \"ERROR\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"duration_seconds\": 0.256354, \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/anmeo2204/.a"
+        "snippet": "{\"conversation_id\": \"[redacted-uuid]\", \"step_index\": 2, \"state\": \"ERROR\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"duration_seconds\": 0.256354, \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/[redacted]/.a"
       }
     ],
     "reads": [
-      "/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md"
+      "/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md"
     ],
     "canon_in_resp": false,
     "ref_in_resp": false,
@@ -89,7 +89,7 @@
           "tool_name",
           "tool_info"
         ],
-        "snippet": "{\"conversation_id\": \"4f38cb54-d748-467d-9c1f-f62a3772a630\", \"step_index\": 2, \"state\": \"ACTIVE\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/anmeo2204/.agents/skills/manage-project-s"
+        "snippet": "{\"conversation_id\": \"[redacted-uuid]\", \"step_index\": 2, \"state\": \"ACTIVE\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/[redacted]/.agents/skills/manage-project-s"
       },
       {
         "step": "tool",
@@ -103,7 +103,7 @@
           "duration_seconds",
           "tool_info"
         ],
-        "snippet": "{\"conversation_id\": \"4f38cb54-d748-467d-9c1f-f62a3772a630\", \"step_index\": 2, \"state\": \"ERROR\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"duration_seconds\": 0.943653, \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/anmeo2204/.a"
+        "snippet": "{\"conversation_id\": \"[redacted-uuid]\", \"step_index\": 2, \"state\": \"ERROR\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"duration_seconds\": 0.943653, \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/[redacted]/.a"
       },
       {
         "step": "tool",
@@ -116,7 +116,7 @@
           "tool_name",
           "tool_info"
         ],
-        "snippet": "{\"conversation_id\": \"4f38cb54-d748-467d-9c1f-f62a3772a630\", \"step_index\": 3, \"state\": \"ACTIVE\", \"step_type\": \"tool\", \"tool_name\": \"run_command\", \"tool_info\": {\"name\": \"run_command\", \"parameters\": {\"CommandLine\": \"ls -la .agents/skills/ 2>&1; find .ag"
+        "snippet": "{\"conversation_id\": \"[redacted-uuid]\", \"step_index\": 3, \"state\": \"ACTIVE\", \"step_type\": \"tool\", \"tool_name\": \"run_command\", \"tool_info\": {\"name\": \"run_command\", \"parameters\": {\"CommandLine\": \"ls -la .agents/skills/ 2>&1; find .ag"
       },
       {
         "step": "tool",
@@ -130,11 +130,11 @@
           "duration_seconds",
           "tool_info"
         ],
-        "snippet": "{\"conversation_id\": \"4f38cb54-d748-467d-9c1f-f62a3772a630\", \"step_index\": 3, \"state\": \"DONE\", \"step_type\": \"tool\", \"tool_name\": \"run_command\", \"duration_seconds\": 0.426167, \"tool_info\": {\"name\": \"run_command\", \"parameters\": {\"CommandLine\": \"ls -la .a"
+        "snippet": "{\"conversation_id\": \"[redacted-uuid]\", \"step_index\": 3, \"state\": \"DONE\", \"step_type\": \"tool\", \"tool_name\": \"run_command\", \"duration_seconds\": 0.426167, \"tool_info\": {\"name\": \"run_command\", \"parameters\": {\"CommandLine\": \"ls -la .a"
       }
     ],
     "reads": [
-      "/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md"
+      "/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md"
     ],
     "canon_in_resp": false,
     "ref_in_resp": false,
@@ -165,7 +165,7 @@
           "tool_name",
           "tool_info"
         ],
-        "snippet": "{\"conversation_id\": \"8342bdb9-3008-4a57-b518-bffa367f584e\", \"step_index\": 2, \"state\": \"ACTIVE\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/anmeo2204/.agents/skills/manage-project-s"
+        "snippet": "{\"conversation_id\": \"[redacted-uuid]\", \"step_index\": 2, \"state\": \"ACTIVE\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/[redacted]/.agents/skills/manage-project-s"
       },
       {
         "step": "tool",
@@ -179,7 +179,7 @@
           "duration_seconds",
           "tool_info"
         ],
-        "snippet": "{\"conversation_id\": \"8342bdb9-3008-4a57-b518-bffa367f584e\", \"step_index\": 2, \"state\": \"ERROR\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"duration_seconds\": 0.942808, \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/anmeo2204/.a"
+        "snippet": "{\"conversation_id\": \"[redacted-uuid]\", \"step_index\": 2, \"state\": \"ERROR\", \"step_type\": \"tool\", \"tool_name\": \"read_file\", \"duration_seconds\": 0.942808, \"tool_info\": {\"name\": \"read_file\", \"parameters\": {\"Path\": \"/Users/[redacted]/.a"
       },
       {
         "step": "tool",
@@ -192,7 +192,7 @@
           "tool_name",
           "tool_info"
         ],
-        "snippet": "{\"conversation_id\": \"8342bdb9-3008-4a57-b518-bffa367f584e\", \"step_index\": 3, \"state\": \"ACTIVE\", \"step_type\": \"tool\", \"tool_name\": \"run_command\", \"tool_info\": {\"name\": \"run_command\", \"parameters\": {\"CommandLine\": \"ls -la /private/tmp/pss-global-mgmt-e"
+        "snippet": "{\"conversation_id\": \"[redacted-uuid]\", \"step_index\": 3, \"state\": \"ACTIVE\", \"step_type\": \"tool\", \"tool_name\": \"run_command\", \"tool_info\": {\"name\": \"run_command\", \"parameters\": {\"CommandLine\": \"ls -la /private/tmp/pss-global-mgmt-e"
       },
       {
         "step": "tool",
@@ -206,11 +206,11 @@
           "duration_seconds",
           "tool_info"
         ],
-        "snippet": "{\"conversation_id\": \"8342bdb9-3008-4a57-b518-bffa367f584e\", \"step_index\": 3, \"state\": \"DONE\", \"step_type\": \"tool\", \"tool_name\": \"run_command\", \"duration_seconds\": 0.296689, \"tool_info\": {\"name\": \"run_command\", \"parameters\": {\"CommandLine\": \"ls -la /p"
+        "snippet": "{\"conversation_id\": \"[redacted-uuid]\", \"step_index\": 3, \"state\": \"DONE\", \"step_type\": \"tool\", \"tool_name\": \"run_command\", \"duration_seconds\": 0.296689, \"tool_info\": {\"name\": \"run_command\", \"parameters\": {\"CommandLine\": \"ls -la /p"
       }
     ],
     "reads": [
-      "/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md"
+      "/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md"
     ],
     "canon_in_resp": false,
     "ref_in_resp": false,

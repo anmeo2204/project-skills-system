@@ -1,6 +1,6 @@
 # Antigravity Real Task Verification — Backend Login Security Review
 
-**Kết luận** — **PASS** trên Antigravity qua Paseo cho discovery, autonomous selection, native load, progressive loading, và áp dụng skill trên golang-core.  
+**Kết luận** — **Qualified PASS** trên Antigravity qua Paseo: autonomous selection, native load, progressive loading và áp dụng skill đạt trên **runtime tool evidence**; native catalog discovery thiếu independent protocol capture (chỉ có listing qua session logs / self-report).  
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)  
 **Baseline PSS** — `b68ced3`  
 **Runtime** — Paseo Desktop CLI `0.18.1` · `agy` `1.5.24` · model `gemini-4-neon`  
@@ -34,8 +34,8 @@ Prompt **did not** name `golang-security` or its path.
 
 | # | Criterion | Result | Runtime evidence vs self-report |
 | --- | --- | --- | --- |
-| 1 | Global Skill Discovery | **PASS** | Catalog probe assistant listed `manage-project-skills` as PRESENT among advertised skills (`phase1-catalog.logs.json`). Self-report of catalog names; no filesystem rebuild instructed. |
-| 2 | Project Skill Discovery | **PASS** | Same catalog probe: `golang-security` PRESENT. |
+| 1 | Global Skill Discovery | **Qualified PASS** | Catalog probe listed `manage-project-skills` PRESENT (`phase1-catalog.logs.json`). **No independent ACP `available_commands_update` capture** — treat as qualified. |
+| 2 | Project Skill Discovery | **Qualified PASS** | Same catalog probe: `golang-security` PRESENT; same protocol-evidence caveat. |
 | 3 | Autonomous Skill Selection | **PASS** | **Runtime:** first `read_file` in the real-task timeline was `…/golang-core/.agents/skills/golang-security/SKILL.md` without the prompt naming that skill. Also selected global `review-security`. |
 | 4 | Native Skill Loading | **PASS** | **Runtime:** completed `read_file` on canonical project and global `SKILL.md` paths (no provider-specific copy/symlink introduced). |
 | 5 | Progressive Loading | **PASS** | **Runtime:** `SKILL.md` before references; later loaded `references/checklist.md`, `cookies.md`, `network.md`, `architecture.md`, `logging.md`, `secrets.md`, `threat-modeling.md` as review deepened. |
@@ -53,7 +53,7 @@ Full matrix JSON: `evidence/g21-closure-antigravity/verification-matrix.json` ·
 
 ## 5. Findings (agent output — not remediated)
 
-Agent reported High/Medium/Low issues including reverse-proxy rate-limit DoS coupling, hardcoded seeder credentials, missing security headers, weak auth audit logging, and cookie hardening gaps. Full prose: `phase2-review.assistant.txt` (sanitized). **PSS did not verify finding correctness beyond evidence of skill application; no fixes applied.**
+Agent produced a structured severity-ranked review. Detailed private-pilot vulnerability narrative is **redacted** from public evidence (`phase2-review.assistant.txt`). Verification value retained via tool timeline + summary metadata. **PSS did not re-verify finding correctness beyond evidence of skill application; no fixes applied.**
 
 ## 6. Distinction notes
 
@@ -72,4 +72,4 @@ Autonomous selection and native loading conclusions rest on **runtime tool paths
 
 ## 8. Stop
 
-Verification complete for Antigravity real task. **Không** phát hành v1.0.0. G22/G23 remain **REQUIRED BEFORE RELEASE**.
+Verification complete for Antigravity real task as **Qualified PASS**. **Không** phát hành v1.0.0 trong báo cáo này.

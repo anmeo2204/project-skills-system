@@ -26,10 +26,10 @@ Byte-for-byte match: **OK**. Ownership: uid 501 / mode dirs `0755`, files `0644`
 **Tài nguyên tạo (user-scope):**
 
 ```text
-/Users/anmeo2204/.cursor/skills/manage-project-skills/
-/Users/anmeo2204/.cursor/skills/manage-project-skills/SKILL.md
-/Users/anmeo2204/.cursor/skills/manage-project-skills/references/
-/Users/anmeo2204/.cursor/skills/manage-project-skills/references/discovery-review.md
+/Users/[redacted]/.cursor/skills/manage-project-skills/
+/Users/[redacted]/.cursor/skills/manage-project-skills/SKILL.md
+/Users/[redacted]/.cursor/skills/manage-project-skills/references/
+/Users/[redacted]/.cursor/skills/manage-project-skills/references/discovery-review.md
 ```
 
 ## Fixture run directory (exact — không wildcard)
@@ -54,7 +54,7 @@ Byte-for-byte match: **OK**. Ownership: uid 501 / mode dirs `0755`, files `0644`
 | Ca | Kết quả | Evidence |
 | --- | --- | --- |
 | Native user-scope catalog | **PASS** | V1: `tool_calls=0`, `globToolCall=false`, marker `USER_SCOPE_MANAGE_PROJECT_SKILLS` |
-| Selection + canonical load | **PASS** | V2: `readToolCall` duy nhất tới `/Users/anmeo2204/.cursor/skills/manage-project-skills/SKILL.md`; `globToolCall=false` |
+| Selection + canonical load | **PASS** | V2: `readToolCall` duy nhất tới `/Users/[redacted]/.cursor/skills/manage-project-skills/SKILL.md`; `globToolCall=false` |
 | Execution trên project-a | **PASS** | V3: dùng user-level skill; kiểm kê fixture = 0 skill local; xác nhận không có project-local `manage-project-skills`. Glob chỉ trong fixture |
 | Cross-project reuse project-b | **PASS** | V4: lại đọc đúng path user-scope; không path project-local skill |
 | Không PASS chỉ bằng filesystem discovery | **OK** | Catalog V1 không dùng tool; load dùng read path từ catalog |
@@ -69,7 +69,7 @@ Byte-for-byte match: **OK**. Ownership: uid 501 / mode dirs `0755`, files `0644`
 
 **Chỉ** gỡ các path do Step 2 tạo:
 
-1. Directory tree: `/Users/anmeo2204/.cursor/skills/manage-project-skills`  
+1. Directory tree: `/Users/[redacted]/.cursor/skills/manage-project-skills`  
    (gồm `SKILL.md`, `references/`, `references/discovery-review.md`)
 2. Fixture tree: `/private/tmp/pss-g05-alt3.lwsby3a2`  
    (gồm `project-a`, `project-b`, `logs`)

@@ -1,6 +1,6 @@
 # M5 Closure Report — GO
 
-2026-12-04 (Asia/Ho_Chi_Minh) · `main` · `anmeo2204/project-skills-system`
+2026-12-04 (Asia/Ho_Chi_Minh) · `main` · `[redacted]/project-skills-system`
 
 ## Mục tiêu và phạm vi
 

@@ -56,7 +56,7 @@ Người dùng đã hoàn tất đăng nhập qua CLI chính thức trong profil
 
 ```sh
 pss_run=/private/tmp/pss-m4-workflow.oJ7aDSCD
-pss_kiro=/Users/anmeo2204/.local/bin/kiro-cli
+pss_kiro=/Users/[redacted]/.local/bin/kiro-cli
 cd "$pss_run/kiro-workspace"
 env HOME="$pss_run/kiro-home" KIRO_HOME="$pss_run/kiro-home/.kiro" \
   "$pss_kiro" login --use-device-flow

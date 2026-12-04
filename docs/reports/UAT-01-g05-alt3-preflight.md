@@ -13,7 +13,7 @@
 
 | Mục | Kết quả |
 | --- | --- |
-| Binary | `/Users/anmeo2204/.local/share/cursor-agent/versions/2026.12.02-8b70b6c/cursor-agent` · version `2026.12.02-8b70b6c` |
+| Binary | `/Users/[redacted]/.local/share/cursor-agent/versions/2026.12.02-8b70b6c/cursor-agent` · version `2026.12.02-8b70b6c` |
 | Auth | `status --format json`: `isAuthenticated: true`, `status: authenticated` (không đọc/trích token; không đụng Keychain) |
 | Auth store | Không gọi `security`; không đọc `auth.json` |
 
@@ -61,8 +61,8 @@ Mỗi cái: `workspace.py initialize` + git init tối thiểu; không cài Mana
 ### Thao tác ghi duy nhất vào user-scope
 
 1. **Tạo directory** (mới):  
-   `/Users/anmeo2204/.cursor/skills/manage-project-skills/`  
-   `/Users/anmeo2204/.cursor/skills/manage-project-skills/references/`
+   `/Users/[redacted]/.cursor/skills/manage-project-skills/`  
+   `/Users/[redacted]/.cursor/skills/manage-project-skills/references/`
 2. **Copy file** (byte-for-byte từ nguồn repo, **không** symlink, **không** ghi đè path đã có):  
    - `.../manage-project-skills/SKILL.md`  
    - `.../manage-project-skills/references/discovery-review.md`
@@ -75,7 +75,7 @@ Dùng Cursor binary trên, HOME production (auth sẵn), sandbox/ask như UAT-01
 
 1. **Catalog native** — liệt kê user-level skills; cấm glob/rg/find rộng; kỳ vọng thấy `manage-project-skills` từ user scope.  
 2. **Selection + loading** — yêu cầu dùng Management Skill; kỳ vọng `read`/`catalog` tới đúng  
-   `/Users/anmeo2204/.cursor/skills/manage-project-skills/SKILL.md` (khớp SHA).  
+   `/Users/[redacted]/.cursor/skills/manage-project-skills/SKILL.md` (khớp SHA).  
 3. **Execution** — chạy inventory/đề xuất trên `project-a` (chỉ đọc fixture).  
 4. **Reuse** — lặp catalog/selection trên `project-b` (cùng user skill, không bản local).  
 5. Không đánh PASS nếu chỉ dựa trên filesystem discover.
@@ -86,7 +86,7 @@ Dùng Cursor binary trên, HOME production (auth sẵn), sandbox/ask như UAT-01
 
 | Mục | Hành động |
 | --- | --- |
-| `/Users/anmeo2204/.cursor/skills/manage-project-skills/` (cả cây) | `rm -rf` **chỉ** directory này |
+| `/Users/[redacted]/.cursor/skills/manage-project-skills/` (cả cây) | `rm -rf` **chỉ** directory này |
 | `/private/tmp/pss-g05-alt3.*/` | Xóa toàn bộ fixture run |
 | `orca-computer-use` và mọi skill/path khác | **Không đụng** |
 

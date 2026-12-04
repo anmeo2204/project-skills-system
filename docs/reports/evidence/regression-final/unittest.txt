@@ -1,0 +1,13 @@
+test_conflict_and_clean_scopes (test_rules_knowledge.RulesKnowledgeTest.test_conflict_and_clean_scopes) ... ok
+test_freshness_agents_check_and_context (test_rules_knowledge.RulesKnowledgeTest.test_freshness_agents_check_and_context) ... ok
+test_inventory_init_and_preservation (test_rules_knowledge.RulesKnowledgeTest.test_inventory_init_and_preservation) ... ok
+test_skills_cli_add_and_remove_project_skill (test_skill_lifecycle_smoke.SkillLifecycleSmokeTest.test_skills_cli_add_and_remove_project_skill) ... ok
+test_conflicts_are_reported_before_writing (test_workspace.WorkspaceTest.test_conflicts_are_reported_before_writing) ... ok
+test_empty_workspace (test_workspace.WorkspaceTest.test_empty_workspace) ... ok
+test_partial_project_preserves_byte_content_and_modes (test_workspace.WorkspaceTest.test_partial_project_preserves_byte_content_and_modes) ... ok
+test_symlink_targets_are_preserved (test_workspace.WorkspaceTest.test_symlink_targets_are_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.230s
+
+OK

@@ -4,7 +4,7 @@
     {
       "name": "manage-project-skills",
       "description": "Analyze a project's needs and existing skills, then find, evaluate, and recommend skills for confirmed workflow gaps. Use when asked to review skill coverage or suggest a skill for a project.",
-      "path": "/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md",
+      "path": "/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md",
       "scope": "user",
       "enabled": true,
       "pluginId": null

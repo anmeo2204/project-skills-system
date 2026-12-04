@@ -1,6 +1,6 @@
 # Release Gap Register
 
-Cập nhật sau [G21 Closure](g21-closure.md) · [Antigravity Real Task](antigravity-real-task-verification.md) · [G21.2](g21-2-kiro-acp-v3-production-verification.md) · [UAT-01 Closure](UAT-01-closure.md)
+Cập nhật sau [Release Readiness Verification](release-readiness-verification.md) · [G21 Closure](g21-closure.md) · [UAT-01 Closure](UAT-01-closure.md)
 
 ## Thang phân loại
 
@@ -9,41 +9,46 @@ Cập nhật sau [G21 Closure](g21-closure.md) · [Antigravity Real Task](antigr
 | RELEASE BLOCKER | Chặn phát hành đến khi xử lý hoặc chấp nhận tường minh |
 | REQUIRED BEFORE RELEASE | Tiêu chí bắt buộc trước release |
 | ACCEPTED LIMITATION | Limitation đã ghi / chấp nhận trong phạm vi |
+| PROPOSED ACCEPTED LIMITATION | Đề xuất chấp nhận — **chưa** được user duyệt |
 | DEFERRED IMPROVEMENT | Hoãn lại |
 | RESOLVED | Đã PASS / xử lý |
 | NOT VERIFIED | Chưa PASS |
 | CLOSED | Điều tra/đóng trong phạm vi đã ghi |
+| QUALIFIED PASS | Đạt với ràng buộc evidence đã ghi |
 
 ## Sổ đăng ký
 
 | ID | Mục | Phân loại | Ghi chú |
 | --- | --- | --- | --- |
 | G01–G04 | Lifecycle, runtime, Antigravity global, Kiro symlink | RESOLVED | M3–M4 |
-| G05 | Cursor Global Management Skill | **RESOLVED** | ALT-3 Steps 1–3 PASS + cleanup |
-| G06 | Cursor Native Skill Discovery | **RESOLVED** | UAT-01 PASS |
+| G05 | Cursor Global Management Skill | **RESOLVED** | ALT-3 |
+| G06 | Cursor Native Skill Discovery | **RESOLVED** | UAT-01 |
 | G07 | Cursor ACP Loading | RESOLVED | M6 |
-| G08 | Kiro nested CWD | DEFERRED / limitation | Workaround Git root |
-| G09 | Antigravity Picker | DEFERRED | — |
-| G10 | Cursor Desktop / Picker | DEFERRED | — |
-| G11 | Portability máy vật lý | ACCEPTED LIMITATION (đề xuất) | Path-B only |
-| G12–G14 | Catalog biến động; conflict ngữ nghĩa; token estimate | ACCEPTED LIMITATION | — |
-| G15 | Lifecycle smoke + isolation | **RESOLVED** | Isolated HOME/npm/XDG |
-| G16 | architecture.md | **RESOLVED** | — |
-| G17–G18 | Lịch sử matrix; stack markers | ACCEPTED LIMITATION | — |
+| G08 | Kiro nested CWD | PROPOSED ACCEPTED LIMITATION | Workaround Git root — needs explicit acceptance |
+| G09 | Antigravity Picker | DEFERRED / PROPOSED ACCEPTED LIMITATION | — |
+| G10 | Cursor Desktop / Picker | DEFERRED / PROPOSED ACCEPTED LIMITATION | — |
+| G11 | Portability máy vật lý | PROPOSED ACCEPTED LIMITATION | Path-B only |
+| G12–G14 | Catalog biến động; conflict ngữ nghĩa; token estimate | PROPOSED ACCEPTED LIMITATION | — |
+| G15 | Lifecycle smoke + isolation | **RESOLVED** | |
+| G16 | architecture.md | **RESOLVED** | |
+| G17–G18 | Lịch sử matrix; stack markers | PROPOSED ACCEPTED LIMITATION | — |
 | G19 | v1.0.0 chưa duyệt | RELEASE BLOCKER (governance) | AWAITING FINAL ACCEPTANCE |
-| G20 | Regression | RESOLVED | 8/8 PASS |
-| G21 | Paseo / Kiro ACP Discovery trên `.agents` | **CLOSED** | Matrix in [g21-closure.md](g21-closure.md): Native V3 supported; ACP V3 discovery/load verified; Paseo V3 qualified; Paseo V2 shared-path limitation; Flowly@V3 deferred (cause unverified); Kiro autonomy via Paseo not verified. Production remains rolled-back V2+`--trust-tools`. |
-| G21.1 | Paseo migrate plan Kiro ACP → V3 + Flowly | **CONDITIONAL GO** (plan) | Preflight only |
-| G21.2 | Production V3 migrate + Flowly preserve | **NO-GO** (rolled back) | Skills PASS on V3; Flowly MCP absent (cause unverified); baseline restored — [verification](g21-2-kiro-acp-v3-production-verification.md). Pending: `restartRequiredPaths` for Flowly plugins; post-rollback Flowly invoke not re-verified. |
-| G21-AGY | Antigravity real-task skill selection on golang-core | **RESOLVED** | PASS — [antigravity-real-task-verification.md](antigravity-real-task-verification.md) |
-| G22 | Stale historical UAT wording vs current gates | **REQUIRED BEFORE RELEASE** | Public docs must not leave stale readiness claims |
-| G23 | Evidence sanitization for public repo | **REQUIRED BEFORE RELEASE** | Paths/emails/session ids must be sanitized before commit |
+| G20 | Regression | **RESOLVED** | 8/8 PASS (reconfirmed release-readiness) |
+| G21 | Paseo / Kiro ACP Discovery trên `.agents` | **CLOSED** | Production remains V2+`--trust-tools`; see closure matrix |
+| G21.1 | Migrate plan V3 + Flowly | CONDITIONAL GO (plan) | |
+| G21.2 | Production V3 migrate | **NO-GO** (rolled back) | Flowly cause unverified; deferred Ecosystem task |
+| G21-AGY | Antigravity real-task | **QUALIFIED PASS** | Runtime load PASS; catalog protocol not independently captured |
+| G21-NEG | Negative skill selection | **RESOLVED** | Codex/Cursor/Antigravity PASS |
+| G21-LIC | License/portability golang-security | **QUALIFIED PASS** | MIT PASS; lock portability remediation awaits golang-core approval |
+| G22 | Stale current-state UAT wording | **RESOLVED** | Current docs reconciled in release-readiness package |
+| G23 | Evidence sanitization (working tree) | **RESOLVED** | Tracked evidence sanitized; historical git exposure separate — no rewrite |
+| G23-HIST | Historical evidence in prior commits | PROPOSED ACCEPTED LIMITATION / decision pending | Needs explicit user decision; no force-push without approval |
 
 ## Cổng
 
 | Cổng | Trạng thái |
 | --- | --- |
 | UAT-01 | GO |
-| UAT-02 Entry | READY (pilot đang chạy) |
-| UAT-03 | AWAITING_APPROVAL |
+| UAT-02 Pilot | Onboarding PASS; UAT-03 CONDITIONAL; UAT-04 completed (pilot docs) |
+| Release readiness | **CONDITIONAL GO** |
 | v1.0.0 Release | AWAITING FINAL ACCEPTANCE |

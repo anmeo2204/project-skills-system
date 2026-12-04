@@ -1,0 +1,38 @@
+{
+  "Id": "[redacted-uuid]",
+  "Name": "PSS negative-selection cursor",
+  "Provider": "cursor",
+  "Model": "-",
+  "Thinking": "auto",
+  "Status": "idle",
+  "Archived": false,
+  "ArchivedAt": null,
+  "Mode": "agent",
+  "Cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "CreatedAt": "2026-12-04T08:12:08.882Z",
+  "UpdatedAt": "2026-12-04T08:12:26.976Z",
+  "LastUsage": null,
+  "Capabilities": {
+    "Streaming": true,
+    "Persistence": true,
+    "DynamicModes": true,
+    "McpServers": true
+  },
+  "AvailableModes": [
+    {
+      "id": "agent",
+      "label": "Agent"
+    },
+    {
+      "id": "plan",
+      "label": "Plan"
+    },
+    {
+      "id": "ask",
+      "label": "Ask"
+    }
+  ],
+  "PendingPermissions": [],
+  "Worktree": null,
+  "ParentAgentId": "[redacted-uuid]"
+}

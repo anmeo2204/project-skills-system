@@ -1,6 +1,6 @@
 # UAT-00 — Final Cross-Milestone Audit
 
-**Baseline** — `8ce285886d99bffb20fb146a232771891785b51f` (`8ce2858`) · `main` · `anmeo2204/project-skills-system`  
+**Baseline** — `8ce285886d99bffb20fb146a232771891785b51f` (`8ce2858`) · `main` · `[redacted]/project-skills-system`  
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh) · macOS Darwin 27.2.0 arm64 · Python 3.15.2  
 **Phạm vi** — Audit M0–M6. Không sửa implementation/kiến trúc. Không đổi Closure lịch sử. Không phát hành v1.0.0.  
 **Deliverables liên quan** — [Requirements Traceability Matrix](requirements-traceability-matrix.md) · [Release Gap Register](release-gap-register.md)

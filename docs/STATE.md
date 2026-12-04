@@ -2,42 +2,45 @@
 
 | Trường | Giá trị |
 | --- | --- |
-| Current milestone | Real Project Pilot (UAT-02–04) |
-| Current task | G21 CLOSED · Antigravity real-task PASS · chờ review |
+| Current milestone | Real Project Pilot / Final Acceptance |
+| Current task | Release readiness package complete — AWAITING FINAL ACCEPTANCE |
 | Development mode | Direct Agent Development theo [PSS-12](decisions.md#pss-12--direct-agent-development) |
-| Approved scope | G21 closure (giữ rollback production) + Antigravity real-task verify. Không đổi Paseo config / daemon / Flowly / golang-core. |
-| Gates | UAT-01 GO · G21 **CLOSED** · G21.1 CONDITIONAL · G21.2 NO-GO (rolled back) · Antigravity real-task **PASS** · G22/G23 REQUIRED BEFORE RELEASE · UAT-03 AWAITING_APPROVAL · v1.0.0 AWAITING FINAL ACCEPTANCE |
+| Approved scope | Final release-readiness verification (negative selection, license/portability audit, G22/G23, regression). Không đổi Paseo config / daemon / Flowly / golang-core source. Không tag v1.0.0. |
+| Gates | UAT-01 GO · UAT-03 pilot CONDITIONAL · UAT-04 pilot completed · G21 CLOSED · G22/G23 current-tree RESOLVED · Release readiness **CONDITIONAL GO** · v1.0.0 **AWAITING FINAL ACCEPTANCE** |
 | Status | AWAITING_APPROVAL |
-| Next action | Review [G21 Closure](reports/g21-closure.md) và [Antigravity Real Task](reports/antigravity-real-task-verification.md). Flowly@ACP-V3 → task Paseo Ecosystem riêng (chưa duyệt). |
-| Stop boundary | Sau báo cáo G21 closure + Antigravity. Không v1.0.0. Không daemon restart. |
+| Next action | User Final Acceptance review. Optional: approve golang-core `skills-lock.json` portability remediation; decide proposed ACCEPTED LIMITATIONs; decide historical evidence exposure handling. |
+| Stop boundary | Sau release-readiness commit/push. Không tag/publish v1.0.0. Không rewrite git history. |
 | Git Authorization | Commit/push báo cáo + evidence đã sanitize lên PSS `main`. Không commit golang-core. |
 | Last updated | 2026-12-04 (Asia/Ho_Chi_Minh) |
 
 ## Completed tasks
 
-- M0–M6, UAT-00, UAT-01; pilot onboarding; shared Global Management Skill; Extended native; G21; G21.1; G21.2 (migrate attempt + rollback).
-- G21 closure: support matrix recorded; Flowly@V3 deferred without incompatibility claim; production config preserved.
-- Antigravity via Paseo on golang-core: catalog + autonomous Backend Login Security Review **PASS** (read-only).
+- M0–M6, UAT-00, UAT-01; Real Project Pilot onboarding; Global Management Skill; G21 closed; G21.2 rolled back.
+- Negative skill selection PASS (Codex/Cursor/Antigravity).
+- License/portability audit + isolated reproducibility; golang-core lock remediation planned (not applied).
+- G22 current-state docs reconciled; G23 working-tree evidence sanitized.
+- Regression 8/8 PASS; Final Acceptance report updated.
 
 ## Pending tasks
 
-- Flowly MCP trên Kiro ACP V3 — deferred Paseo Ecosystem task; `restartRequiredPaths` / post-rollback Flowly invoke vẫn pending.
-- Kiro autonomous real-task skill selection through Paseo — **not verified**.
-- G22/G23 documentation/evidence hygiene — REQUIRED BEFORE RELEASE.
-- UAT-03 / UAT-04 / Final Acceptance / v1.0.0 — chưa được phép.
+- User Final Acceptance / quyền tag `v1.0.0`.
+- golang-core portable `skills-lock.json` remediation — awaits separate approval.
+- Proposed ACCEPTED LIMITATION decisions (Kiro-via-Paseo, Antigravity catalog protocol gap, LICENSE adjacency, G08–G10, Path-B, historical G23 exposure).
+- Flowly@ACP-V3 — deferred Paseo Ecosystem task.
+- Kiro autonomous real-task via Paseo — NOT VERIFIED.
 
 ## Verification evidence
 
+- [Release Readiness Verification](reports/release-readiness-verification.md)
+- [Negative Skill Selection](reports/negative-skill-selection-verification.md)
+- [License/Portability Audit](reports/license-portability-audit.md)
+- [FINAL Acceptance](reports/FINAL-acceptance.md)
 - [G21 Closure](reports/g21-closure.md)
-- [Antigravity Real Task Verification](reports/antigravity-real-task-verification.md)
-- Evidence: `docs/reports/evidence/g21-closure-antigravity/`
-- [G21.2 Production Verification](reports/g21-2-kiro-acp-v3-production-verification.md)
-- [G21.1 Preflight](reports/g21-kiro-acp-v3-remediation-preflight.md)
-- [G21 Verification](reports/kiro-acp-engine-verification.md)
+- [Antigravity Real Task](reports/antigravity-real-task-verification.md) (**Qualified PASS**)
 
 ## Blockers
 
-- Production Kiro vẫn Case B (`.agents` Discovery limitation) theo quyết định giữ rollback.
-- Flowly@ACP-V3 root cause unverified — deferred, not an incompatibility claim.
-- G22/G23 REQUIRED BEFORE RELEASE.
-- UAT-03 / v1.0.0 chờ phê duyệt.
+- Final Acceptance chưa duyệt.
+- Pilot `skills-lock.json` non-portable until golang-core remediation approved/applied.
+- Historical git evidence exposure unresolved without rewrite approval.
+- Kiro-via-Paseo production discovery limitation remains (G21 closed, not reopened).

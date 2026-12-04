@@ -8,7 +8,7 @@
       "cmd": "kiro-cli chat --agent-engine v3",
       "mps": true,
       "gs": true,
-      "load_mps_path": "/Users/anmeo2204/.agents/skills/manage-project-skills"
+      "load_mps_path": "/Users/[redacted]/.agents/skills/manage-project-skills"
     },
     "B": {
       "cmd": "kiro-cli acp (default)",

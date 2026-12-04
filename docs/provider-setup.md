@@ -31,16 +31,19 @@ Gỡ skill project: `npx skills@1.10.0 remove manage-project-skills --yes` trong
 
 ## Kiro
 
-- Thử symlink `.kiro/skills/<name> -> ../.agents/skills/<name>` trong fixture (một nguồn gốc).
-- Mở phiên tại **Git root**. Nested CWD có thể thiếu skill — trỏ tường minh tới `AGENTS.md` của service.
-- Evidence: [M4 functional](reports/M4-functional-verification.md).
+- Native CLI V3 và ACP V3: discovery/load `.agents` đã xác minh ([G21 Closure](reports/g21-closure.md)).
+- **Paseo production (hiện tại):** launch vẫn là `kiro-cli acp --trust-tools …` (ACP V2-style) sau G21.2 rollback — shared-path `.agents` discovery qua Paseo là limitation đã ghi; **không** reopen G21 trong lượt release.
+- Nested CWD có thể thiếu skill — mở tại **Git root**; G08 deferred.
+- Symlink `.kiro/skills/<name> -> ../.agents/skills/<name>` chỉ là phương án fixture lịch sử, không phải yêu cầu kiến trúc PSS.
+- Evidence: [M4 functional](reports/M4-functional-verification.md) · [G21 Closure](reports/g21-closure.md).
 
 ## Antigravity
 
 - Đọc canonical `.agents/` đã xác minh.
-- Global CLI: `.gemini/config/skills` và `.gemini/antigravity-cli/skills` (M4).
+- Global CLI: `.gemini/config/skills` và `.gemini/antigravity-cli/skills` (M4); runtime cũng native-discover `~/.agents/skills` trên CLI đã đo.
 - Interactive Picker: deferred; dùng slash/catalog đã đo.
-- Evidence: M4 Closure / functional verification.
+- Real-task skill selection qua Paseo: **Qualified PASS** — runtime load evidence PASS; independent catalog protocol capture còn hạn chế ([report](reports/antigravity-real-task-verification.md)).
+- Evidence: M4 Closure / functional verification · Antigravity real-task report.
 
 ## Paseo
 

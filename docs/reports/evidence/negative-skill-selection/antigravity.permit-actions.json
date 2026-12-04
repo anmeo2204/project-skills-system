@@ -1,0 +1,10 @@
+[
+  {
+    "d": "allow",
+    "t": "run_command"
+  },
+  {
+    "d": "allow",
+    "t": "run_command"
+  }
+]

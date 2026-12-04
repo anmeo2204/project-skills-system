@@ -1,0 +1,43 @@
+{
+  "Id": "[redacted-uuid]",
+  "Name": "PSS negative-selection codex",
+  "Provider": "codex",
+  "Model": "gpt-6.2-sol",
+  "Thinking": "low",
+  "Status": "idle",
+  "Archived": false,
+  "ArchivedAt": null,
+  "Mode": "auto",
+  "Cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "CreatedAt": "2026-12-04T08:11:42.579Z",
+  "UpdatedAt": "2026-12-04T08:11:58.475Z",
+  "LastUsage": {
+    "InputTokens": 27137,
+    "OutputTokens": 142,
+    "CachedTokens": 23424,
+    "CostUsd": 0
+  },
+  "Capabilities": {
+    "Streaming": true,
+    "Persistence": true,
+    "DynamicModes": false,
+    "McpServers": true
+  },
+  "AvailableModes": [
+    {
+      "id": "auto",
+      "label": "Default Permissions"
+    },
+    {
+      "id": "auto-review",
+      "label": "Auto-review"
+    },
+    {
+      "id": "full-access",
+      "label": "Full Access"
+    }
+  ],
+  "PendingPermissions": [],
+  "Worktree": null,
+  "ParentAgentId": "[redacted-uuid]"
+}

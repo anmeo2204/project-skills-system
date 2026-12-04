@@ -1,0 +1,41 @@
+{
+  "upstream_repo": "https://github.com/samber/cc-skills-golang",
+  "upstream_license": "MIT",
+  "upstream_copyright": "Copyright (c) 2026 Samuel Berthe",
+  "skill_version_frontmatter": "1.2.2",
+  "pilot_skill_files": [
+    "SKILL.md",
+    "evals",
+    "references"
+  ],
+  "pilot_has_LICENSE_file": false,
+  "iso_has_LICENSE_file": false,
+  "skill_md_sha256_match": true,
+  "computedHash_lock_match": true,
+  "pilot_lock": {
+    "skills": {
+      "golang-security": {
+        "computedHash": "050d04076da4c392e80620b26688de64aab74da46f486f1fc784fa8a2f3b0444",
+        "source": "../../../../../tmp/[redacted-install]/repo",
+        "sourceType": "local"
+      }
+    },
+    "version": 2
+  },
+  "portable_lock": {
+    "skills": {
+      "golang-security": {
+        "commit": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "computedHash": "050d04076da4c392e80620b26688de64aab74da46f486f1fc784fa8a2f3b0444",
+        "installMode": "copy",
+        "skillPath": "skills/golang-security/SKILL.md",
+        "source": "samber/cc-skills-golang",
+        "sourceType": "github"
+      }
+    },
+    "version": 2
+  },
+  "supported_install": "npx skills add samber/cc-skills-golang --skill golang-security -y --copy",
+  "supported_update": "npx skills update golang-security -p -y",
+  "supported_restore": "npx skills install --frozen-lockfile"
+}

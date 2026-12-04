@@ -37,10 +37,10 @@ Staging tại `/private/tmp/pss-global-mgmt-stage.*` (ngoài discovery). Invento
 ## 3. Installation result
 
 ```text
-/Users/anmeo2204/.agents/skills/manage-project-skills/
-/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md
-/Users/anmeo2204/.agents/skills/manage-project-skills/references/
-/Users/anmeo2204/.agents/skills/manage-project-skills/references/discovery-review.md
+/Users/[redacted]/.agents/skills/manage-project-skills/
+/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md
+/Users/[redacted]/.agents/skills/manage-project-skills/references/
+/Users/[redacted]/.agents/skills/manage-project-skills/references/discovery-review.md
 ```
 
 Checksum đích khớp nguồn pin sau cài và sau verification. Listing các skill khác dưới `~/.agents/skills` không đổi ngoài việc thêm đúng một thư mục mới. `~/.cursor/skills/orca-computer-use` symlink còn nguyên.
@@ -49,10 +49,10 @@ Checksum đích khớp nguồn pin sau cài và sau verification. Listing các s
 
 | Chiều | Codex CLI `0.173.0` | Cursor Agent `2026.12.02-8b70b6c` |
 | --- | --- | --- |
-| Binary đã xác minh | `/Users/anmeo2204/.local/bin/codex` | `/Users/anmeo2204/.local/share/cursor-agent/versions/2026.12.02-8b70b6c/cursor-agent` (không dùng alias PATH `cursor`/`agent`/`cursor-agent` → Grok) |
+| Binary đã xác minh | `/Users/[redacted]/.local/bin/codex` | `/Users/[redacted]/.local/share/cursor-agent/versions/2026.12.02-8b70b6c/cursor-agent` (không dùng alias PATH `cursor`/`agent`/`cursor-agent` → Grok) |
 | Auth | `codex login status` = Logged in using ChatGPT (không đọc credential) | `cursor-agent status` = Logged in (không đọc credential) |
 | User-scope discovery tại `~/.agents/skills` | **PASS** — `skills/list` scope `user` | **PASS** — native catalog, 0 tool call |
-| Exact canonical path | **PASS** — `/Users/anmeo2204/.agents/skills/manage-project-skills/SKILL.md` | **PASS** — cùng path |
+| Exact canonical path | **PASS** — `/Users/[redacted]/.agents/skills/manage-project-skills/SKILL.md` | **PASS** — cùng path |
 | Skill selection | **PASS** — lượt inventory chọn skill user-scope | **PASS** — V2/V3/V4 chọn và đọc skill |
 | `SKILL.md` loading | **PASS** — `cat` đúng canonical path | **PASS** — `readToolCall` đúng canonical path |
 | Read-only inventory | **PASS** — fixture local skills = 0 | **PASS** — fixture local skills = 0 |
@@ -93,7 +93,7 @@ Chi tiết: `evidence/global-mgmt-skill/preservation.json`.
 ## 7. Rollback plan (chỉ khi cần — chưa thực hiện)
 
 1. Xác minh đích vẫn là directory copy (không symlink) và checksum vẫn khớp bảng pin.  
-2. Gỡ đúng cây `/Users/anmeo2204/.agents/skills/manage-project-skills/` gồm hai file và thư mục `references/` do lượt cài tạo.  
+2. Gỡ đúng cây `/Users/[redacted]/.agents/skills/manage-project-skills/` gồm hai file và thư mục `references/` do lượt cài tạo.  
 3. Không đụng skill khác dưới `~/.agents/skills` hoặc `orca-computer-use`.  
 4. Chạy lại `skills/list` / native catalog để xác nhận entry biến mất.  
 5. Dừng nếu phát hiện local edit mới của người dùng trên hai file.

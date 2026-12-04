@@ -1,0 +1,7 @@
+{
+  "assessment_date": "2026-12-04",
+  "working_tree": "sanitized \u2014 residuals 0 for username/home/uuid/wks/sess/email patterns after G23 pass",
+  "historical_git": "Prior commits on main may still contain unsanitized evidence (personal paths, session ids, detailed pilot security narratives). No history rewrite or force-push performed.",
+  "recommendation": "Keep working tree clean; obtain explicit approval before any history scrub.",
+  "user_accepted_limitation": false
+}
