@@ -1,0 +1,6 @@
+{
+  "name": "pss/mixed-php",
+  "require": {
+    "php": "^8.2"
+  }
+}

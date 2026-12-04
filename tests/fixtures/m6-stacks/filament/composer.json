@@ -1,0 +1,6 @@
+{
+  "name": "pss/filament-demo",
+  "require": {
+    "filament/filament": "^3.0"
+  }
+}

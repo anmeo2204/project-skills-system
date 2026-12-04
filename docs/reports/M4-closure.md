@@ -1,6 +1,6 @@
 # M4 Closure Report — CONDITIONAL GO
 
-**Kết luận** — Workflow shared workspace đã kiểm chứng trên Codex CLI, Cursor CLI, Kiro CLI V3 và Antigravity CLI cùng các đường Paseo 0.18.1 đã thử. Cursor global, phạm vi Discovery theo bề mặt và một số ca Selection vẫn còn mở. Điều kiện chuyển M4 → M5 theo PSS-10 chưa đạt. Giữ M4 ở `AWAITING_APPROVAL` để người dùng quyết định sau khi xem báo cáo hoặc bổ sung evidence mở. [PSS-10](../decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) · [PSS-13](../decisions.md#pss-13--phương-pháp-nghiệm-thu-m4) · [STATE.md](../STATE.md)
+**Kết luận** — Workflow shared workspace đã kiểm chứng trên Codex CLI, Cursor CLI, Kiro CLI V3 và Antigravity CLI cùng các đường Paseo 0.18.1 đã thử. Cursor global, phạm vi Discovery theo bề mặt và một số ca Selection vẫn còn mở. Người dùng chấp nhận báo cáo `CONDITIONAL GO` tại commit `17c214b` và phê duyệt ngoại lệ mở M5 theo [PSS-14](../decisions.md#pss-14--chấp-nhận-m4-conditional-go-và-ngoại-lệ-mở-m5). Giữ nguyên Capability Matrix, evidence và trạng thái `PARTIAL`/`BLOCKED`. Backlog tương thích tại [Compatibility Backlog](compatibility-backlog.md). [PSS-10](../decisions.md#pss-10--quyền-triển-khai-roadmap-còn-lại) · [PSS-13](../decisions.md#pss-13--phương-pháp-nghiệm-thu-m4) · [STATE.md](../STATE.md)
 
 **Phạm vi** — Shared workspace với AGENTS.md, Skills, Rules và Knowledge. Functional Workflow Tests đo ở phiên native và so với Paseo. Skill Lifecycle dùng lại evidence M3. Người dùng chấp nhận checkpoint `a5c11b3` trong thông điệp “PSS — Continue M4 Integration”. Người dùng chấp nhận evidence tại `700a1c6` và xác nhận đã đăng nhập Kiro trong profile thử nghiệm. Lượt closure đối chiếu ngày 2026-12-04 (Asia/Ho_Chi_Minh) trên macOS 27.2.1 arm64, APFS. [Roadmap M4](../roadmap.md#m4--multi-agent-integration) · [Fixture](../../tests/fixtures/m4-workspace/) · [M3 Closure](M3-closure.md)
 
@@ -73,3 +73,11 @@ Profile thử nghiệm đã có file `$pss_run/kiro-home/.kiro/settings/permissi
 Nếu cần dùng phiên tương tác, mở Terminal từ đúng CWD và chạy `env HOME="$pss_run/kiro-home" KIRO_HOME="$pss_run/kiro-home/.kiro" "$pss_kiro" chat --agent-engine v3`. Chỉ chấp thuận đọc file trong fixture. Khi preflight model và quyền đã đạt, đối chiếu qua Paseo bằng phiên thử nghiệm không có MCP pre-approval của daemon chính.
 
 **Quyết định đề nghị** — Giữ workflow Kiro tại Git root cho scope service. Tiếp tục giữ M4 ở cổng hiện hành để xử lý Cursor global, phạm vi Discovery và các ca Picker còn mở.
+
+## Chấp nhận của người dùng
+
+- **Thời điểm** — 2026-12-04 (Asia/Ho_Chi_Minh)
+- **Baseline** — commit `17c214b`
+- **Phạm vi** — Chấp nhận Functional Workflow của cả bốn Provider qua Native Runtime và Paseo trong phạm vi đã xác minh
+- **Ngoại lệ** — Chuyển M5 theo PSS-14; Required Verification Before Release thuộc M6; Deferred Compatibility Improvements không chặn M5
+- **Cấm** — Không tự đánh `PASS` tiêu chí chưa xác minh; không xây Adapter/Wrapper/nhân bản Skill chỉ để đạt `PASS`

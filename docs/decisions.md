@@ -11,6 +11,7 @@
 | PSS-09 | Đã kết thúc | Quyền phát triển qua đêm cho M1–M2. Giữ lịch sử phê duyệt, cổng chuyển M1 và điểm dừng M2. |
 | PSS-10 | Đang áp dụng | Người dùng chấp nhận M1–M2, mở M3 và cấp trước quyền có điều kiện cho M4–M6. Dừng tại M6 Release Gate. |
 | PSS-11 | Đang áp dụng | Cho phép kiểm thử runtime đã xác thực trên workspace cô lập tại M4 và M6. |
+| PSS-14 | Đang áp dụng | Người dùng chấp nhận M4 Closure `CONDITIONAL GO` tại `17c214b` và phê duyệt ngoại lệ chuyển M5. |
 
 Đối với quyết định kiến trúc phát sinh, ghi ngày, trạng thái, phương án được xem xét, lý do, hệ quả và đường dẫn bằng chứng. Nếu thay thế quyết định cũ, liên kết mục kế nhiệm và giữ lịch sử.
 
@@ -71,3 +72,11 @@
 - **Nguồn phê duyệt** — Người dùng duyệt cả ba quyết định trong [M4 Verification Scope Review](reports/M4-verification-scope-review.md) qua thông điệp “PSS — M4 Verification Scope Approval”. Baseline triển khai `c1be7d6`.
 - **Phương pháp** — Dùng Functional Workflow Tests để đo Execution. Runtime Diagnostic Tests hỗ trợ phân loại lỗi khi cần. Ưu tiên Paseo khi đã xác minh quyền native hiệu lực. Dùng phiên native trực tiếp để thu evidence chức năng khi Paseo chưa đủ điều kiện. Ghi kết quả Native Runtime Compatibility và Paseo Runtime Compatibility riêng.
 - **Phạm vi** — Dựng fixture và ca thử dùng chung, tái sử dụng evidence hợp lệ. Kiro symlink là phương án thử trong fixture. Giữ PSS-10, PSS-11, PSS-12, mô hình bảo mật, khóa ghi, thẩm quyền Git, cổng nghiệm thu và M6 Release Gate. Phê duyệt này áp dụng cho việc triển khai phương pháp kiểm thử M4.
+
+## PSS-14 — Chấp nhận M4 CONDITIONAL GO và ngoại lệ mở M5
+
+- **Nguồn phê duyệt** — Ngày 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp “PSS — M4 Acceptance & Remaining Roadmap”. Baseline chấp nhận [M4 Closure Report](reports/M4-closure.md) tại commit `17c214b`.
+- **Phạm vi chấp nhận** — Chấp nhận kết quả Functional Workflow của cả bốn Provider qua Native Runtime và Paseo trong phạm vi đã xác minh. Giữ nguyên toàn bộ evidence, Capability Matrix và các trạng thái `PARTIAL`/`BLOCKED`. Không đánh dấu `PASS` cho tiêu chí chưa xác minh. Không xây Adapter, Wrapper hoặc nhân bản Skill chỉ để đạt `PASS`.
+- **Ngoại lệ cổng M4 → M5** — Người dùng phê duyệt ngoại lệ chuyển sang M5 theo [PSS-10](#pss-10--quyền-triển-khai-roadmap-còn-lại) dù Closure kết luận `CONDITIONAL GO`. Ngoại lệ chỉ mở M5; các điều kiện tự chuyển M5 → M6 và điểm dừng M6 Release Gate của PSS-10 vẫn giữ nguyên.
+- **Compatibility backlog** — Phân loại tại [Compatibility Backlog](reports/compatibility-backlog.md). Required Verification Before Release thuộc M6. Deferred Compatibility Improvements không chặn M5.
+- **Giới hạn** — Giữ Security Policy, PSS-10 đến PSS-13 và concurrency protection. Không thực hiện lại M0–M4. Không phát hành v1.0.0 khi chưa có phê duyệt riêng.

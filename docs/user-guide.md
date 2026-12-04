@@ -1,0 +1,51 @@
+# Hướng dẫn sử dụng PSS
+
+PSS giúp một project dùng chung Skills, Rules và Knowledge dưới `.agents/`, với `AGENTS.md` làm điểm vào. Không phụ thuộc một stack hay một agent cụ thể.
+
+## Cài nhanh trên project mới
+
+```sh
+python3 /path/to/project-skills-system/tools/workspace.py initialize /path/to/project
+```
+
+Công cụ tạo `AGENTS.md` từ mẫu nếu chưa có và các thư mục `.agents/skills|rules|knowledge`. Nội dung hiện có được giữ nguyên.
+
+## Thêm Rule hoặc Knowledge
+
+```sh
+python3 /path/to/project-skills-system/tools/rules_knowledge.py init-rule /path/to/project <name>
+python3 /path/to/project-skills-system/tools/rules_knowledge.py init-knowledge /path/to/project <name>
+```
+
+Hoàn thiện `Scope`/`Applies` cho Rule và `Source`/`Reviewed` cho Knowledge. Kiểm tra:
+
+```sh
+python3 .../tools/rules_knowledge.py inventory /path/to/project
+python3 .../tools/rules_knowledge.py conflicts /path/to/project
+python3 .../tools/rules_knowledge.py freshness /path/to/project
+python3 .../tools/rules_knowledge.py agents-check /path/to/project
+python3 .../tools/rules_knowledge.py context /path/to/project
+```
+
+Chi tiết định dạng: [Rules & Knowledge](rules-knowledge.md).
+
+## Skills
+
+- Đề xuất skill: dùng [Management Skill](../.agents/skills/manage-project-skills/SKILL.md).
+- Lifecycle đã duyệt: [Skill Lifecycle](skill-lifecycle.md) với Skills CLI đã đánh giá.
+- Giữ một nguồn nội dung dưới `.agents/skills/`. Không nhân bản skill chỉ để đạt tương thích agent.
+
+## Làm việc với agent
+
+1. Mở project tại Git root khi có thể. Với Kiro, dùng Git root rồi chỉ rõ `AGENTS.md` của service nếu làm việc ở thư mục con.
+2. Để agent đọc `AGENTS.md`, rồi Rules/Knowledge/Skills theo nhu cầu.
+3. Ưu tiên nạp dần: metadata trước, thân tài nguyên khi task cần.
+
+## Gỡ và di chuyển
+
+- Gỡ skill project bằng quy trình lifecycle hoặc xóa thư mục skill canonical khi đã được phép.
+- Sao chép cả `AGENTS.md` và `.agents/` sang máy khác. Chạy lại `inspect`/`inventory` để đối chiếu.
+
+## Giới hạn đã biết
+
+Xem [Compatibility Backlog](reports/compatibility-backlog.md). Cursor global distribution vẫn chưa được xác minh an toàn trong profile cô lập. Desktop/Picker tương tác và Kiro nested CWD thuộc cải tiến hoãn lại hoặc workaround đã ghi.

@@ -2,6 +2,9 @@
 
 Đọc [STATE.md](docs/STATE.md) để xác định task và phạm vi được duyệt. Đọc [roadmap](docs/roadmap.md), [quyết định liên quan](docs/decisions.md) và [quy trình chạy theo lịch](docs/SCHEDULE.md) trước khi làm việc. Áp dụng [mô hình bảo mật](docs/security-model.md) khi tiếp cận nguồn ngoài hoặc khi thao tác có thể thay đổi dữ liệu.
 
+- Tra `.agents/rules/` theo phạm vi đường dẫn hoặc công việc trước khi thay đổi.
+- Tra `.agents/knowledge/` theo chủ đề khi cần bối cảnh project.
+- Khi cần quy trình, đối chiếu `.agents/skills/` rồi đọc thân skill được chọn.
 - Thực hiện task hiện tại trong milestone được duyệt. Giữ lại nội dung hiện có và chỉ sửa phần thuộc phạm vi của task.
 - Xác minh quyền ghi độc quyền trước khi thay đổi tệp. Cập nhật state và dẫn chứng trong cùng lượt giữ khóa.
 - Phân biệt yêu cầu đã chốt, giả thuyết và kết quả đã có bằng chứng. Mọi nhận định về native integration phải ghi rõ agent, phiên bản, môi trường và cách kiểm tra.
