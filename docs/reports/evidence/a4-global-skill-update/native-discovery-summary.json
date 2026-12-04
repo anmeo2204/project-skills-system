@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-04",
+  "tag": "v1.0.0",
+  "tag_commit": "b5b0c7013783a7528e2e1749dad4317da9c68e59",
+  "method": "fresh non-interactive session per provider in an isolated, initialized fixture (no local skills); read-only prompt asking for catalog count, loaded SKILL.md path and the step-4 license path string. The string exists only in v1.0.0 content. Raw streams kept locally outside the repository.",
+  "results": {
+    "codex": {
+      "version": "codex-cli 0.173.0",
+      "sandbox": "read-only",
+      "count": 1,
+      "loaded_path": "~/.agents/skills/manage-project-skills/SKILL.md",
+      "new_marker_returned": true,
+      "result": "PASS"
+    },
+    "cursor": {
+      "version": "2026.12.02-8b70b6c",
+      "mode": "plan",
+      "count": 1,
+      "loaded_path": "~/.agents/skills/manage-project-skills/SKILL.md",
+      "evidence": "readToolCall on canonical path",
+      "new_marker_returned": true,
+      "result": "PASS"
+    },
+    "kiro_native": {
+      "version": "3.8.2",
+      "count": 1,
+      "loaded_path": "~/.agents/skills/manage-project-skills/SKILL.md",
+      "evidence": "native 'Load skill: manage-project-skills' tool event",
+      "new_marker_returned": true,
+      "result": "PASS"
+    },
+    "antigravity": {
+      "version": "1.5.24",
+      "sandbox": true,
+      "count": 1,
+      "loaded_path": "~/.agents/skills/manage-project-skills/SKILL.md",
+      "evidence": "read_file tool calls",
+      "new_marker_returned": true,
+      "result": "PASS"
+    }
+  },
+  "post_update_integrity": {
+    "SKILL.md_sha256": "dcdd0f40c1ba22c5f2730d4a2063552b727e71a35c98cb3d033270b1badf7f30",
+    "discovery-review.md_sha256": "8bcdfaa0163b90e6d764e812683727aeb1173de85048a6b855af6c4490dffc15",
+    "files": 2,
+    "other_skills_hash_unchanged": true,
+    "other_skills_hash": "1d629e001c559485cd1ebe03abd2b0bbae27491bcb2fc3ac015c6459b143def0",
+    "provider_copies_or_symlinks": 0,
+    "fixture_modified": false
+  }
+}

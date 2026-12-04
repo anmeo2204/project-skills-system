@@ -18,6 +18,7 @@
 | PSS-18 | Đã thay thế một phần bởi PSS-19 | A1/A2 được chấp nhận, PSS dùng MIT License và A3 chỉ được thực hiện preflight. |
 | PSS-19 | Đang áp dụng | Chấp nhận Release Candidate, giữ MIT. G23-CRED và G23-GHCACHE chuyển thành OPEN / DEFERRED SECURITY RISKS, không còn chặn phát hành. A3 preflight; release cần quyền riêng. |
 | PSS-20 | Đang áp dụng | Release Authorization cho `v1.0.0` được cấp. Phát hành tại `b5b0c70`. Chuẩn bị A4, chưa đổi global. |
+| PSS-21 | Đang áp dụng | Phê duyệt A4 theo kế hoạch mặc định. Global Management Skill được cập nhật lên `v1.0.0`, bốn provider PASS. |
 
 Đối với quyết định kiến trúc phát sinh, ghi ngày, trạng thái, phương án được xem xét, lý do, hệ quả và đường dẫn bằng chứng. Nếu thay thế quyết định cũ, liên kết mục kế nhiệm và giữ lịch sử.
 
@@ -133,3 +134,9 @@
 - **Ghi nhận thực thi** — Trước thông điệp này, theo đề xuất A3 đã được người dùng chấp thuận (“Theo đề xuất của mày nhé”), commit `b5b0c70` đã push, tag `v1.0.0` đã tạo và release đã publish. Tag trỏ đúng baseline được phê duyệt. Lượt này xác minh lại và không tạo lại hay đổi tag.
 - **Kết quả** — Release [PSS v1.0.0](https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.0). Chi tiết ở [A3 Release Preflight](reports/FINAL-acceptance.md#a3-release-preflight).
 - **A4** — Chuẩn bị xong, chưa thay đổi global filesystem. [Kế hoạch A4](reports/A4-global-management-skill-update-plan.md). Cập nhật cần phê duyệt riêng.
+
+## PSS-21 — A4 Global Management Skill Update
+
+- **Nguồn phê duyệt** — 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp người dùng “Theo đề xuất và push nhé” trả lời [kế hoạch A4](reports/A4-global-management-skill-update-plan.md).
+- **Phạm vi được duyệt** — Ghi hai tệp trong `~/.agents/skills/manage-project-skills/`, tạo `~/.pss-a4-backup/`, cập nhật bằng stage và `mv`, chạy bốn phiên native discovery chỉ đọc, rollback nếu kiểm nội dung hoặc phạm vi thất bại, và push kết quả. Không đổi skill khác, cấu hình provider hay Paseo.
+- **Kết quả** — PASS, không rollback. [Báo cáo A4](reports/A4-global-management-skill-update.md).
