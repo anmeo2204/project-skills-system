@@ -3,14 +3,14 @@
 | Trường | Giá trị |
 | --- | --- |
 | Current milestone | Real Project Pilot (UAT-02–04) |
-| Current task | Extended shared-path verification PASS/PARTIAL — chờ duyệt mở UAT-03 |
+| Current task | Kiro Runtime Discovery Investigation — chờ review trước khi đo ACP / mở UAT-03 |
 | Development mode | Direct Agent Development theo [PSS-12](decisions.md#pss-12--direct-agent-development) |
-| Approved scope | Preflight CONDITIONAL GO. Workspace Onboarding ACCEPTED. Shared Global Management Skill đã cài. Extended verification Kiro/Antigravity đã chạy theo phê duyệt người dùng. |
-| Gates | UAT-01 GO · UAT-02 Workspace Onboarding PASS · Global Management Skill PASS · Extended Kiro/Antigravity native PASS · Paseo PARTIAL · UAT-03 AWAITING_APPROVAL · v1.0.0 AWAITING FINAL ACCEPTANCE |
+| Approved scope | Preflight CONDITIONAL GO. Workspace Onboarding ACCEPTED. Shared Global Management Skill đã cài. Extended verification Kiro/Antigravity đã chạy. Investigation Kiro CLI vs Paseo ACP (read-only) đã ghi. |
+| Gates | UAT-01 GO · UAT-02 Workspace Onboarding PASS · Global Management Skill PASS · Extended Kiro/Antigravity native PASS · Paseo Kiro Discovery `.agents` NO-GO/PARTIAL · UAT-03 AWAITING_APPROVAL · v1.0.0 AWAITING FINAL ACCEPTANCE |
 | Status | AWAITING_APPROVAL |
-| Next action | Người dùng review [Extended Verification](reports/global-management-skill-extended-verification.md) và duyệt mở UAT-03 (CONDITIONAL GO: native bốn Agent đủ; Paseo skill-turn còn mở nếu bắt buộc). |
-| Stop boundary | Sau Extended Shared Global Runtime Verification. Chưa mở UAT-03/UAT-04 và chưa phát hành v1.0.0. |
-| Git Authorization | Commit và push báo cáo cùng evidence đã sanitize lên PSS `main`. Không commit/push golang-core. |
+| Next action | Người dùng review [Kiro Runtime Discovery Investigation](reports/kiro-runtime-discovery-investigation.md); chọn đo ACP `± --agent-engine v3` hoặc chấp nhận limitation và mở UAT-03 trên CLI native. |
+| Stop boundary | Sau báo cáo investigation. Không triển khai giải pháp, không mở UAT-03/UAT-04, không phát hành v1.0.0. |
+| Git Authorization | Commit và push báo cáo investigation lên PSS `main`. Không commit/push golang-core. |
 | Last updated | 2026-12-04 (Asia/Ho_Chi_Minh) |
 
 ## Completed tasks
@@ -25,13 +25,15 @@
 
 ## Pending tasks
 
-- Duyệt mở UAT-03 Skill Management (CONDITIONAL GO).
-- Paseo skill-turn cô lập (tùy điều kiện pilot) — chưa bắt buộc nếu UAT-03 chỉ dùng CLI native.
+- Review [Kiro Runtime Discovery Investigation](reports/kiro-runtime-discovery-investigation.md); duyệt follow-up ACP hoặc limitation.
+- Duyệt mở UAT-03 Skill Management (CONDITIONAL GO — ưu tiên CLI native nếu Paseo Kiro vẫn PARTIAL).
+- Paseo skill-turn / ACP `.agents` catalog — chưa xác minh đủ.
 - UAT-04 Development Task chờ phê duyệt phạm vi tương ứng.
 - Final Acceptance / phát hành v1.0.0 — chưa được phép.
 
 ## Verification evidence
 
+- [Kiro Runtime Discovery Investigation](reports/kiro-runtime-discovery-investigation.md)
 - [Extended Global Management Skill Verification](reports/global-management-skill-extended-verification.md)
 - Evidence: `docs/reports/evidence/global-mgmt-skill-extended/`
 - [Global Management Skill Installation](reports/global-management-skill-installation.md)
@@ -43,6 +45,6 @@
 
 ## Blockers
 
-- Paseo end-to-end skill turn trên shared path chưa đo trong daemon cô lập (port 6767 đang dùng bởi daemon production). Không dừng daemon production trong lượt này.
+- Paseo Kiro Discovery trên `~/.agents/skills` / project `.agents/skills` **NO-GO** cho parity (xem investigation). Daemon production vẫn chiếm `:6767`.
 - UAT-03 chờ phê duyệt phạm vi riêng.
 - v1.0.0 chờ Final Acceptance sau Real Project Pilot.

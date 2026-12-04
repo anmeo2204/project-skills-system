@@ -1,6 +1,6 @@
 # Release Gap Register
 
-Cập nhật sau UAT-01 Closure · [UAT-01 Closure](UAT-01-closure.md)
+Cập nhật sau [Kiro Runtime Discovery Investigation](kiro-runtime-discovery-investigation.md) · [UAT-01 Closure](UAT-01-closure.md)
 
 ## Thang phân loại
 
@@ -31,11 +31,13 @@ Cập nhật sau UAT-01 Closure · [UAT-01 Closure](UAT-01-closure.md)
 | G17–G18 | Lịch sử matrix; stack markers | ACCEPTED LIMITATION | — |
 | G19 | v1.0.0 chưa duyệt | RELEASE BLOCKER (governance) | AWAITING FINAL ACCEPTANCE |
 | G20 | Regression | RESOLVED | 8/8 PASS |
+| G21 | Paseo Kiro Discovery trên `.agents` (user + project) | **NOT VERIFIED** / PARTIAL | Native chat PASS; Paseo ACP catalog ≡ `~/.kiro/skills` only — [investigation](kiro-runtime-discovery-investigation.md) |
 
 ## Cổng
 
 | Cổng | Trạng thái |
 | --- | --- |
 | UAT-01 | GO |
-| UAT-02 Entry | READY |
+| UAT-02 Entry | READY (pilot đang chạy) |
+| UAT-03 | AWAITING_APPROVAL |
 | v1.0.0 Release | AWAITING FINAL ACCEPTANCE |
