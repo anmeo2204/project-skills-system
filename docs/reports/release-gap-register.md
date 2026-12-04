@@ -1,6 +1,6 @@
 # Release Gap Register
 
-Cập nhật sau [PSS-19](../decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred) · [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05B](UAT-05B-history-remediation-preflight.md) · [UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md) · [G21 Closure](g21-closure.md) · [UAT-01 Closure](UAT-01-closure.md)
+Cập nhật sau [PSS-20](../decisions.md#pss-20--release-authorization-v100-và-chuyển-sang-a4) · [PSS-19](../decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred) · [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05B](UAT-05B-history-remediation-preflight.md) · [UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md) · [G21 Closure](g21-closure.md) · [UAT-01 Closure](UAT-01-closure.md)
 
 ## Thang phân loại
 
@@ -33,7 +33,7 @@ Cập nhật sau [PSS-19](../decisions.md#pss-19--final-release-decision-và-chu
 | G15 | Lifecycle smoke + isolation | **RESOLVED** | |
 | G16 | architecture.md | **RESOLVED** | |
 | G17–G18 | Lịch sử matrix; stack markers | **ACCEPTED LIMITATION** (L9) | — |
-| G19 | v1.0.0 chưa phát hành | RELEASE BLOCKER (governance) | Release Candidate được chấp nhận ([PSS-19](../decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred)). Chỉ còn Release Authorization riêng **PENDING** |
+| G19 | Phát hành v1.0.0 (governance) | **RESOLVED** | `v1.0.0` phát hành tại `b5b0c70` ([PSS-20](../decisions.md#pss-20--release-authorization-v100-và-chuyển-sang-a4)). [Release](https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.0) |
 | G20 | Regression | **RESOLVED** | 8/8 PASS (reconfirmed release-readiness) |
 | G21 | Paseo / Kiro ACP Discovery trên `.agents` | **CLOSED** | Production remains V2+`--trust-tools`; see closure matrix |
 | G21.1 | Migrate plan V3 + Flowly | CONDITIONAL GO (plan) | |
@@ -58,4 +58,4 @@ Cập nhật sau [PSS-19](../decisions.md#pss-19--final-release-decision-và-chu
 | Technical Acceptance | **CONDITIONAL GO** · L1–L9 **ACCEPTED** |
 | Security Closure | **DEFERRED** · G23-CRED và G23-GHCACHE là OPEN / DEFERRED SECURITY RISKS, không chặn phát hành (PSS-19) |
 | Final Acceptance | **APPROVED WITH CONDITIONS** at A2 |
-| Release Authorization | **PENDING** · `v1.0.0` chưa phát hành. [Release gates](FINAL-acceptance.md#release-gates) |
+| Release Authorization | **GRANTED** (PSS-20) · `v1.0.0` **PUBLISHED** |

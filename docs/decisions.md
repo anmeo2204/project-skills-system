@@ -17,6 +17,7 @@
 | PSS-17 | Đang áp dụng | A1 APPROVED, A2 Final Acceptance APPROVED WITH CONDITIONS, Release Authorization PENDING. |
 | PSS-18 | Đã thay thế một phần bởi PSS-19 | A1/A2 được chấp nhận, PSS dùng MIT License và A3 chỉ được thực hiện preflight. |
 | PSS-19 | Đang áp dụng | Chấp nhận Release Candidate, giữ MIT. G23-CRED và G23-GHCACHE chuyển thành OPEN / DEFERRED SECURITY RISKS, không còn chặn phát hành. A3 preflight; release cần quyền riêng. |
+| PSS-20 | Đang áp dụng | Release Authorization cho `v1.0.0` được cấp. Phát hành tại `b5b0c70`. Chuẩn bị A4, chưa đổi global. |
 
 Đối với quyết định kiến trúc phát sinh, ghi ngày, trạng thái, phương án được xem xét, lý do, hệ quả và đường dẫn bằng chứng. Nếu thay thế quyết định cũ, liên kết mục kế nhiệm và giữ lịch sử.
 
@@ -124,3 +125,11 @@
 - **Trạng thái rủi ro** — **G23-CRED** và **G23-GHCACHE** ghi nhận là **OPEN / DEFERRED SECURITY RISKS**. Không tuyên bố đã khắc phục hay xác minh. Credential seed dev của pilot chưa được xác minh là đã vô hiệu. Commit cũ có thể còn truy cập qua SHA trực tiếp trên GitHub, và bản sao bên thứ ba có thể tồn tại.
 - **Hệ quả** — Người dùng chủ động chấp nhận phát hành khi hai rủi ro còn mở. Việc xử lý thuộc người dùng và chủ pilot, ngoài phạm vi phát hành PSS.
 - **Phạm vi A3** — Chỉ preflight. Commit, push, tag và publish `v1.0.0` cần quyền riêng. A4 (cập nhật Global Management Skill) và A5 (đóng dự án) chỉ bắt đầu sau khi A3 được duyệt và phát hành.
+
+## PSS-20 — Release Authorization v1.0.0 và chuyển sang A4
+
+- **Nguồn phê duyệt** — 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp người dùng “PSS — A3 Official Release v1.0.0”. Chấp nhận commit `b5b0c7013783a7528e2e1749dad4317da9c68e59` và toàn bộ [PSS-19](#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred). A3 Release Preflight được phê duyệt.
+- **Quyền cấp** — Commit, push thông thường, tạo annotated tag và publish GitHub Release `v1.0.0` trong phạm vi A3. Không xử lý golang-core. Deferred security risks và accepted limitations giữ nguyên.
+- **Ghi nhận thực thi** — Trước thông điệp này, theo đề xuất A3 đã được người dùng chấp thuận (“Theo đề xuất của mày nhé”), commit `b5b0c70` đã push, tag `v1.0.0` đã tạo và release đã publish. Tag trỏ đúng baseline được phê duyệt. Lượt này xác minh lại và không tạo lại hay đổi tag.
+- **Kết quả** — Release [PSS v1.0.0](https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.0). Chi tiết ở [A3 Release Preflight](reports/FINAL-acceptance.md#a3-release-preflight).
+- **A4** — Chuẩn bị xong, chưa thay đổi global filesystem. [Kế hoạch A4](reports/A4-global-management-skill-update-plan.md). Cập nhật cần phê duyệt riêng.

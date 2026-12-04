@@ -1,6 +1,6 @@
 # Final Project Acceptance Report
 
-**Trạng thái** — A1 và hồ sơ A2 **APPROVED** · Release Candidate **ACCEPTED** (PSS-19) · Final Acceptance **APPROVED WITH CONDITIONS** · Release Authorization **PENDING** · `v1.0.0` chưa phát hành
+**Trạng thái** — A1 và hồ sơ A2 **APPROVED** · Release Candidate **ACCEPTED** (PSS-19) · Final Acceptance **APPROVED WITH CONDITIONS** · Release Authorization **GRANTED** ([PSS-20](../decisions.md#pss-20--release-authorization-v100-và-chuyển-sang-a4)) · `v1.0.0` **ĐÃ PHÁT HÀNH**
 
 **Readiness recommendation** — **CONDITIONAL GO** ([UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05B](UAT-05B-history-remediation-preflight.md) · [UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md))  
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)
@@ -16,7 +16,7 @@ PSS đã hoàn tất M0–M6 và các phase UAT áp dụng. L1–L9 đã đượ
 | Technical Acceptance | **CONDITIONAL GO** theo UAT-05 và UAT-05C. M0–M6 và UAT hoàn tất, L1–L9 **ACCEPTED**. |
 | Security Closure | **DEFERRED** theo [PSS-19](../decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred). G23-HIST **RESOLVED** trong lịch sử Git reachable. G23-CRED và G23-GHCACHE là **OPEN / DEFERRED SECURITY RISKS**, không còn là cổng phát hành và **không** được tuyên bố đã khắc phục. [Gap Register](release-gap-register.md#sổ-đăng-ký) |
 | Final Acceptance | **APPROVED WITH CONDITIONS** tại A2. Release Candidate được chấp nhận tại PSS-19. [PSS-17](../decisions.md#pss-17--a2-final-acceptance) |
-| Release Authorization | **PENDING**. Tag và publish cần quyền phát hành riêng. `v1.0.0` chưa phát hành. |
+| Release Authorization | **GRANTED** tại PSS-20. Tag `v1.0.0` tại `b5b0c70` và [GitHub Release](https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.0) đã publish. |
 
 ## Milestone / UAT
 
@@ -63,9 +63,11 @@ PSS đã hoàn tất M0–M6 và các phase UAT áp dụng. L1–L9 đã đượ
 - [x] G23-CRED: chuyển thành OPEN / DEFERRED SECURITY RISK, không chặn phát hành (PSS-19). Chưa khắc phục, chưa xác minh.
 - [x] G23-GHCACHE: chuyển thành OPEN / DEFERRED SECURITY RISK, không chặn phát hành (PSS-19). Support chưa gửi, chưa purge.
 - [x] Người dùng duyệt có điều kiện Final Acceptance tại A2.
-- [ ] Người dùng cấp Release Authorization riêng cho commit, push, tag và publish `v1.0.0`.
+- [x] Người dùng cấp Release Authorization cho commit, push, tag và publish `v1.0.0` ([PSS-20](../decisions.md#pss-20--release-authorization-v100-và-chuyển-sang-a4)).
 
 ## A3 Release Preflight
+
+> **Trạng thái:** A3 **COMPLETED**. `v1.0.0` đã phát hành. Các dòng preflight bên dưới là kết quả trước phát hành.
 
 2026-12-04 (Asia/Ho_Chi_Minh) · baseline `7481066ab4f222f0505632e3c5fb8e73726c7a7a` · quyết định [PSS-19](../decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred). Local `HEAD`, `origin/main` và remote `refs/heads/main` khớp baseline. Checkout sạch trước khi lấy `pss-run.lock` bằng `mkdir` nguyên tử tại Git common directory.
 
@@ -81,21 +83,26 @@ PSS đã hoàn tất M0–M6 và các phase UAT áp dụng. L1–L9 đã đượ
 | Release notes | [release-notes-v1.0.0.md](../release-notes-v1.0.0.md) gồm nội dung, cài đặt, nâng cấp, L1–L9 và hai rủi ro bảo mật còn mở |
 | Rủi ro còn mở | G23-CRED và G23-GHCACHE, mô tả trong [Gap Register](release-gap-register.md#sổ-đăng-ký). Credential của pilot chưa được xác minh vô hiệu. Commit cũ còn truy cập qua SHA trực tiếp. Bản sao bên thứ ba có thể tồn tại |
 
-### Kế hoạch phát hành (chưa thực hiện)
+### Kết quả phát hành
 
-Cần quyền riêng cho từng bước. Commit, push, tag và publish đều chưa chạy.
+Release: [PSS v1.0.0](https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.0) · commit `b5b0c7013783a7528e2e1749dad4317da9c68e59` · tree `ecf4b88acef63e45862e821c89d266d3f0de8324` · xuất bản 2026-12-04T10:52:50Z (không phải draft hay pre-release).
 
-1. Commit các thay đổi tài liệu của A3 trên `main`, push thông thường (fast-forward từ `7481066`).
-2. Xác minh remote `main` bằng đúng SHA vừa push, worktree sạch, regression 8/8 trên SHA đó.
-3. `git tag -a v1.0.0 <SHA> -m "PSS v1.0.0"` rồi push riêng `refs/tags/v1.0.0`. Đối chiếu peeled tag với `<SHA>`.
-4. `gh release create v1.0.0 --verify-tag --title "PSS v1.0.0" --notes-file docs/release-notes-v1.0.0.md`.
-5. Kiểm tra release công khai (tag, SHA, notes, source archive), kiểm tra các URL tới tag, rồi smoke test `initialize` và `inspect` trong fixture cô lập.
+| Bước | Kết quả |
+| --- | --- |
+| Commit và push | `main` đi từ `7481066` lên `b5b0c70` bằng push fast-forward thường. Không force-push |
+| Regression trên SHA phát hành | 8/8 PASS, worktree sạch |
+| Annotated tag | `v1.0.0` (đối tượng tag `fd14a741873a23699f0b8ba85019424ff03fe790`) |
+| Remote tag | Peeled SHA = `b5b0c70…`, khớp baseline được duyệt |
+| GitHub Release | Tạo từ [release-notes-v1.0.0.md](../release-notes-v1.0.0.md) bằng `gh release create v1.0.0 --verify-tag`. Nội dung khớp tệp, chỉ khác một dòng trống cuối |
+| Source archive | Tarball của tag có 286 tệp, nội dung giống hệt `git ls-tree` của tag. SHA-256 `b91a85f8619ea261769bce64f42153c595c67ef8fd38b31c90791b7202e9ee32` (kiểm ngày 2026-12-04) |
+| Liên kết gắn tag | 7/7 URL trong release notes trả HTTP 200 |
+| Smoke test | Từ archive, `tools/workspace.py initialize` trong fixture cô lập tạo `AGENTS.md` và `.agents/{skills,rules,knowledge}`. `inspect` báo cả 5 mục present. 8/8 test của archive PASS |
 
-Dừng và báo cáo nếu có sai lệch. Không rewrite history, không force-push.
+**Ghi chú về thứ tự.** Tag và release được tạo ở lượt trước, sau chỉ thị “theo đề xuất” của người dùng. Thông điệp cấp quyền chính thức đến sau đó. Lượt này xác minh tag đúng baseline `b5b0c70` rồi giữ nguyên, không tạo lại và không đổi tag. Tài liệu trong tag vẫn ghi Release Authorization `PENDING` vì được viết trước khi phát hành. Bản trên `main` sau tag là bản hiện hành.
 
 ### Sau khi phát hành
 
-A4 (cập nhật Global Management Skill) và A5 (đóng dự án, Maintenance Mode) chỉ bắt đầu sau khi A3 được duyệt và phát hành thành công, mỗi bước cần quyền riêng khi thay đổi môi trường global.
+A4 (cập nhật Global Management Skill): đã chuẩn bị, chưa thay đổi global. [Kế hoạch A4](A4-global-management-skill-update-plan.md). A5 (đóng dự án, Maintenance Mode) chưa bắt đầu. Thay đổi môi trường global cần phê duyệt riêng.
 
 ## Liên kết
 
