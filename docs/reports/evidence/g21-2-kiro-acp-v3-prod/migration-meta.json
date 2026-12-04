@@ -1,0 +1,38 @@
+{
+  "pre_sha256": "e4165230dea438fa26f3a65a09d1e3286356773e3a1e0a86dbcc54b1cf8986e8",
+  "post_sha256": "457932b111e718e302203ef0a5aa1b5d680406d9c4852c770d4e173a7c23a171",
+  "old_command": [
+    "kiro-cli",
+    "acp",
+    "--trust-tools",
+    "@flowly/flowly_add_artifact,@flowly/flowly_get_task,@flowly/flowly_propose_idea,@flowly/flowly_read_external,@flowly/flowly_read_ticket,@flowly/flowly_recall,@flowly/flowly_remember,@flowly/flowly_remove_artifact,@flowly/flowly_remove_idea,@flowly/flowly_report_progress,@flowly/flowly_search,@flowly/flowly_set_tags,@flowly/flowly_set_type,@flowly/flowly_suggest_next_moves,@flowly/flowly_update_idea,@flowly/flowly_update_status,@flowly/flowly_update_workpad"
+  ],
+  "new_command": [
+    "kiro-cli",
+    "acp",
+    "--agent-engine",
+    "v3"
+  ],
+  "options_preserved": {
+    "auto_accept": true
+  },
+  "other_providers": {
+    "pi": null,
+    "copilot": null,
+    "codex": null,
+    "codex-b": null,
+    "claude": null,
+    "opencode": null,
+    "cursor": [
+      "/Users/[redacted]/.local/share/cursor-agent/versions/2026.12.02-8b70b6c/cursor-agent",
+      "acp"
+    ],
+    "muse": null,
+    "antigravity": null,
+    "grok": [
+      "grok",
+      "agent",
+      "stdio"
+    ]
+  }
+}

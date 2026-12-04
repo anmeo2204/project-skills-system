@@ -1,0 +1,38 @@
+{
+  "Id": "[redacted-uuid]",
+  "Name": "PSS G21.2 rollback catalog verify",
+  "Provider": "kiro",
+  "Model": "auto",
+  "Thinking": "auto",
+  "Status": "idle",
+  "Archived": false,
+  "ArchivedAt": null,
+  "Mode": "kiro_default",
+  "Cwd": "/Volumes/Work/alvenix/projects/golang-core",
+  "CreatedAt": "2026-12-04T07:52:52.385Z",
+  "UpdatedAt": "2026-12-04T07:52:55.472Z",
+  "LastUsage": null,
+  "Capabilities": {
+    "Streaming": true,
+    "Persistence": true,
+    "DynamicModes": true,
+    "McpServers": true
+  },
+  "AvailableModes": [
+    {
+      "id": "kiro_default",
+      "label": "kiro_default"
+    },
+    {
+      "id": "kiro_planner",
+      "label": "kiro_planner"
+    },
+    {
+      "id": "kiro_guide",
+      "label": "kiro_guide"
+    }
+  ],
+  "PendingPermissions": [],
+  "Worktree": null,
+  "ParentAgentId": "[redacted-uuid]"
+}

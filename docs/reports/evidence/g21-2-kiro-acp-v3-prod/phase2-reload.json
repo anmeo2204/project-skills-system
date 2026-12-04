@@ -1,0 +1,12 @@
+{
+  "restartCommand": "paseo daemon restart --home \"/Users/[redacted]/.paseo\"",
+  "appliedPaths": [
+    "agents.providers"
+  ],
+  "restartRequiredPaths": [
+    "plugins.flowly.enabled",
+    "plugins.flowly.path",
+    "plugins.flowly.source"
+  ],
+  "overrideControlledPaths": []
+}
