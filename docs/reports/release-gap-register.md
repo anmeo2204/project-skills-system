@@ -1,6 +1,6 @@
 # Release Gap Register
 
-Cập nhật sau [G21 Kiro ACP Engine Verification](kiro-acp-engine-verification.md) · [Investigation](kiro-runtime-discovery-investigation.md) · [UAT-01 Closure](UAT-01-closure.md)
+Cập nhật sau [G21.1 Preflight](g21-kiro-acp-v3-remediation-preflight.md) · [G21 Verification](kiro-acp-engine-verification.md) · [UAT-01 Closure](UAT-01-closure.md)
 
 ## Thang phân loại
 
@@ -31,7 +31,10 @@ Cập nhật sau [G21 Kiro ACP Engine Verification](kiro-acp-engine-verification
 | G17–G18 | Lịch sử matrix; stack markers | ACCEPTED LIMITATION | — |
 | G19 | v1.0.0 chưa duyệt | RELEASE BLOCKER (governance) | AWAITING FINAL ACCEPTANCE |
 | G20 | Regression | RESOLVED | 8/8 PASS |
-| G21 | Paseo / Kiro ACP Discovery trên `.agents` | **CONFIRMED gap on default ACP** · **PASS on ACP v3 catalog** | A chat v3 PASS; B `acp` default FAIL (2×`.kiro`); C `acp --agent-engine=v3` PASS; `--trust-tools` incompatible with ACP v3 — [verification](kiro-acp-engine-verification.md) |
+| G21 | Paseo / Kiro ACP Discovery trên `.agents` | **CONFIRMED gap on default ACP** · **PASS on ACP v3 catalog+load** | G21 + G21.1: V3 load PASS; production vẫn `--trust-tools` ⇒ V2 |
+| G21.1 | Paseo migrate Kiro ACP → V3 + Flowly | **CONDITIONAL GO** (chưa áp dụng) | Diff: gỡ `--trust-tools`, thêm `--agent-engine v3`; Flowly E2E outstanding — [preflight](g21-kiro-acp-v3-remediation-preflight.md) |
+| G22 | Stale historical UAT wording vs current G05/G21 | ACCEPTED LIMITATION (docs hygiene) | Không reopen milestone đã GO; trỏ báo cáo mới |
+| G23 | Evidence path/PII residual in streams | ACCEPTED LIMITATION (pilot) | Email/token redacted; home paths may remain |
 
 ## Cổng
 
