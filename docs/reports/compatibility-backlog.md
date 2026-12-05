@@ -1,6 +1,6 @@
 # Compatibility Backlog
 
-Cập nhật sau UAT-01 Closure · [UAT-01 Closure](UAT-01-closure.md)
+Cập nhật sau UAT-01 Closure và R2.3 / `v1.0.1` · [UAT-01 Closure](UAT-01-closure.md) · [R2.3](R2.3-paseo-native-runtime-acceptance.md)
 
 ## Required Verification Before Release
 
@@ -9,6 +9,8 @@ Cập nhật sau UAT-01 Closure · [UAT-01 Closure](UAT-01-closure.md)
 | Cursor Global Management Skill (G05) | **PASS / RESOLVED** | ALT-3 controlled `~/.cursor/skills` + cleanup |
 | Cursor Native Skill Discovery (G06) | **PASS / RESOLVED** | Catalog session; tách G10 |
 | Cursor Loading qua ACP | PASS | M6 |
+| Codex / Cursor Management Skill runtime (R2.2) | **PASS** | Ứng viên `7363e23` |
+| Kiro / Antigravity qua Paseo 0.18.1 (R2.3) | **PASS chức năng** | Path/tool loading; không full native catalog qua Paseo |
 
 ## Deferred Compatibility Improvements
 
@@ -17,9 +19,12 @@ Cập nhật sau UAT-01 Closure · [UAT-01 Closure](UAT-01-closure.md)
 | Cursor Desktop / interactive Picker (G10) | Deferred | CLI/ACP |
 | Antigravity interactive Picker | Deferred | Slash/catalog |
 | Kiro nested CWD | Deferred | Git root + AGENTS service |
+| Kiro `.agents` native catalog qua Paseo production (L1) | Accepted limitation | Explicit path/tool load; native CLI/ACP V3 ngoài Paseo |
+| Antigravity independent catalog protocol capture | Qualified / limited | Functional load evidence; permit + cleanup brain khi thử qua Paseo |
 
 ## Nguyên tắc
 
 1. Required G05/G06 đã RESOLVED tại UAT-01.  
 2. Deferred items không tự miễn nếu Final Acceptance yêu cầu chúng.  
 3. Ghi agent, phiên bản, môi trường và cách kiểm tra.
+4. `v1.0.1` **không** tuyên bố full native discovery trên mọi provider.

@@ -11,6 +11,7 @@ PSS đã đóng roadmap phát triển tại A5. `MAINTENANCE_MODE` dừng các l
 
 - Cập nhật nguồn canonical khi quy trình review, cài đặt, license hoặc discovery đã xác minh thay đổi và ảnh hưởng hướng dẫn thực tế. Kiểm tra diff và thử trên fixture trước.
 - Việc phân phối global cần phê duyệt riêng. Ghim nguồn đã duyệt, sao lưu ngoài đường dẫn discovery, so hash và tệp ngoài phạm vi, rồi xác minh native discovery trong phiên mới trên từng provider bị ảnh hưởng. Khôi phục từ backup nếu kiểm tra nội dung hoặc phạm vi thất bại. [Kế hoạch A4](reports/A4-global-management-skill-update-plan.md)
+- Từ `v1.0.0` → `v1.0.1`, gói Skill tăng từ **2** lên **3** tệp (`references/capability-assessment.md` mới). Công cụ cập nhật Global (ví dụ Paseo PSS Manager) phải ghim đủ inventory và hash mới; không đồng bộ chỉ hai tệp cũ. [Handoff v1.0.1](reports/R-release-v1.0.1-closure.md#5-handoff-paseo-pss-manager) · [Release notes](release-notes-v1.0.1.md)
 
 ## Đánh giá Skill mới
 
@@ -24,4 +25,4 @@ PSS đã đóng roadmap phát triển tại A5. `MAINTENANCE_MODE` dừng các l
 ## Versioning và phát hành
 
 - Dùng `MAJOR.MINOR.PATCH`: PATCH cho bản sửa tương thích, MINOR cho thay đổi tương thích mở rộng khả năng, và MAJOR cho thay đổi phá vỡ tương thích. Thay đổi tài liệu được kiểm tra và bàn giao theo phạm vi duyệt, có thể gom vào bản phát hành sau.
-- Trước release, chốt SHA trên remote, soát release notes và license, chạy regression, kiểm liên kết và quét dữ liệu nhạy cảm. Chỉ tạo annotated tag mới và publish khi có Release Authorization riêng. Sau đó đối chiếu peeled SHA, release, source archive và smoke test từ archive. Giữ nguyên mọi tag đã phát hành. [Quy trình phát hành A3](reports/A2-final-acceptance-release-candidate-readiness.md#kế-hoạch-a3)
+- Trước release, chốt SHA trên remote, soát release notes và license, chạy regression, kiểm liên kết và quét dữ liệu nhạy cảm. Chỉ tạo annotated tag mới và publish khi có Release Authorization riêng. Sau đó đối chiếu peeled SHA, release, source archive và smoke test từ archive. Giữ nguyên mọi tag đã phát hành. [Quy trình phát hành A3](reports/A2-final-acceptance-release-candidate-readiness.md#kế-hoạch-a3) · [Closure v1.0.1](reports/R-release-v1.0.1-closure.md)

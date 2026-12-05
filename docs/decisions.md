@@ -20,6 +20,7 @@
 | PSS-20 | Đang áp dụng | Release Authorization cho `v1.0.0` được cấp. Phát hành tại `b5b0c70`. Chuẩn bị A4, chưa đổi global. |
 | PSS-21 | Đã kết thúc (PASS) | Global Management Skill được cập nhật lên `v1.0.0`, bốn provider PASS. |
 | PSS-22 | Đang áp dụng | A5 Final Project Closure. Roadmap đóng, chuyển sang MAINTENANCE_MODE. |
+| PSS-23 | Đang áp dụng | Release Authorization `v1.0.1`. Chấp nhận R2.3 CONDITIONAL GO tại ứng viên Skill `7363e23`. |
 
 Đối với quyết định kiến trúc phát sinh, ghi ngày, trạng thái, phương án được xem xét, lý do, hệ quả và đường dẫn bằng chứng. Nếu thay thế quyết định cũ, liên kết mục kế nhiệm và giữ lịch sử.
 
@@ -147,3 +148,10 @@
 - **Nguồn phê duyệt** — 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp người dùng “PSS — A5 Final Project Closure”. Người dùng chấp nhận A3 và A4 tại `4e3ae062d491e6226a715db07e9eade3c3dc3a17`, duyệt tài liệu A5 và cấp quyền commit/push thường lên `main`.
 - **Kết thúc phát triển** — M0–M6, các UAT áp dụng và A1–A5 đóng. [STATE](STATE.md) chuyển sang `MAINTENANCE_MODE`, kết thúc các lượt phát triển tự động. Các lượt bảo trì cần phạm vi rõ ràng do người dùng duyệt. [Maintenance Policy](maintenance.md)
 - **Kế thừa nghiệm thu** — Giữ L1–L9, G21 CLOSED, G23-HIST RESOLVED trong reachable Git history, và G23-CRED/G23-GHCACHE OPEN / DEFERRED SECURITY RISKS theo PSS-19. Giữ tag và release `v1.0.0`, bản global theo A4 và backup A4. [Final Closure Report](reports/A5-final-closure.md)
+
+## PSS-23 — Release Authorization v1.0.1
+
+- **Nguồn phê duyệt** — 2026-12-05 (Asia/Ho_Chi_Minh), thông điệp người dùng “PSS Core — v1.0.1 Release Authorization and Closure”. Chấp nhận R2.3 **CONDITIONAL GO** và giới hạn provider đã ghi. Ứng viên nội dung Skill: `7363e23104e549bf974fea9cd5e779a92682761a`. Commit nghiệm thu runtime cuối: `f480cefe077779b837996d4a14c667e7343af305`.
+- **Quyền cấp** — Cập nhật tài liệu phát hành, commit/push thường lên `main`, tạo annotated tag và publish GitHub Release `v1.0.1`. Không force-push. Không đổi kiến trúc, không sửa thêm Management Skill, không cập nhật Global production Skill, không đổi Paseo PSS Manager, không đổi project thật hay cấu hình provider.
+- **Phạm vi nội dung** — Ba tệp Skill tại ứng viên phải khớp bản phát hành. Tài liệu mô tả Comprehensive Capability Assessment, gap-driven recommendations, executable vs procedural guidance, canonical source protection, explicit approval gate, progressive loading, runtime Codex/Cursor/Kiro/Antigravity và giới hạn native discovery còn lại.
+- **Kết quả** — Xem [Release notes v1.0.1](release-notes-v1.0.1.md) và [Closure](reports/R-release-v1.0.1-closure.md).
