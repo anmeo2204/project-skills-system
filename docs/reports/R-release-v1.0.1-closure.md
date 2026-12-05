@@ -26,12 +26,14 @@
 | Hạng mục | Giá trị |
 | --- | --- |
 | Phiên bản | `v1.0.1` |
-| Commit bất biến (peeled tag) | _RELEASE_COMMIT_ |
-| Đối tượng annotated tag | _TAG_OBJECT_ |
+| Commit bất biến (peeled tag) | `04f252cb1ec5cb608ed97727de6ff2779c63c168` |
+| Đối tượng annotated tag | `8253430637c693ee494c7eafcfcc023e9dde64ab` |
 | GitHub Release | https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.1 |
 | Source archive | `https://github.com/anmeo2204/project-skills-system/archive/refs/tags/v1.0.1.tar.gz` |
-| SHA-256 archive | _ARCHIVE_SHA256_ |
-| Skill trong archive khớp ứng viên `7363e23` | **PASS** (xác minh sau publish) |
+| SHA-256 archive | `dede719a5670435af1be0c85a076e86460ff83e842709a045b76f3ae13014a71` |
+| Skill trong archive khớp ứng viên `7363e23` | **PASS** (3/3 tệp) |
+| Hồi quy từ archive | **10/10 PASS** |
+| Global production Skill | **Không đổi** (vẫn hash `v1.0.0`) |
 
 ---
 
@@ -78,8 +80,8 @@ Ba tệp (không thay đổi so với ứng viên `7363e23`):
 | Immutable commit SHA (ứng viên Skill) | `7363e23104e549bf974fea9cd5e779a92682761a` |
 | Runtime acceptance commit | `f480cefe077779b837996d4a14c667e7343af305` |
 | Tag | `v1.0.1` |
-| Tag object SHA | _TAG_OBJECT_ |
-| Peeled commit SHA (tag^{}) | _RELEASE_COMMIT_ |
+| Tag object SHA | `8253430637c693ee494c7eafcfcc023e9dde64ab` |
+| Peeled commit SHA (tag^{}) | `04f252cb1ec5cb608ed97727de6ff2779c63c168` |
 | Repo | `https://github.com/anmeo2204/project-skills-system.git` |
 | Tag URL | `https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.1` |
 | Archive URL | `https://github.com/anmeo2204/project-skills-system/archive/refs/tags/v1.0.1.tar.gz` |
