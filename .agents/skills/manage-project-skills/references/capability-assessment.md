@@ -26,9 +26,12 @@ Bổ sung năng lực đặc thù khi có bằng chứng. Khung này đánh giá
 
 Với khoảng trống có tác động thực tế, so sánh tái sử dụng tài nguyên hiện có, cải tiến skill, cài skill ngoài, đề xuất skill nội bộ ngắn gọn và hoãn. Chọn theo mức phù hợp với workflow, stack và agent, chi phí duy trì, phần trùng lặp, quyền và rủi ro bảo mật, provenance và license khi áp dụng. Ưu tiên hành động ít thay đổi nhất đáp ứng nhu cầu. Với skill nội bộ, nêu nhiệm vụ lặp lại, tài nguyên sẵn có nên tham chiếu và đích canonical dự kiến. Nếu đã đủ bằng chứng chọn hành động, kết thúc đánh giá mà không tra catalog.
 
+- **Thiếu khả năng thực thi** — Xếp **Thiếu** ở năng lực **Kiểm chứng thay đổi và hồi quy** khi chưa có phép kiểm chạy được cho hành vi cần xác nhận. Build, lint, kiểm tay chỉ quan sát ứng dụng phản hồi, và kiểm tra migration độc lập vẫn có giá trị trong phạm vi riêng. Chỉ xếp **Một phần** cho năng lực này khi đã có một phần phép kiểm hành vi thực thi được. Ghi rõ test, fixture hoặc công cụ còn thiếu, ưu tiên xây phép kiểm có kết quả mong đợi và hoãn đề xuất Skill cho đến khi workflow có thể thực hiện.
+- **Thiếu hướng dẫn** — Nếu đã có các thành phần thực thi cần thiết mà người thực hiện còn thiếu cách chọn, kết hợp hoặc diễn giải chúng, bổ sung hướng dẫn tại nguồn phù hợp. Cân nhắc Skill khi agent cần lặp lại trình tự có ý nghĩa qua nhiều tác vụ.
+
 ## Bàn giao
 
 - Ghi phạm vi và bằng chứng theo từng năng lực, mức bao phủ, tài nguyên nên giữ cùng lý do, và các giả thuyết hoặc giới hạn chưa kiểm chứng.
 - Ghi khoảng trống có ý nghĩa, hành động đề xuất và lý do chọn. Nếu không đề xuất thêm skill, chỉ rõ cách tài nguyên hiện có đáp ứng nhu cầu hoặc vì sao nên hoãn.
 - Gộp trùng theo canonical đã xác minh. Báo tài nguyên legacy đã thấy với trạng thái chưa xác minh nếu thiếu bằng chứng về liên kết hoặc vai trò runtime. Một Global Skill chỉ được tính theo phạm vi khả dụng đã kiểm tra. Với kết luận về tích hợp native, ghi agent, phiên bản, môi trường và phương pháp kiểm tra.
-- Với thay đổi đề xuất, ghi phạm vi, đích dự kiến và cách xác minh để người dùng duyệt riêng. Bằng chứng đọc tĩnh chỉ xác nhận điều quan sát được trong nguồn.
+- Với thay đổi đề xuất, ghi phạm vi, đích dự kiến và cách xác minh. Kết thúc bằng câu hỏi phê duyệt nêu từng thao tác và đích. Việc chỉ báo lại rằng workspace ở chế độ đọc không thay thế câu hỏi phê duyệt. Bằng chứng đọc tĩnh chỉ xác nhận điều quan sát được trong nguồn.
