@@ -14,6 +14,8 @@ Root là thư mục project được chỉ định rõ. Cấu trúc tối thiể
 
 Giữ một bản nội dung chuẩn. Đối với tài nguyên do project soạn, ghi sở hữu và đường dẫn canonical. Đối với tài nguyên nhập, ghi thêm locator nguồn, đường dẫn trong nguồn, revision hoặc bản phát hành, hash của nội dung được review và công cụ/phiên bản áp dụng. Ghi đích ánh xạ nếu có, cùng tham chiếu đến quyền, phạm vi, trạng thái trước/sau và snapshot tương ứng. Dùng hồ sơ review văn bản trong project và tham chiếu dữ liệu upstream phù hợp. M3 sẽ xác minh thao tác lifecycle và phục hồi. [Kiến trúc](architecture.md) · [Policy](security-model.md) · [Đặc tả](reports/M0.3-M0.4-specifications.md)
 
+Đặt Project Skills tại `.agents/skills/`. Bản sao, symlink hoặc ánh xạ theo provider chỉ được tạo khi có bằng chứng runtime về sự cần thiết và phê duyệt tường minh cho đích cụ thể. Ghi nhận và bảo toàn tài nguyên provider đã tồn tại trong lượt đánh giá. Mẫu thư mục legacy chỉ là dữ liệu kiểm kê.
+
 ## Inspect và Initialize
 
 Chạy bằng Python 3.9+ từ repository PSS. Cung cấp đường dẫn trực tiếp đến project root đã tồn tại và thuộc phạm vi được phép.

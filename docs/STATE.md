@@ -3,15 +3,15 @@
 | Trường | Giá trị |
 | --- | --- |
 | Current milestone | M0–M6 và A1–A5 đã đóng |
-| Current task | A5 — Final Project Closure **COMPLETED** |
+| Current task | R1 — Management Skill Improvement **COMPLETED** |
 | Development mode | Maintenance Mode theo [PSS-22](decisions.md#pss-22--a5-final-project-closure) |
-| Approved scope | A5 hoàn tất. Mỗi lượt bảo trì cần phạm vi do người dùng duyệt. [Maintenance Policy](maintenance.md) |
+| Approved scope | R1.1–R1.7 cho nguồn Management Skill trong PSS, tài liệu và regression, từ baseline `v1.0.0` hướng tới `v1.0.1`. [Maintenance Policy](maintenance.md) |
 | Gates | Technical Acceptance **CONDITIONAL GO** (L1–L9 **ACCEPTED**) · G23-HIST reachable history **RESOLVED** · Release Candidate **ACCEPTED** (PSS-19) · G23-CRED, G23-GHCACHE **OPEN / DEFERRED SECURITY RISKS** (không chặn phát hành) · A2 Final Acceptance **APPROVED WITH CONDITIONS** · Release Authorization **GRANTED** (PSS-20) · `v1.0.0` **PUBLISHED**. [Release gates](reports/FINAL-acceptance.md#release-gates) |
-| Status | MAINTENANCE_MODE |
-| Next action | Chờ yêu cầu bảo trì có phạm vi đã duyệt. |
-| Stop boundary | Sau khi bàn giao A5, dừng mọi lượt phát triển tự động. |
-| Git Authorization | PSS-22 cấp commit và push thường cho tài liệu A5. Tag và release tương lai cần quyền riêng. |
-| Last updated | 2026-12-04 (Asia/Ho_Chi_Minh) |
+| Status | MAINTENANCE_MODE · R1 AWAITING_APPROVAL |
+| Next action | Người dùng review R1 và quyết định có mở R2 hay không. [Báo cáo R1](reports/R1-management-skill-improvement.md) |
+| Stop boundary | Dừng sau R1 để người dùng review. |
+| Git Authorization | Yêu cầu R1 cấp quyền commit và push thường các thay đổi R1 lên `main`. Tag và release cần quyền riêng. |
+| Last updated | 2026-12-05 (Asia/Ho_Chi_Minh) |
 
 ## Completed tasks
 
@@ -29,6 +29,7 @@
 - A3: **COMPLETED**. Release [`v1.0.0`](https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.0) tại `b5b0c70`, tag/peeled SHA, release, archive, URL gắn tag và smoke test đều PASS. [PSS-20](decisions.md#pss-20--release-authorization-v100-và-chuyển-sang-a4) · [Kết quả phát hành](reports/FINAL-acceptance.md#kết-quả-phát-hành)
 - A4: **COMPLETED**. Global `manage-project-skills` cập nhật lên `v1.0.0` (2 tệp), Codex/Cursor/Kiro native/Antigravity đều PASS, skill khác không đổi, rollback không dùng. [PSS-21](decisions.md#pss-21--a4-global-management-skill-update) · [Báo cáo A4](reports/A4-global-management-skill-update.md)
 - A5: **COMPLETED**. Quick Start, Maintenance Policy và báo cáo đóng dự án đã bàn giao. [Final Closure Report](reports/A5-final-closure.md)
+- R1: **COMPLETED**. Cập nhật Management Skill và hợp đồng, 10/10 bài tự động và 8/8 kịch bản mô phỏng đạt. **CONDITIONAL GO** cho bàn giao, chờ review và quyền riêng cho R2. [Báo cáo R1](reports/R1-management-skill-improvement.md)
 
 ## Pending tasks
 
@@ -50,6 +51,7 @@
 - [A4 Update Plan](reports/A4-global-management-skill-update-plan.md)
 - [A4 Result](reports/A4-global-management-skill-update.md)
 - [Final Closure Report](reports/A5-final-closure.md)
+- [R1 Management Skill Improvement](reports/R1-management-skill-improvement.md)
 - [A2 Release Candidate Readiness](reports/A2-final-acceptance-release-candidate-readiness.md)
 - [G21 Closure](reports/g21-closure.md)
 - [Antigravity Real Task](reports/antigravity-real-task-verification.md) (**Qualified PASS**)

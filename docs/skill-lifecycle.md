@@ -2,6 +2,8 @@
 
 Dùng quy trình này cho thao tác đã được duyệt ở scope project. Dùng Skills CLI v1.10.0 tại revision `45961128e9e3ef2e3e7d4214bef9d4a1a3949bd6` để tái lập kết quả. Trước khi dùng bản khác, đối chiếu lại đích, lock và hành vi ghi. [Mô hình bảo mật](security-model.md) · [Kiểm chứng M3](reports/M3-lifecycle-verification.md)
 
+Mọi đích riêng theo provider cần bằng chứng runtime về sự cần thiết và phê duyệt tường minh, kể cả đích CLI có thể tự tạo. Giữ một nguồn canonical tại `.agents/skills/` và kiểm tra các đích thực tế trong fixture trước khi áp dụng. [Workspace Contract](workspace.md)
+
 ## Trước khi thay đổi
 
 1. Xác nhận project root, branch, quyền ghi độc quyền, đường dẫn canonical dưới `.agents/skills/` và từng đích ánh xạ. Chạy `skills list --json` và đối chiếu với tệp trên đĩa, bao gồm nội dung untracked, các consumer dùng chung và liên kết. Kiểm tra cả thành phần cha của đường dẫn. Dừng khi đường dẫn ra ngoài scope hoặc quyền sở hữu và consumer chưa rõ.

@@ -54,9 +54,9 @@ Chi tiết định dạng: [Rules & Knowledge](rules-knowledge.md).
 
 ## Skills
 
-- Dùng [Management Skill](../.agents/skills/manage-project-skills/SKILL.md) để kiểm kê và đề xuất skill theo khoảng trống thực tế. Có thể dùng bản global đã xác minh hoặc cài bản cấp project theo [Provider setup](provider-setup.md#bước-chung-cho-mọi-provider).
+- Dùng [Management Skill](../.agents/skills/manage-project-skills/SKILL.md) để đánh giá năng lực của project trong một lượt. Bản trong repository xem xét Global Skills, Project Skills, Rules, Knowledge và công cụ hiện có, rồi báo mức bao phủ, khoảng trống và lý do giữ hoặc bổ sung tài nguyên. Phê duyệt đề xuất cụ thể trước khi áp dụng. Xem cách dùng bản global đã xác minh hoặc bản cấp project trong [Provider setup](provider-setup.md#bước-chung-cho-mọi-provider).
 - Từ Git root của project, kiểm kê bằng `npx skills@1.10.0 list --json`. Để cài, chọn nguồn đã review và revision đã ghim, rồi chạy lệnh cài theo [Skill Lifecycle](skill-lifecycle.md#thao-tác) sau khi được duyệt. Cập nhật, gỡ và phục hồi theo cùng quy trình. Sau mỗi thay đổi, đối chiếu nội dung canonical, ánh xạ và lockfile nếu có.
-- Giữ một nguồn nội dung dưới `.agents/skills/`. Không nhân bản skill chỉ để đạt tương thích agent.
+- Giữ một nguồn nội dung dưới `.agents/skills/`. Đích riêng theo provider cần bằng chứng runtime về sự cần thiết và phê duyệt tường minh. [Workspace Contract](workspace.md)
 - Nếu skill cài từ ngoài có tệp license ở root repo upstream mà Skills CLI không tự sao chép, lưu nguyên văn tại `.agents/licenses/<skill-name>.LICENSE` (tùy chọn, tạo khi cần) và đính kèm tệp này khi phân phối skill độc lập. Xem [Skill Lifecycle](skill-lifecycle.md).
 
 ## Làm việc với agent

@@ -14,7 +14,7 @@ PSS đã đóng roadmap phát triển tại A5. `MAINTENANCE_MODE` dừng các l
 
 ## Đánh giá Skill mới
 
-Kiểm kê skill hiện có, xác định khoảng trống và dùng Management Skill tra ứng viên. Review tĩnh nguồn, publisher, revision, license, scripts, quyền và side effects. Thử bản nguồn đã ghim trong fixture cô lập, ghi diff và cách phục hồi rồi trình duyệt trước khi cài, cập nhật hoặc gỡ trong project. [Quy trình review](../.agents/skills/manage-project-skills/references/discovery-review.md) · [Skill Lifecycle](skill-lifecycle.md)
+Đánh giá năng lực theo workflow của project và xác định khoảng trống có bằng chứng. Khi ứng viên ngoài đáng xem xét, dùng Management Skill để tra và review tĩnh nguồn, publisher, revision, license, scripts, quyền và side effects. Thử bản nguồn đã ghim trong fixture cô lập, ghi diff và cách phục hồi rồi trình duyệt trước khi cài, cập nhật hoặc gỡ trong project. [Khung đánh giá](../.agents/skills/manage-project-skills/references/capability-assessment.md) · [Quy trình review](../.agents/skills/manage-project-skills/references/discovery-review.md) · [Skill Lifecycle](skill-lifecycle.md)
 
 ## Regression và security findings
 

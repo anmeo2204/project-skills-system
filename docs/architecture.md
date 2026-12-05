@@ -29,8 +29,8 @@ Bằng chứng của một chiều chỉ xác nhận chiều đó. M0.5 ghi từ
 Các lựa chọn nghiên cứu ở M0 đã được phê duyệt có điều kiện và giữ nguyên trong các milestone sau:
 
 - **Nguồn chuẩn** — Nội dung gốc tại `.agents/`. Root `AGENTS.md` là điểm vào ngắn; đọc Rules/Knowledge/Skills theo nhu cầu.
-- **Tích hợp agent** — Ưu tiên discovery native đã xác minh. Tham chiếu tường minh qua `AGENTS.md` khi native chưa đủ. Ánh xạ (symlink/bản sao) chỉ khi đã đo và vẫn giữ một nơi chỉnh sửa.
-- **Management Skill** — Luồng phân tích → kiểm kê → khoảng trống → Find Skills → đánh giá tĩnh → đề xuất. Lifecycle sau phê duyệt dùng Skills CLI theo [skill-lifecycle.md](skill-lifecycle.md).
+- **Tích hợp agent** — Ưu tiên discovery native đã xác minh. Tham chiếu tường minh qua `AGENTS.md` khi native chưa đủ. Ánh xạ (symlink/bản sao) cần xác minh sự cần thiết trong runtime, phê duyệt tường minh và một nơi chỉnh sửa.
+- **Management Skill** — Đánh giá năng lực theo workflow dựa trên Skills, Rules, Knowledge và công cụ hiện có. Đề xuất hành động cho khoảng trống đã xác minh. Dùng Find Skills và review tĩnh khi cần xét ứng viên ngoài. Áp dụng thay đổi sau phê duyệt theo [Skill Lifecycle](skill-lifecycle.md). [Khung đánh giá](../.agents/skills/manage-project-skills/references/capability-assessment.md)
 - **Dữ liệu theo dõi** — Sở hữu, canonical path, locator/revision/hash cho tài nguyên nhập, phê duyệt và snapshot phục hồi.
 
 Chi tiết hợp đồng workspace và khởi tạo thuộc M1. Evidence runtime theo agent thuộc M4–M6 và UAT.

@@ -83,6 +83,13 @@ class SkillLifecycleSmokeTest(unittest.TestCase):
         self.assertEqual(add.returncode, 0, add.stdout + add.stderr)
         installed = self.root / ".agents/skills/manage-project-skills/SKILL.md"
         self.assertTrue(installed.is_file())
+        for reference in ("capability-assessment.md", "discovery-review.md"):
+            with self.subTest(reference=reference):
+                relative = Path("references") / reference
+                self.assertEqual(
+                    (installed.parent / relative).read_bytes(),
+                    (SOURCE_SKILL / relative).read_bytes(),
+                )
         # Skills under isolated HOME should not appear as production user skills
         self.assertFalse((Path.home() / ".cursor/skills/manage-project-skills").exists())
         remove = self.run_skills("remove", "manage-project-skills", "--yes")

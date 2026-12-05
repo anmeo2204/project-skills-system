@@ -1,11 +1,11 @@
 # Hướng dẫn cài đặt và sử dụng theo Provider
 
-PSS giữ một nguồn tại `.agents/` và `AGENTS.md`. Không nhân bản Skill chỉ để tương thích. Chi tiết chung: [User Guide](user-guide.md). Trạng thái tương thích: [Compatibility Backlog](reports/compatibility-backlog.md).
+PSS giữ một nguồn tại `.agents/` và `AGENTS.md`. Đích Skill riêng theo provider cần bằng chứng runtime về sự cần thiết và phê duyệt tường minh. Chi tiết chung trong [User Guide](user-guide.md) và [Compatibility Backlog](reports/compatibility-backlog.md).
 
 ## Bước chung cho mọi Provider
 
 1. `python3 tools/workspace.py initialize /path/to/project`
-2. (Tuỳ chọn) cài Management Skill project-scope:
+2. (Tuỳ chọn) cài Management Skill project-scope sau khi đã review nguồn và duyệt các đích ghi theo [Skill Lifecycle](skill-lifecycle.md):
    `npx skills@1.10.0 add <reviewed-source> --skill manage-project-skills --agent <provider> --yes`
 3. Mở agent tại **Git root** của project.
 4. Đọc `AGENTS.md`, rồi Skills/Rules/Knowledge theo nhu cầu.
