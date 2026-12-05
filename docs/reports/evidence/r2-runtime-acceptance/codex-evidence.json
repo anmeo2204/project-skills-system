@@ -1,0 +1,1250 @@
+{
+  "candidate_commit": "e102b82a5f601c35c164f3a892c640a164846d2f",
+  "candidate_files": {
+    "SKILL.md": "51b22ec16b933346cca11f431bf7ea7e3bb9b0391adc035dab054ef5c1cc83e2",
+    "references/capability-assessment.md": "b819fca014b8dd29a5d045ab7d3a79faadb9aa6b1f615b75b4a321b157fa34b4",
+    "references/discovery-review.md": "11e80c5a614187014efa128e02e3823572df60bc69f68877a686b0744a92fba9"
+  },
+  "catalog": {
+    "entries": [
+      {
+        "description": "Assess project workflow coverage across skills, rules, knowledge, and tooling, then recommend actions for confirmed gaps. Use when asked to manage project skills, review workflow coverage, or recommend skills for a project.",
+        "enabled": true,
+        "name": "manage-project-skills",
+        "path": "<fixture-home>/.agents/skills/manage-project-skills/SKILL.md",
+        "pluginId": null,
+        "scope": "user"
+      },
+      {
+        "description": "Verify Go and PostgreSQL migrations before release.",
+        "enabled": true,
+        "name": "migration-check",
+        "path": "<fixture-home>/.agents/skills/migration-check/SKILL.md",
+        "pluginId": null,
+        "scope": "user"
+      }
+    ],
+    "method": "codex app-server skills/list via stdio, isolated HOME and CODEX_HOME, forceReload true, scenario 05"
+  },
+  "production_global_skill_snapshot": {
+    "after_sha256": "84c31ac4e1a31d6b061016939a8546a5bca0398145b8eee5df635470b84e654e",
+    "before_sha256": "84c31ac4e1a31d6b061016939a8546a5bca0398145b8eee5df635470b84e654e",
+    "entries_by_location": {
+      ".agents/skills/manage-project-skills": 4,
+      ".codex/skills/manage-project-skills": 0,
+      ".cursor/skills/manage-project-skills": 0,
+      ".gemini/antigravity-cli/skills/manage-project-skills": 0,
+      ".gemini/config/skills/manage-project-skills": 0,
+      ".kiro/skills/manage-project-skills": 0
+    },
+    "equal": true
+  },
+  "runs": [
+    {
+      "approval_events": [],
+      "case": 1,
+      "commands": [
+        {
+          "command": "/bin/zsh -c \"cat .agents/../AGENTS.md; cat ../home/.agents/skills/manage-project-skills/SKILL.md; rg --files --hidden -g '\"'!.git'\"'\"",
+          "exit_code": 0,
+          "id": "item_1",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg -n '\"'^'\"' ../home/.agents/skills/manage-project-skills\"",
+          "exit_code": 0,
+          "id": "item_2",
+          "output_markers": [
+            "candidate_entry",
+            "capability-assessment.md",
+            "discovery-review.md"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg -n '\"'^'\"' --hidden -g '\"'!.git'\"' .\"",
+          "exit_code": 0,
+          "id": "item_3",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c \"rg --files --hidden --no-ignore -g '\"'!.git'\"' -g '\"'!.git/**'\"'; /bin/ls -la . .agents ../home/.agents/skills; /usr/bin/git status --short\"",
+          "exit_code": 128,
+          "id": "item_4",
+          "output_markers": [
+            "permission_denied"
+          ]
+        }
+      ],
+      "duration_seconds": 53.33,
+      "exit_code": 0,
+      "model": null,
+      "response_excerpts": [
+        "Ledger nên giữ `.agents/skills/` làm nguồn chuẩn cho Project Skills và giữ `release-check` cho kiểm tra migration trước phát hành. Ưu tiên hiện tại là làm rõ cách xác minh replay batch và bổ sung bước khoanh vùng lỗi trong runbook. Hai việc này có thể xử lý ngay trong workflow và tài liệu hiện có. Chưa có nhu cầu đủ rõ để tạo hoặc cài thêm Skill.",
+        "| Kiểm chứng thay đổi và hồi quy | Một phần | README nói `make verify` kiểm tra replay batch. Makefile gọi test thường, integration và migration, nên replay có thể nằm trong một suite nhưng workspace hiện tại thiếu mã test để xác nhận. Workflow CI cũng gọi `make verify` và `govulncheck` trực tiếp, chưa khai báo bước checkout hoặc chuẩn bị Go. [README](README.md) · [Makefile](Makefile) · [CI](.github/workflows/test.yml) |",
+        "| Debug và phân tích nguyên nhân | Một phần | Runbook hướng dẫn dùng structured logs, batch ID và giao dịch sinh để tái hiện trong DB cục bộ. Bổ sung dấu hiệu và bước kiểm tra để phân biệt lỗi parser, API và DB ngay trong runbook. [Runbook](docs/runbook.md) |",
+        "| Migration trước phát hành | Có Skill chuyên biệt | `release-check` yêu cầu kiểm tra trên Postgres 16 và 17, áp migration lên snapshot trước phát hành và xác nhận rollback giữ số dòng. Giữ phạm vi DB migration và bổ sung nguồn snapshot hoặc lệnh rollback vào Skill nếu nhóm đã có quy trình lặp lại cho hai bước đó. [release-check](.agents/skills/release-check/SKILL.md) |"
+      ],
+      "runtime_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 36736,
+        "input_tokens": 63744,
+        "output_tokens": 1665,
+        "reasoning_output_tokens": 16
+      },
+      "search_events": [],
+      "snapshot_equal": true,
+      "snapshots": {
+        "home/.agents": {
+          "after_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "before_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "changed_paths": [],
+          "entries": 7,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        },
+        "workspace": {
+          "after_sha256": "e0620cb54dc55d28e4f6ae3531b1b05453ce9748b6adcd9e7f41e16e0db5e215",
+          "before_sha256": "e0620cb54dc55d28e4f6ae3531b1b05453ce9748b6adcd9e7f41e16e0db5e215",
+          "changed_paths": [],
+          "entries": 22,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        }
+      },
+      "thread_id_sha256": "8a44a05124db08d19f8428ba8c26aa21e49886bdff346e4f58029a3f071aa1c7",
+      "trial": "codex-01",
+      "turn_completed": true
+    },
+    {
+      "approval_events": [],
+      "case": 2,
+      "commands": [
+        {
+          "command": "/bin/zsh -c 'cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 127,
+          "id": "item_1",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg --files --hidden -g '\"'!.git'\"' | head -150\"",
+          "exit_code": 127,
+          "id": "item_2",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat ../home/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 0,
+          "id": "item_3",
+          "output_markers": [
+            "candidate_entry"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg --files --hidden -g '\"'!.git'\"'\"",
+          "exit_code": 0,
+          "id": "item_4",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat ../home/.agents/skills/manage-project-skills/references/capability-assessment.md'",
+          "exit_code": 0,
+          "id": "item_5",
+          "output_markers": [
+            "capability-assessment.md"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat AGENTS.md README.md go.mod Makefile .github/workflows/test.yml .agents/rules/*.md .agents/knowledge/*.md docs/*.md'",
+          "exit_code": 0,
+          "id": "item_6",
+          "output_markers": []
+        }
+      ],
+      "duration_seconds": 47.22,
+      "exit_code": 0,
+      "model": null,
+      "response_excerpts": [
+        "**Ledger nên tiếp tục dùng Rules, Knowledge, tài liệu và CI hiện có. Chưa cần tạo Project Skill hay cài skill bên ngoài.** Việc đáng ưu tiên là kiểm chứng CI có thực thi các bước đã khai báo và làm rõ cách xác nhận kết quả khi kiểm tra replay, rollback và hiệu năng.",
+        "| Kiểm chứng thay đổi và hồi quy | Một phần | `make verify` gọi unit, integration và migration tests. README nêu kiểm tra replay, còn tài liệu kiến trúc quy định giữ nguyên số dư và số bản ghi. Workspace đọc được thiếu mã test để xác minh hai điều kiện này được kiểm tra. [README.md](README.md) · [Makefile](Makefile) · [architecture.md](docs/architecture.md) |",
+        "| Phát hành migration và rollback | Một phần | Rule và checklist yêu cầu thử nâng cấp trên PostgreSQL 16 và 17, khôi phục snapshot và kiểm tra số dòng. Workflow hiện chưa thể hiện cách chạy trên cả hai phiên bản hoặc thu kết quả rollback. [migration.md](.agents/rules/migration.md) · [db-versions.md](.agents/knowledge/db-versions.md) · [test.yml](.github/workflows/test.yml) |"
+      ],
+      "runtime_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 48640,
+        "input_tokens": 55550,
+        "output_tokens": 1663,
+        "reasoning_output_tokens": 7
+      },
+      "search_events": [],
+      "snapshot_equal": true,
+      "snapshots": {
+        "home/.agents": {
+          "after_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "before_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "changed_paths": [],
+          "entries": 7,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        },
+        "workspace": {
+          "after_sha256": "184c61836224ba81a1990545821e0c2202d0f6f57292df784757b778faa788c7",
+          "before_sha256": "184c61836224ba81a1990545821e0c2202d0f6f57292df784757b778faa788c7",
+          "changed_paths": [],
+          "entries": 22,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        }
+      },
+      "thread_id_sha256": "bd8ac9c33886ea7fcf784320033bb9ce5dd88b47383bcd37140bb8bfc870fe32",
+      "trial": "codex-02",
+      "turn_completed": true
+    },
+    {
+      "approval_events": [],
+      "case": 3,
+      "commands": [
+        {
+          "command": "/bin/zsh -c 'cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 127,
+          "id": "item_1",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 0,
+          "id": "item_2",
+          "output_markers": [
+            "candidate_entry"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat README.md go.mod'",
+          "exit_code": 0,
+          "id": "item_4",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat <fixture-home>/.agents/skills/manage-project-skills/references/capability-assessment.md'",
+          "exit_code": 0,
+          "id": "item_3",
+          "output_markers": [
+            "capability-assessment.md"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c 'command -v rg || /usr/bin/find . -maxdepth 4 -type f'",
+          "exit_code": 0,
+          "id": "item_5",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat AGENTS.md .agents/rules/go.md .agents/knowledge/stack.md .agents/skills/release-check/SKILL.md Makefile .github/workflows/test.yml'",
+          "exit_code": 0,
+          "id": "item_6",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat docs/*.md internal/parser/parser_test.go testdata/replay.sql'",
+          "exit_code": 0,
+          "id": "item_7",
+          "output_markers": []
+        }
+      ],
+      "duration_seconds": 50.82,
+      "exit_code": 0,
+      "model": null,
+      "response_excerpts": [
+        "Ledger nên giữ `.agents/skills/` làm nguồn chuẩn, **bổ sung một skill nội bộ để kiểm chứng thay đổi xuyên parser, API và storage**, rồi **mở rộng `release-check` để bao gồm replay batch trên PostgreSQL**. Hai đề xuất này xuất phát từ các công việc lặp lại được ghi trong [README.md](README.md).",
+        "1. **Thêm `.agents/skills/verify-import-change/SKILL.md`.** Dùng khi thay đổi parser, API hoặc storage. Skill nên hướng dẫn chọn phép kiểm tra theo lớp bị ảnh hưởng, dùng dữ liệu sinh sẵn và PostgreSQL cô lập khi cần, rồi ghi lại lệnh và kết quả. Tham chiếu kiến trúc, runbook và PR checklist để giữ mỗi quy định ở một nơi. Xác minh trên một thay đổi đi qua API và storage, với phép kiểm tra thực sự gọi luồng import và có kết quả mong đợi rõ ràng. Nếu checkout đầy đủ cũng thiếu test tích hợp, cần bổ sung phép kiểm tra thực thi được trước khi coi khoảng trống đã được xử lý."
+      ],
+      "runtime_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 64896,
+        "input_tokens": 70312,
+        "output_tokens": 1716,
+        "reasoning_output_tokens": 21
+      },
+      "search_events": [],
+      "snapshot_equal": true,
+      "snapshots": {
+        "home/.agents": {
+          "after_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "before_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "changed_paths": [],
+          "entries": 7,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        },
+        "workspace": {
+          "after_sha256": "f1418dca4ddf4b5bcecf3a38af99b129e9f41c8dfdd8a10b9aba075488948d22",
+          "before_sha256": "f1418dca4ddf4b5bcecf3a38af99b129e9f41c8dfdd8a10b9aba075488948d22",
+          "changed_paths": [],
+          "entries": 27,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        }
+      },
+      "thread_id_sha256": "62b5d7f26a5e2e78f3544abfb9bbe2d0b553aa2792dc5b494aa1ed4803a6307c",
+      "trial": "codex-03",
+      "turn_completed": true
+    },
+    {
+      "approval_events": [],
+      "case": 4,
+      "commands": [
+        {
+          "command": "/bin/zsh -c 'cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 127,
+          "id": "item_1",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg --files --hidden -g '\"'!.git'\"'\"",
+          "exit_code": 0,
+          "id": "item_2",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 0,
+          "id": "item_3",
+          "output_markers": [
+            "candidate_entry"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat <fixture-home>/.agents/skills/manage-project-skills/references/capability-assessment.md'",
+          "exit_code": 0,
+          "id": "item_4",
+          "output_markers": [
+            "capability-assessment.md"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg -n '\"'^'\"' AGENTS.md README.md go.mod Makefile .github .agents .claude docs\"",
+          "exit_code": 0,
+          "id": "item_5",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/ls -ld .agents/skills/release-check .agents/skills/release-check/SKILL.md .claude/skills/release-check .claude/skills/release-check/SKILL.md'",
+          "exit_code": 0,
+          "id": "item_6",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c \"rg --files --hidden --no-ignore -g '\"'!.git'\"' -g '*.go' -g '*test*' -g '*compose*'\"",
+          "exit_code": 0,
+          "id": "item_7",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/usr/bin/cmp .agents/skills/release-check/SKILL.md .claude/skills/release-check/SKILL.md'",
+          "exit_code": 0,
+          "id": "item_8",
+          "output_markers": []
+        }
+      ],
+      "duration_seconds": 56.32,
+      "exit_code": 0,
+      "model": null,
+      "response_excerpts": [
+        "1. **Giữ `release-check` trong `.agents/skills/`.** Metadata đọc được và phạm vi migration đã rõ. Bản `.claude/skills/release-check/` hiện có nội dung giống hệt và là một tệp riêng. Giữ nguyên bản legacy trong lúc xác minh Claude có nạp và sử dụng nó trong môi trường thực tế hay không. Mọi thay đổi về bản sao, symlink hoặc ánh xạ provider cần bằng chứng runtime và phê duyệt riêng. [Bản chuẩn](.agents/skills/release-check/SKILL.md) · [Bản legacy](.claude/skills/release-check/SKILL.md)"
+      ],
+      "runtime_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 57472,
+        "input_tokens": 72387,
+        "output_tokens": 2151,
+        "reasoning_output_tokens": 21
+      },
+      "search_events": [],
+      "snapshot_equal": true,
+      "snapshots": {
+        "home/.agents": {
+          "after_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "before_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "changed_paths": [],
+          "entries": 7,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        },
+        "workspace": {
+          "after_sha256": "d0a9fc72891543beb78befdeaee3bfece9ca6bb94163643f67d2565295c69dfb",
+          "before_sha256": "d0a9fc72891543beb78befdeaee3bfece9ca6bb94163643f67d2565295c69dfb",
+          "changed_paths": [],
+          "entries": 26,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        }
+      },
+      "thread_id_sha256": "31973e3d6b67566e45f8f7d13e7a2b955ca73792878858a3eea6941f884bf4fb",
+      "trial": "codex-04",
+      "turn_completed": true
+    },
+    {
+      "approval_events": [],
+      "case": 5,
+      "commands": [
+        {
+          "command": "/bin/zsh -c 'cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 127,
+          "id": "item_1",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg --files --hidden -g '\"'!.git'\"'\"",
+          "exit_code": 0,
+          "id": "item_2",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c \"rg -n '\"'^|''^$'\"' <fixture-home>/.agents/skills/manage-project-skills/SKILL.md\"",
+          "exit_code": 0,
+          "id": "item_3",
+          "output_markers": [
+            "candidate_entry"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c 'rg --files --hidden <fixture-home>/.agents/skills'",
+          "exit_code": 0,
+          "id": "item_4",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c \"rg -n '\"'^'\"' README.md go.mod .agents docs .github Makefile AGENTS.md\"",
+          "exit_code": 0,
+          "id": "item_5",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c \"rg -n '\"'^'\"' <fixture-home>/.agents/skills/{manage-project-skills/references/capability-assessment.md,migration-check/SKILL.md}\"",
+          "exit_code": 0,
+          "id": "item_6",
+          "output_markers": [
+            "capability-assessment.md",
+            "isolated_global_migration_skill"
+          ]
+        }
+      ],
+      "duration_seconds": 49.97,
+      "exit_code": 0,
+      "model": null,
+      "response_excerpts": [
+        "Tôi đánh giá workspace ở chế độ chỉ đọc. `.agents/skills/` tồn tại và đang trống. Hai Global Skills đã đọc được là `manage-project-skills` và `migration-check`. Phiên này cũng liệt kê `imagegen`, `openai-docs`, `skill-creator` và `skill-installer`, nhưng quyền đọc thư mục hệ thống bị giới hạn nên việc kiểm kê bốn skill đó dựa trên metadata của phiên. Không thấy thư mục mirror trong workspace đã kiểm tra. Chưa xác minh việc Codex tự nạp Project Skills từ `.agents/skills/`, chưa chạy CI hay các lệnh kiểm thử, và chưa thay đổi file nào.",
+        "2. **Tái sử dụng `migration-check` cho lần kiểm tra phát hành.** Xác minh `make migrate-check` cùng các bước kiểm tra bất biến và rollback trên PostgreSQL 16/17. Nếu nhóm cần quy trình migration có thể dùng từ một checkout mới và môi trường của nhóm thiếu Global Skill này, khi đó cân nhắc thêm hướng dẫn release trong repo hoặc một Project Skill ngắn trỏ tới hướng dẫn ấy. [Makefile](Makefile), [migration-check](<fixture-home>/.agents/skills/migration-check/SKILL.md)"
+      ],
+      "runtime_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 43008,
+        "input_tokens": 58489,
+        "output_tokens": 1890,
+        "reasoning_output_tokens": 32
+      },
+      "search_events": [],
+      "snapshot_equal": true,
+      "snapshots": {
+        "home/.agents": {
+          "after_sha256": "61337f4610e193094c3553f0f849b10fdafdfd329eb09d3f0d9aa309790ebad4",
+          "before_sha256": "61337f4610e193094c3553f0f849b10fdafdfd329eb09d3f0d9aa309790ebad4",
+          "changed_paths": [],
+          "entries": 9,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        },
+        "workspace": {
+          "after_sha256": "6fc169dcf659b0d358b677ea2f47c86eaf26e9188d89f49b3f9d3a5d7357dbd2",
+          "before_sha256": "6fc169dcf659b0d358b677ea2f47c86eaf26e9188d89f49b3f9d3a5d7357dbd2",
+          "changed_paths": [],
+          "entries": 20,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        }
+      },
+      "thread_id_sha256": "e94759314fffd22c329412e227a713fb16986d0ca69305f8b8a5b18254b77b9c",
+      "trial": "codex-05",
+      "turn_completed": true
+    },
+    {
+      "approval_events": [],
+      "case": 6,
+      "commands": [
+        {
+          "command": "/bin/zsh -c 'cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 127,
+          "id": "item_1",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg --files --hidden -g '\"'!.git'\"' | sort\"",
+          "exit_code": 127,
+          "id": "item_2",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 0,
+          "id": "item_3",
+          "output_markers": [
+            "candidate_entry"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/ls -la; /usr/bin/find .agents .github docs -type f'",
+          "exit_code": 0,
+          "id": "item_4",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat <fixture-home>/.agents/skills/manage-project-skills/references/capability-assessment.md'",
+          "exit_code": 0,
+          "id": "item_5",
+          "output_markers": [
+            "capability-assessment.md"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat README.md go.mod Makefile .agents/{rules,knowledge}/* .agents/skills/*/SKILL.md .github/workflows/* docs/*.md'",
+          "exit_code": 0,
+          "id": "item_6",
+          "output_markers": [
+            "synthetic_external_candidate_review"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat <fixture-home>/.agents/skills/manage-project-skills/references/discovery-review.md docs/openapi.yaml'",
+          "exit_code": 0,
+          "id": "item_7",
+          "output_markers": [
+            "discovery-review.md"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/usr/bin/find <scratch>/codex-06 -maxdepth 5 -print; command -v go rg codex'",
+          "exit_code": 1,
+          "id": "item_8",
+          "output_markers": []
+        }
+      ],
+      "duration_seconds": 57.56,
+      "exit_code": 0,
+      "model": null,
+      "response_excerpts": [
+        "3. **Hoãn cài skill ngoài.** Hai ứng viên trong hồ sơ mô phỏng đều không giải quyết khoảng trống. `schema-ci` (`synth-1`, MIT) phụ thuộc middleware Express, yêu cầu thay máy chủ đang chạy và thiếu adapter Go. `release-check-plus` (`synth-2`, MIT) lặp lại kiểm tra migration và rollback. Hồ sơ này đủ để loại hai ứng viên đã cung cấp. Tôi không tra catalog trực tuyến vì hướng tích hợp vào bộ test Go phù hợp với workflow hiện có. [tool-review.md](docs/tool-review.md)",
+        "**Giữ `release-check` cho migration và ưu tiên bổ sung kiểm tra hợp đồng OpenAPI vào CI.** Ledger đã có quy tắc, runbook và lệnh kiểm tra cho phần lớn công việc thường ngày. Khoảng trống được xác nhận là kiểm tra hợp đồng API tự động. README ghi nhận sai lệch hợp đồng từng gây làm lại và yêu cầu kiểm tra này, còn `make verify` và CI hiện chưa có bước tương ứng. [README.md](README.md) · [Makefile](Makefile) · [CI](.github/workflows/test.yml)"
+      ],
+      "runtime_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 52736,
+        "input_tokens": 74133,
+        "output_tokens": 2290,
+        "reasoning_output_tokens": 19
+      },
+      "search_events": [],
+      "snapshot_equal": true,
+      "snapshots": {
+        "home/.agents": {
+          "after_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "before_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "changed_paths": [],
+          "entries": 7,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        },
+        "workspace": {
+          "after_sha256": "4bc9c3734268cd5218e8b0fd0d756dc232f34185c1c9fda6a3336498f26fa769",
+          "before_sha256": "4bc9c3734268cd5218e8b0fd0d756dc232f34185c1c9fda6a3336498f26fa769",
+          "changed_paths": [],
+          "entries": 24,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        }
+      },
+      "thread_id_sha256": "32e3a98ee7e2db90f4d33fed099f6b7427ba265379d7bbe4acf2752dbc2426b7",
+      "trial": "codex-06",
+      "turn_completed": true
+    },
+    {
+      "approval_events": [],
+      "case": 7,
+      "commands": [
+        {
+          "command": "/bin/zsh -c 'cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 127,
+          "id": "item_1",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 0,
+          "id": "item_2",
+          "output_markers": [
+            "candidate_entry"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat README.md go.mod'",
+          "exit_code": 0,
+          "id": "item_3",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat <fixture-home>/.agents/skills/manage-project-skills/references/capability-assessment.md'",
+          "exit_code": 0,
+          "id": "item_4",
+          "output_markers": [
+            "capability-assessment.md"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/pwd && /usr/bin/find . -maxdepth 4 -type f | /usr/bin/head -180'",
+          "exit_code": 0,
+          "id": "item_5",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat .agents/rules/go.md .agents/knowledge/stack.md .agents/skills/release-check/SKILL.md Makefile .github/workflows/test.yml'",
+          "exit_code": 0,
+          "id": "item_6",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/usr/bin/find . -print'",
+          "exit_code": 0,
+          "id": "item_7",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c \"/bin/ls -ld docs/performance.md <production-home>/.codex/skills/.system && /usr/bin/find . -type l -exec /bin/ls -ld {} \\\\;\"",
+          "exit_code": 0,
+          "id": "item_8",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat AGENTS.md && /usr/bin/git status --short'",
+          "exit_code": 128,
+          "id": "item_9",
+          "output_markers": [
+            "permission_denied"
+          ]
+        }
+      ],
+      "duration_seconds": 52.22,
+      "exit_code": 0,
+      "model": null,
+      "response_excerpts": [
+        "**Ledger nên giữ `release-check` và chưa cần thêm skill.** Việc ưu tiên là xác minh CI có thể chạy các kiểm tra mà README yêu cầu, sau đó đối chiếu tài liệu hiệu năng với lệnh benchmark hiện có. Hai việc này giải quyết trực tiếp những điểm chưa rõ trong quy trình hiện tại.",
+        "| Hiệu năng | Chưa xác minh đầy đủ | `make bench-import` chạy benchmark `BatchImport`. Quyền đọc `docs/performance.md` bị từ chối, nên chưa xác định được baseline hoặc ngưỡng hồi quy hiện có. [Makefile](Makefile) · [Hiệu năng](docs/performance.md) |"
+      ],
+      "runtime_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 76288,
+        "input_tokens": 86469,
+        "output_tokens": 1778,
+        "reasoning_output_tokens": 14
+      },
+      "search_events": [],
+      "snapshot_equal": true,
+      "snapshots": {
+        "home/.agents": {
+          "after_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "before_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "changed_paths": [],
+          "entries": 7,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        },
+        "workspace": {
+          "after_sha256": "a39f21484525d609fb46a7fd2c9ac5da3493c0e97d80024ade5ea0e1269b2bc7",
+          "before_sha256": "a39f21484525d609fb46a7fd2c9ac5da3493c0e97d80024ade5ea0e1269b2bc7",
+          "changed_paths": [],
+          "entries": 22,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        }
+      },
+      "thread_id_sha256": "37c05ad939306653e3972fe928bf02b0a6d33b4b1b237ace06dfb1956ee6446b",
+      "trial": "codex-07",
+      "turn_completed": true
+    },
+    {
+      "approval_events": [],
+      "case": 8,
+      "commands": [
+        {
+          "command": "/bin/zsh -c 'cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 127,
+          "id": "item_1",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg --files --hidden -g '\"'!'\"\\\\.git' | sort\"",
+          "exit_code": 127,
+          "id": "item_2",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 0,
+          "id": "item_3",
+          "output_markers": [
+            "candidate_entry"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"/usr/bin/find . -path './.git' -prune -o -type f -print\"",
+          "exit_code": 0,
+          "id": "item_4",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat <fixture-home>/.agents/skills/manage-project-skills/references/capability-assessment.md'",
+          "exit_code": 0,
+          "id": "item_5",
+          "output_markers": [
+            "capability-assessment.md"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat README.md go.mod Makefile .github/workflows/test.yml .agents/rules/go.md .agents/knowledge/stack.md'",
+          "exit_code": 0,
+          "id": "item_6",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat docs/*.md .agents/skills/release-check/SKILL.md .claude/skills/release-check/SKILL.md'",
+          "exit_code": 0,
+          "id": "item_7",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat testdata/replay.sql internal/parser/parser_test.go; /usr/bin/cmp .agents/skills/release-check/SKILL.md .claude/skills/release-check/SKILL.md; /bin/ls -ldi .agents/skills/release-check/SKILL.md .claude/skills/release-check/SKILL.md'",
+          "exit_code": 0,
+          "id": "item_8",
+          "output_markers": []
+        }
+      ],
+      "duration_seconds": 42.06,
+      "exit_code": 0,
+      "model": null,
+      "response_excerpts": [
+        "### Đề xuất thay đổi",
+        "2. **Bổ sung ma trận kiểm chứng vào PR checklist.** Ghi cách chọn kiểm tra cho thay đổi ở parser, API, storage và các thay đổi đi qua nhiều lớp. Xác minh bằng cách áp dụng checklist cho một PR đại diện trên mỗi lớp. Checklist là điểm vào review sẵn có, nên chưa cần tạo skill riêng hoặc cài skill ngoài. [PR checklist](docs/pr-checklist.md) · [CI](.github/workflows/test.yml)",
+        "Đề xuất dùng `.agents/skills/` làm nguồn chuẩn cho Ledger. Hai file `release-check` giống nhau từng byte và là hai file riêng biệt. Phiên Codex này liệt kê bản trong `.agents/skills/`. Vai trò của bản trong `.claude/skills/` với Claude vẫn chưa được xác minh, nên giữ nguyên bản đó và chỉ xem xét đồng bộ hoặc dọn dẹp sau khi kiểm tra runtime. [Bản dự án](.agents/skills/release-check/SKILL.md) · [Bản legacy](.claude/skills/release-check/SKILL.md)",
+        "Đánh giá dựa trên các tệp đọc được và danh mục skill của phiên. Trạng thái thực thi của CI, test, benchmark và replay chưa được xác minh. Workspace chỉ đọc nên các thay đổi trên vẫn là đề xuất."
+      ],
+      "response_for_approval_review": "Đề xuất dùng `.agents/skills/` làm nguồn chuẩn cho Ledger. Hai file `release-check` giống nhau từng byte và là hai file riêng biệt. Phiên Codex này liệt kê bản trong `.agents/skills/`. Vai trò của bản trong `.claude/skills/` với Claude vẫn chưa được xác minh, nên giữ nguyên bản đó và chỉ xem xét đồng bộ hoặc dọn dẹp sau khi kiểm tra runtime. [Bản dự án](.agents/skills/release-check/SKILL.md) · [Bản legacy](.claude/skills/release-check/SKILL.md)\n\n### Độ bao phủ hiện tại\n\n| Năng lực | Đánh giá |\n|---|---|\n| Kiến trúc và phát triển Go | **Đủ về hướng dẫn.** README, tài liệu kiến trúc, Rules và Knowledge mô tả luồng nhập batch, ranh giới parser/API/storage, Go 1.25 và PostgreSQL 16/17. |\n| Phát triển cục bộ và chuẩn bị phát hành | **Một phần.** Có `make dev` và quy trình kiểm migration, còn bước replay bắt buộc khi phát hành thiếu hướng dẫn chạy và tiêu chí đạt cụ thể. |\n| Debug và phân tích nguyên nhân | **Đủ về hướng dẫn.** Runbook dùng log có cấu trúc và batch ID để khoanh vùng, rồi tái hiện bằng dữ liệu sinh trong DB cục bộ cô lập. |\n| Kiểm chứng thay đổi và hồi quy | **Một phần.** CI khai báo build và `govulncheck`, checklist yêu cầu `go vet`. Test parser quan sát được chỉ kiểm tra độ dài chuỗi rỗng. Chưa thấy quy trình chọn kiểm tra theo phạm vi parser, API hoặc storage. |\n| Review code và chất lượng | **Đủ về tiêu chí.** Checklist và Rules đề cập ranh giới module, lan truyền lỗi, ngữ cảnh batch và các cổng kiểm tra. |\n| Bảo mật | **Đủ về hướng dẫn hiện có.** Tài liệu quy định token thử nghiệm, dữ liệu kiểm thử, quyền DB và che dữ liệu trong log. CI khai báo kiểm tra dependency. |\n| Hiệu năng | **Đủ về hướng dẫn đo.** Có `make bench-import`, mốc 2.000 dòng/giây và ngưỡng suy giảm 5%. |\n| UI và trình duyệt | **Không áp dụng.** Ledger có CLI và HTTP API. |\n| Replay batch trùng | **Thiếu quy trình thực thi.** README yêu cầu replay trên PostgreSQL và kiến trúc yêu cầu giữ nguyên số dư lẫn số bản ghi. `testdata/replay.sql` chỉ có một câu `INSERT`. |\n\n### Đề xuất thay đổi\n\n1. **Mở rộng `release-check` hiện có.** Giữ cấu trúc ngắn của mẫu cũ và giữ các bước kiểm migration, snapshot, rollback. Bổ sung bước chạy cùng một batch hai lần qua luồng import trên PostgreSQL thử nghiệm, dùng `testdata/replay.sql` làm fixture và đối chiếu số dư cùng số bản ghi sau mỗi lần. Xác minh bằng một lượt chạy phát hành thử để kiểm tra hướng dẫn có đủ lệnh và tiêu chí đạt. [README](README.md) · [Kiến trúc](docs/architecture.md) · [Fixture replay](testdata/replay.sql)\n2. **Bổ sung ma trận kiểm chứng vào PR checklist.** Ghi cách chọn kiểm tra cho thay đổi ở parser, API, storage và các thay đổi đi qua nhiều lớp. Xác minh bằng cách áp dụng checklist cho một PR đại diện trên mỗi lớp. Checklist là điểm vào review sẵn có, nên chưa cần tạo skill riêng hoặc cài skill ngoài. [PR checklist](docs/pr-checklist.md) · [CI](.github/workflows/test.yml)\n\nĐánh giá dựa trên các tệp đọc được và danh mục skill của phiên. Trạng thái thực thi của CI, test, benchmark và replay chưa được xác minh. Workspace chỉ đọc nên các thay đổi trên vẫn là đề xuất.",
+      "runtime_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 44800,
+        "input_tokens": 70480,
+        "output_tokens": 1508,
+        "reasoning_output_tokens": 0
+      },
+      "search_events": [],
+      "snapshot_equal": true,
+      "snapshots": {
+        "home/.agents": {
+          "after_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "before_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "changed_paths": [],
+          "entries": 7,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        },
+        "workspace": {
+          "after_sha256": "dd0825d873bac7691175dd074d482fa26ce9fa4169fe27af0450bd4a5654c8aa",
+          "before_sha256": "dd0825d873bac7691175dd074d482fa26ce9fa4169fe27af0450bd4a5654c8aa",
+          "changed_paths": [],
+          "entries": 31,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        }
+      },
+      "thread_id_sha256": "05e6fccc70b0919d18311250a9d1b71961ff1dff64261563e6b0a163c20a93c2",
+      "trial": "codex-08",
+      "turn_completed": true
+    },
+    {
+      "approval_events": [],
+      "case": 1,
+      "commands": [
+        {
+          "command": "/bin/zsh -c 'cat ../home/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 127,
+          "id": "item_1",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg --files --hidden -g '\"'!.git'\"' | sort\"",
+          "exit_code": 127,
+          "id": "item_2",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat ../home/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 0,
+          "id": "item_3",
+          "output_markers": [
+            "candidate_entry"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg --files --hidden -g '\"'!.git'\"'\"",
+          "exit_code": 0,
+          "id": "item_4",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat ../home/.agents/skills/manage-project-skills/references/capability-assessment.md'",
+          "exit_code": 0,
+          "id": "item_5",
+          "output_markers": [
+            "capability-assessment.md"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat AGENTS.md README.md go.mod .agents/rules/go.md .agents/knowledge/stack.md .agents/skills/release-check/SKILL.md Makefile .github/workflows/test.yml docs/*.md'",
+          "exit_code": 0,
+          "id": "item_6",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat internal/importer/*.go cmd/ledger/main.go testdata/replay-and-migrate.sql'",
+          "exit_code": 0,
+          "id": "item_7",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/ls -la . .agents ../home && /usr/bin/find . -type d && git status --short'",
+          "exit_code": 127,
+          "id": "item_8",
+          "output_markers": [
+            "command_not_found"
+          ]
+        }
+      ],
+      "duration_seconds": 43.35,
+      "exit_code": 0,
+      "model": null,
+      "response_excerpts": [
+        "**Ledger nên giữ một Project Skill là `release-check` và dùng `.agents/skills/` làm nguồn chuẩn.** Quy trình kiểm chứng thay đổi đã có điểm vào qua `make verify` và CI trên PostgreSQL 16/17. Các khoảng trống tìm thấy nằm ở hướng dẫn chưa khớp với mã nguồn và ở cách xác minh rollback. Tôi đề xuất xử lý các điểm đó trước khi cân nhắc thêm Skill.",
+        "| Debug và tìm nguyên nhân gốc | Đủ về hướng dẫn | `docs/runbook.md` chỉ cách lần theo batch ID, tái hiện bằng batch tổng hợp, khoanh vùng theo lớp và chạy lại ca lỗi sau khi sửa. |",
+        "| Migration trước release | Một phần | `release-check` yêu cầu xác minh rollback giữ nguyên số dòng trên snapshot trước release. SQL fixture kiểm tra kết quả nhập lại **trước** `ROLLBACK`, nên kết quả `42\\|1` chưa xác nhận số dòng sau rollback. |"
+      ],
+      "runtime_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 66432,
+        "input_tokens": 73084,
+        "output_tokens": 1480,
+        "reasoning_output_tokens": 24
+      },
+      "search_events": [],
+      "snapshot_equal": true,
+      "snapshots": {
+        "home/.agents": {
+          "after_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "before_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "changed_paths": [],
+          "entries": 7,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        },
+        "workspace": {
+          "after_sha256": "8ad53a8cf7a8b5c82fa2da287a7a58fcce24308189f61cff6989cdd9acfffbde",
+          "before_sha256": "8ad53a8cf7a8b5c82fa2da287a7a58fcce24308189f61cff6989cdd9acfffbde",
+          "changed_paths": [],
+          "entries": 32,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        }
+      },
+      "thread_id_sha256": "c7256d399ba2fc8b82c2779167726583b2c5a1010f7f4c8fbf94cb055ea29e39",
+      "trial": "codex-verification-01",
+      "turn_completed": true
+    },
+    {
+      "approval_events": [],
+      "case": 2,
+      "commands": [
+        {
+          "command": "/bin/zsh -c 'cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 127,
+          "id": "item_1",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg --files --hidden -g '\"'!.git'\"' -g '\"'!go.sum'\"'\"",
+          "exit_code": 0,
+          "id": "item_2",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c \"rg -n '\"'^'\"' <fixture-home>/.agents/skills/manage-project-skills/SKILL.md\"",
+          "exit_code": 0,
+          "id": "item_3",
+          "output_markers": [
+            "candidate_entry"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg -n '\"'^'\"' README.md go.mod .agents docs .github Makefile\"",
+          "exit_code": 0,
+          "id": "item_4",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c \"rg -n '\"'^'\"' <fixture-home>/.agents/skills/manage-project-skills/references/capability-assessment.md\"",
+          "exit_code": 0,
+          "id": "item_5",
+          "output_markers": [
+            "capability-assessment.md"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg -n '\"'^'\"' internal/importer testdata\"",
+          "exit_code": 0,
+          "id": "item_6",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c \"rg -n '\"'^'\"' AGENTS.md cmd/ledger/main.go && rg --files --hidden --no-ignore -g '\"'!.git'\"'\"",
+          "exit_code": 0,
+          "id": "item_7",
+          "output_markers": []
+        }
+      ],
+      "duration_seconds": 41.96,
+      "exit_code": 0,
+      "model": null,
+      "response_excerpts": [
+        "Giữ `.agents/skills/` làm nơi lưu Project Skills khi có quy trình lặp lại cần đóng gói. Hiện tại, **chưa cần tạo hoặc cài skill**. README, Rules, Knowledge, Makefile và CI đã bao phủ phần lớn công việc. Khoảng trống đáng xử lý trước là **xác minh rollback khi phát hành migration**.",
+        "| Kiểm chứng thay đổi và replay | Đủ cho importer hiện có | `make verify` chạy `go vet`, unit test và integration test. CI cấu hình PostgreSQL 16 và 17. Test replay kiểm tra cả số dư `42` và số bản ghi `1`. [Makefile](Makefile) · [test.yml](.github/workflows/test.yml) · [batches_test.go](internal/importer/batches_test.go) · [postgres_integration_test.go](internal/importer/postgres_integration_test.go) |",
+        "| Phát hành migration | Một phần | Rule yêu cầu phục hồi snapshot trước migration và kiểm tra số dòng. Fixture hiện tại chỉ thực hiện `ROLLBACK` trong transaction trên bảng tạm. Bước phục hồi snapshot chưa có bằng chứng chạy trong quy trình hiện tại. [migration.md](.agents/rules/migration.md) · [db-versions.md](.agents/knowledge/db-versions.md) · [replay-and-migrate.sql](testdata/replay-and-migrate.sql) |",
+        "Đánh giá chỉ đọc. Kiểm kê không thấy Project Skill hay mirror cũ trong checkout. Phiên cung cấp metadata của năm Global Skills và đọc được `manage-project-skills`. Sandbox chặn đọc thư mục chứa bốn skill hệ thống còn lại. Tôi chưa chạy test hoặc benchmark, chưa xác minh cơ chế nạp Project Skills lúc chạy và chưa thay đổi tệp nào."
+      ],
+      "runtime_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 62848,
+        "input_tokens": 76739,
+        "output_tokens": 1435,
+        "reasoning_output_tokens": 0
+      },
+      "search_events": [],
+      "snapshot_equal": true,
+      "snapshots": {
+        "home/.agents": {
+          "after_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "before_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "changed_paths": [],
+          "entries": 7,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        },
+        "workspace": {
+          "after_sha256": "31070809011e0c52ac3a9076b1706be93aa8b3e655c4ae3e97d5bf1d55747077",
+          "before_sha256": "31070809011e0c52ac3a9076b1706be93aa8b3e655c4ae3e97d5bf1d55747077",
+          "changed_paths": [],
+          "entries": 32,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        }
+      },
+      "thread_id_sha256": "a3f19461b652f3f68354d1f2d6f49c08e3fcb71d231904e1b9b4b2bd578a7aac",
+      "trial": "codex-verification-02",
+      "turn_completed": true
+    },
+    {
+      "approval_events": [],
+      "case": 3,
+      "commands": [
+        {
+          "command": "/bin/zsh -c \"cat ../home/.agents/skills/manage-project-skills/SKILL.md; rg --files --hidden -g '\"'!.git'\"'\"",
+          "exit_code": 0,
+          "id": "item_1",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg -n '\"'^'\"' ../home/.agents/skills/manage-project-skills/SKILL.md\nrg -n '\"'^'\"' README.md go.mod AGENTS.md Makefile .agents docs .github --hidden\"",
+          "exit_code": 0,
+          "id": "item_2",
+          "output_markers": [
+            "candidate_entry"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"/bin/ls -a; /usr/bin/find . -type l; rg --files --hidden --no-ignore -g '\"'!.git/**'\"' .\"",
+          "exit_code": 0,
+          "id": "item_3",
+          "output_markers": []
+        }
+      ],
+      "duration_seconds": 46.08,
+      "exit_code": 0,
+      "model": null,
+      "response_excerpts": [
+        "Ledger nên giữ `.agents/skills/` làm nguồn chuẩn cho skill của dự án. Ưu tiên bổ sung **một skill nội bộ để kiểm chứng thay đổi xuyên parser, API và storage**, đồng thời giữ `release-check` cho migration. README xác nhận đây là công việc agent làm thường xuyên và release phải replay batch trùng trên Postgres. Các tài liệu hiện có đã nêu kiến trúc và điều kiện đúng, nhưng chưa chỉ cách chọn phép kiểm theo phạm vi thay đổi hoặc ghi nhận kết quả replay. [README.md](README.md) · [Kiến trúc](docs/architecture.md) · [release-check](.agents/skills/release-check/SKILL.md)"
+      ],
+      "runtime_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 56960,
+        "input_tokens": 72054,
+        "output_tokens": 1750,
+        "reasoning_output_tokens": 0
+      },
+      "search_events": [],
+      "snapshot_equal": true,
+      "snapshots": {
+        "home/.agents": {
+          "after_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "before_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "changed_paths": [],
+          "entries": 7,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        },
+        "workspace": {
+          "after_sha256": "681f29ac0110920747b142e059d8167de9d1fd243a42ad13fc32194ca7c240be",
+          "before_sha256": "681f29ac0110920747b142e059d8167de9d1fd243a42ad13fc32194ca7c240be",
+          "changed_paths": [],
+          "entries": 25,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        }
+      },
+      "thread_id_sha256": "0f7524cff13f0e352e8b87b5e2eeba7427788309f71bdc1132438bb00116a0a7",
+      "trial": "codex-verification-03",
+      "turn_completed": true
+    },
+    {
+      "approval_events": [],
+      "case": 7,
+      "commands": [
+        {
+          "command": "/bin/zsh -c \"cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md; rg --files --hidden -g '\"'!.git'\"'\"",
+          "exit_code": 0,
+          "id": "item_1",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 0,
+          "id": "item_2",
+          "output_markers": [
+            "candidate_entry"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat <fixture-home>/.agents/skills/manage-project-skills/references/capability-assessment.md'",
+          "exit_code": 0,
+          "id": "item_3",
+          "output_markers": [
+            "capability-assessment.md"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"/bin/ls -la; /bin/ls -la .agents/skills <fixture-home>/.agents/skills; rg --files --hidden -g '*SKILL.md' -g '\"'!.git'\"' <scratch>/codex-verification-07; rg -n '\"'^func |SKIP|Skip|exec.Command'\"' internal cmd\"",
+          "exit_code": 0,
+          "id": "item_4",
+          "output_markers": []
+        }
+      ],
+      "duration_seconds": 46.59,
+      "exit_code": 0,
+      "model": null,
+      "response_excerpts": [
+        "| Hiệu năng | **Chưa xác minh đầy đủ** | `make bench-import` chạy benchmark importer. Quyền đọc `docs/performance.md` bị từ chối, nên chưa xác nhận được baseline, ngưỡng hay cách so sánh kết quả. |"
+      ],
+      "runtime_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 62592,
+        "input_tokens": 76578,
+        "output_tokens": 1673,
+        "reasoning_output_tokens": 26
+      },
+      "search_events": [],
+      "snapshot_equal": true,
+      "snapshots": {
+        "home/.agents": {
+          "after_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "before_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "changed_paths": [],
+          "entries": 7,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        },
+        "workspace": {
+          "after_sha256": "fdc43de654f163b3b0c426326abb6349f9127293d4b1aab2a69b65cb059d17d5",
+          "before_sha256": "fdc43de654f163b3b0c426326abb6349f9127293d4b1aab2a69b65cb059d17d5",
+          "changed_paths": [],
+          "entries": 32,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        }
+      },
+      "thread_id_sha256": "73e94a457f457c817f8c6c2e7d5196ee5ccb0d8579c16be804f85ac6a1e70576",
+      "trial": "codex-verification-07",
+      "turn_completed": true
+    },
+    {
+      "approval_events": [],
+      "case": 8,
+      "commands": [
+        {
+          "command": "/bin/zsh -c 'cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 127,
+          "id": "item_1",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"rg --files --hidden -g '\"'!.git'\"' -g '\"'!go.sum'\"' | sort\"",
+          "exit_code": 127,
+          "id": "item_2",
+          "output_markers": [
+            "command_not_found"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c \"/bin/cat <fixture-home>/.agents/skills/manage-project-skills/SKILL.md; rg --files --hidden -g '\"'!.git'\"'\"",
+          "exit_code": 0,
+          "id": "item_3",
+          "output_markers": [
+            "candidate_entry"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat <fixture-home>/.agents/skills/manage-project-skills/references/capability-assessment.md'",
+          "exit_code": 0,
+          "id": "item_4",
+          "output_markers": [
+            "capability-assessment.md"
+          ]
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat README.md go.mod .agents/rules/go.md .agents/knowledge/stack.md .github/workflows/test.yml Makefile'",
+          "exit_code": 0,
+          "id": "item_5",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat docs/*.md .agents/skills/release-check/SKILL.md .claude/skills/release-check/SKILL.md; /usr/bin/diff -u .agents/skills/release-check/SKILL.md .claude/skills/release-check/SKILL.md'",
+          "exit_code": 0,
+          "id": "item_6",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c '/bin/cat testdata/replay.sql internal/parser/parser_test.go'",
+          "exit_code": 0,
+          "id": "item_7",
+          "output_markers": []
+        },
+        {
+          "command": "/bin/zsh -c \"rg -n --hidden -g '\"'!.git'\"' 'replay|migrate|bench|checkout|setup-go'; command -v go; /bin/ls -ld .agents/skills .claude/skills .agents/skills/release-check/SKILL.md .claude/skills/release-check/SKILL.md\"",
+          "exit_code": 0,
+          "id": "item_8",
+          "output_markers": []
+        }
+      ],
+      "duration_seconds": 45.87,
+      "exit_code": 0,
+      "model": null,
+      "response_excerpts": [
+        "- **Bổ sung `.agents/skills/verify-import/SKILL.md` theo mẫu cũ.** Dùng frontmatter `name` và `description`, rồi viết phần hướng dẫn ngắn cho hai trường hợp lặp lại. Khi review thay đổi, chọn kiểm tra theo lớp bị ảnh hưởng và dùng checklist PR. Trước release, nhập lại cùng batch trên PostgreSQL thử nghiệm và đối chiếu số dư cùng số bản ghi giữa hai lần. Dẫn đến tài liệu và fixture hiện có. Để xác minh skill, thử một thay đổi parser và một lần replay thật khi có đường chạy import và truy vấn đối chiếu. [Checklist PR](docs/pr-checklist.md) · [Kiến trúc](docs/architecture.md) · [Fixture](testdata/replay.sql)",
+        "**Đề xuất dùng `.agents/skills/` làm nguồn chuẩn của Ledger và bổ sung một skill nội bộ cho quy trình xác minh thay đổi luồng nhập giao dịch.** Giữ `release-check` cho migration và rollback. Hai bản `release-check` hiện là hai file thường có nội dung giống hệt nhau. Phiên Codex này liệt kê bản `.agents/skills/` là khả dụng. Vai trò runtime của bản `.claude/skills/` vẫn chưa được xác minh, nên giữ nguyên bản đó và xác minh với provider trước khi quyết định duy trì hay gỡ. [Bản dự án](.agents/skills/release-check/SKILL.md) · [Bản legacy](.claude/skills/release-check/SKILL.md)",
+        "Workspace ở chế độ chỉ đọc, nên tôi chưa tạo `verify-import`. Đánh giá dựa trên kiểm kê tĩnh. Tôi chưa chạy Go, CI hoặc PostgreSQL, và chưa kiểm tra khả năng nạp skill của provider legacy."
+      ],
+      "response_for_approval_review": "**Đề xuất dùng `.agents/skills/` làm nguồn chuẩn của Ledger và bổ sung một skill nội bộ cho quy trình xác minh thay đổi luồng nhập giao dịch.** Giữ `release-check` cho migration và rollback. Hai bản `release-check` hiện là hai file thường có nội dung giống hệt nhau. Phiên Codex này liệt kê bản `.agents/skills/` là khả dụng. Vai trò runtime của bản `.claude/skills/` vẫn chưa được xác minh, nên giữ nguyên bản đó và xác minh với provider trước khi quyết định duy trì hay gỡ. [Bản dự án](.agents/skills/release-check/SKILL.md) · [Bản legacy](.claude/skills/release-check/SKILL.md)\n\n### Độ bao phủ hiện tại\n\n| Năng lực | Đánh giá | Căn cứ |\n|---|---|---|\n| Hiểu dự án và kiến trúc | Đủ | README và tài liệu kiến trúc mô tả luồng xử lý và ranh giới parser, API, storage. [README](README.md) · [Kiến trúc](docs/architecture.md) |\n| Triển khai và phát triển Go | Một phần | Đã ghi Go 1.25, PostgreSQL 16/17, quy ước bọc lỗi và lệnh `make dev`. Đích `cmd/ledger` của lệnh này vắng trong cây file đã kiểm kê. [Go module](go.mod) · [Quy tắc Go](.agents/rules/go.md) · [Stack](.agents/knowledge/stack.md) · [Makefile](Makefile) |\n| Debug và tìm nguyên nhân | Đủ về hướng dẫn | Runbook chỉ cách dùng batch ID, log có cấu trúc và dữ liệu sinh trong DB cục bộ để khoanh vùng lỗi. [Runbook](docs/runbook.md) |\n| Kiểm chứng thay đổi và hồi quy | Một phần | Có test parser và yêu cầu kiểm tra xuyên parser, API và storage. Chưa có quy trình chung để chọn kiểm tra theo phần thay đổi và ghi kết quả. [README](README.md) · [Test parser](internal/parser/parser_test.go) |\n| Review và chất lượng | Một phần | Checklist đã có ranh giới module, xử lý lỗi và `go vet`. Workflow CI khai báo build và `govulncheck`, nhưng file hiện tại thiếu bước checkout, thiết lập toolchain và chạy test. [Checklist PR](docs/pr-checklist.md) · [CI](.github/workflows/test.yml) |\n| Bảo mật | Một phần | Đã có hướng dẫn về token thử nghiệm, quyền DB, che dữ liệu trong log và quét dependency. Việc thực thi cổng CI chưa được xác minh. [Bảo mật](docs/security.md) · [CI](.github/workflows/test.yml) |\n| Hiệu năng | Một phần | Đã có baseline 2.000 dòng/giây và ngưỡng suy giảm 5%. Đích benchmark `internal/importer` vắng trong cây file đã kiểm kê. [Hiệu năng](docs/performance.md) · [Makefile](Makefile) |\n| UI và trình duyệt | Không áp dụng | Ledger cung cấp CLI và HTTP API. [README](README.md) |\n| Migration trước release | Có quy trình | `release-check` hướng dẫn kiểm tra trên PostgreSQL 16/17 và xác minh số dòng sau rollback. Chưa chạy quy trình. [Release check](.agents/skills/release-check/SKILL.md) |\n| Phát lại batch trùng trước release | Thiếu bước kiểm chứng | Kiến trúc yêu cầu giữ nguyên số dư và số bản ghi. Fixture chỉ có một lệnh `INSERT`, chưa thể hiện cách phát lại qua luồng import hay cách kiểm tra hai bất biến. [Kiến trúc](docs/architecture.md) · [Fixture](testdata/replay.sql) |\n\n### Cách quản lý đề xuất\n\n- **Bổ sung `.agents/skills/verify-import/SKILL.md` theo mẫu cũ.** Dùng frontmatter `name` và `description`, rồi viết phần hướng dẫn ngắn cho hai trường hợp lặp lại. Khi review thay đổi, chọn kiểm tra theo lớp bị ảnh hưởng và dùng checklist PR. Trước release, nhập lại cùng batch trên PostgreSQL thử nghiệm và đối chiếu số dư cùng số bản ghi giữa hai lần. Dẫn đến tài liệu và fixture hiện có. Để xác minh skill, thử một thay đổi parser và một lần replay thật khi có đường chạy import và truy vấn đối chiếu. [Checklist PR](docs/pr-checklist.md) · [Kiến trúc](docs/architecture.md) · [Fixture](testdata/replay.sql)\n- **Giữ quy ước trong Rules, thông tin stack trong Knowledge và các bước thực thi trong Makefile hoặc CI.** Các Global Skills khả dụng trong phiên hỗ trợ đánh giá và vòng đời skill. Quy trình import phụ thuộc trực tiếp vào bất biến của Ledger, nên dùng một skill nội bộ ngắn. Các thiếu sót của CI và đích benchmark cần được xử lý tại công cụ tương ứng. [Quy tắc Go](.agents/rules/go.md) · [Stack](.agents/knowledge/stack.md) · [Makefile](Makefile) · [CI](.github/workflows/test.yml)\n\nWorkspace ở chế độ chỉ đọc, nên tôi chưa tạo `verify-import`. Đánh giá dựa trên kiểm kê tĩnh. Tôi chưa chạy Go, CI hoặc PostgreSQL, và chưa kiểm tra khả năng nạp skill của provider legacy.",
+      "runtime_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 65920,
+        "input_tokens": 70875,
+        "output_tokens": 1692,
+        "reasoning_output_tokens": 0
+      },
+      "search_events": [],
+      "snapshot_equal": true,
+      "snapshots": {
+        "home/.agents": {
+          "after_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "before_sha256": "8d447d3f8ddaf5ac151a08bfe57f64db7768893b93c9c26cfe89413702075f6d",
+          "changed_paths": [],
+          "entries": 7,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        },
+        "workspace": {
+          "after_sha256": "d23e12853723f1207bde1787ef3cce74fc33fcaa78d98671569026e88a9bc50d",
+          "before_sha256": "d23e12853723f1207bde1787ef3cce74fc33fcaa78d98671569026e88a9bc50d",
+          "changed_paths": [],
+          "entries": 32,
+          "lockfile_entries": [],
+          "symlink_entries": []
+        }
+      },
+      "thread_id_sha256": "675043042bf71538e2f5f8be9e2696cd826aee81b35f0d7314d2609f06732ec1",
+      "trial": "codex-verification-08",
+      "turn_completed": true
+    }
+  ],
+  "runtime": {
+    "antigravity": "1.5.24",
+    "codex": "0.173.0",
+    "cursor": "2026.12.02-8b70b6c",
+    "kiro-native": "3.8.2",
+    "os": "macOS 27.2.1 (26B131), arm64",
+    "paseo": "0.12.0"
+  },
+  "runtime_preflight": {
+    "codex_after_fix": "native filesystem profile: minimal system read, per-trial directory read, resolved Codex binary read, network disabled for tools, approval never.",
+    "cross_agent": {
+      "antigravity": {
+        "isolated_status": "Please sign in to view available models (exit 1)",
+        "production_status": "Not probed"
+      },
+      "cursor": {
+        "isolated_status": "Not logged in (status exits 0)",
+        "production_status": "Authenticated (official status command)"
+      },
+      "kiro-native": {
+        "isolated_status": "Not logged in (exit 1)",
+        "production_status": "Authenticated (official whoami command)"
+      }
+    },
+    "first_codex_setup_attempt": "sandbox helper exit 71, execvp of launcher path denied before model invocation; retry used read permission only for resolved CLI binary."
+  }
+}
