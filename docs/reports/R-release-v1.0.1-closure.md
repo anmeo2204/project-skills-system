@@ -33,6 +33,7 @@
 | SHA-256 archive | `dede719a5670435af1be0c85a076e86460ff83e842709a045b76f3ae13014a71` |
 | Skill trong archive khớp ứng viên `7363e23` | **PASS** (3/3 tệp) |
 | Hồi quy từ archive | **10/10 PASS** |
+| Smoke `workspace.py` từ archive | **PASS** — `initialize` + `inspect` tạo đủ `AGENTS.md` và `.agents/{skills,rules,knowledge}` |
 | Global production Skill | **Không đổi** (vẫn hash `v1.0.0`) |
 
 ---
