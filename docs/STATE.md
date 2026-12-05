@@ -3,14 +3,14 @@
 | Trường | Giá trị |
 | --- | --- |
 | Current milestone | M0–M6 và A1–A5 đã đóng |
-| Current task | R2.2 — Cross-Agent Acceptance **COMPLETED** |
+| Current task | R2.3 — Paseo Native Runtime Acceptance **COMPLETED** |
 | Development mode | Maintenance Mode theo [PSS-22](decisions.md#pss-22--a5-final-project-closure) |
-| Approved scope | Người dùng chấp nhận R2.1 có điều kiện tại `7363e23` và duyệt xác minh Codex, Cursor, Kiro và Antigravity trên fixture cô lập. [Maintenance Policy](maintenance.md) |
+| Approved scope | Người dùng duyệt R2.3: nghiệm thu runtime còn lại qua Paseo daemon/Desktop đã xác thực với Kiro và Antigravity trên fixture disposable, ứng viên `7363e23` giữ nguyên. [Maintenance Policy](maintenance.md) |
 | Gates | Technical Acceptance **CONDITIONAL GO** (L1–L9 **ACCEPTED**) · G23-HIST reachable history **RESOLVED** · Release Candidate **ACCEPTED** (PSS-19) · G23-CRED, G23-GHCACHE **OPEN / DEFERRED SECURITY RISKS** (không chặn phát hành) · A2 Final Acceptance **APPROVED WITH CONDITIONS** · Release Authorization **GRANTED** (PSS-20) · `v1.0.0` **PUBLISHED**. [Release gates](reports/FINAL-acceptance.md#release-gates) |
-| Status | MAINTENANCE_MODE · R2.2 AWAITING_APPROVAL |
-| Next action | Người dùng review **NO-GO** cho phát hành và các điều kiện còn mở của Kiro, Antigravity. [Báo cáo R2.2](reports/R2.2-cross-agent-acceptance.md) |
-| Stop boundary | Dừng sau R2.2 để người dùng review. |
-| Git Authorization | Yêu cầu R2.2 cấp quyền commit và push thường báo cáo cùng evidence R2.2 lên `main`. Tag và release cần quyền riêng. |
+| Status | MAINTENANCE_MODE · R2.3 AWAITING_APPROVAL |
+| Next action | Người dùng review **CONDITIONAL GO** cho `v1.0.1` và các điều kiện L1 / Antigravity permit-brain. [Báo cáo R2.3](reports/R2.3-paseo-native-runtime-acceptance.md) |
+| Stop boundary | Dừng sau R2.3 để người dùng review. Không tag hoặc release. |
+| Git Authorization | Yêu cầu R2.3 cấp quyền commit và push thường báo cáo cùng evidence R2.3 lên `main`. Tag và release cần quyền riêng. |
 | Last updated | 2026-12-05 (Asia/Ho_Chi_Minh) |
 
 ## Completed tasks
@@ -33,6 +33,7 @@
 - R2: **COMPLETED**. Người dùng đã chấp nhận R1 tại `e102b82`. Hoàn thành tám ca Codex và năm lượt kiểm tra bổ sung, 13/13 snapshot fixture khớp và regression 10/10 đạt. **NO-GO** cho `v1.0.1` do kết quả runtime. Cross-agent dừng ở preflight theo cổng Codex. [Báo cáo R2](reports/R2-runtime-acceptance.md)
 - R2.1: **COMPLETED**. Sửa nạp tài liệu theo nhu cầu, phân biệt thiếu phép kiểm thực thi với thiếu hướng dẫn, yêu cầu phê duyệt cụ thể và sửa fixture Ledger. Đạt 10/10 bài hồi quy, các ca chức năng Codex và probe phê duyệt có quyền ghi fixture. **CONDITIONAL GO** cho bước cross-agent, chờ review. [Báo cáo R2.1](reports/R2.1-targeted-remediation.md)
 - R2.2: **COMPLETED**. Codex đạt nhánh nạp discovery, Cursor hoàn thành ba ca, Kiro bị chặn ở xác thực khi gửi prompt và Antigravity chưa hoàn tất báo cáo. 28/28 snapshot khớp, hồi quy 10/10 đạt. **NO-GO** cho phát hành tại ứng viên đã duyệt. [Báo cáo R2.2](reports/R2.2-cross-agent-acceptance.md)
+- R2.3: **COMPLETED**. Paseo Desktop/daemon `0.18.1` xác thực; Kiro và Antigravity hoàn thành ca 03/08 trên fixture disposable; catalog `skills.sh` chỉ đọc đạt; snapshot và Global Skill production khớp. **CONDITIONAL GO** cho `v1.0.1`. [Báo cáo R2.3](reports/R2.3-paseo-native-runtime-acceptance.md)
 
 ## Pending tasks
 
@@ -58,6 +59,7 @@
 - [R2 Runtime Acceptance](reports/R2-runtime-acceptance.md)
 - [R2.1 Targeted Remediation](reports/R2.1-targeted-remediation.md)
 - [R2.2 Cross-Agent Acceptance](reports/R2.2-cross-agent-acceptance.md)
+- [R2.3 Paseo Native Runtime Acceptance](reports/R2.3-paseo-native-runtime-acceptance.md)
 - [A2 Release Candidate Readiness](reports/A2-final-acceptance-release-candidate-readiness.md)
 - [G21 Closure](reports/g21-closure.md)
 - [Antigravity Real Task](reports/antigravity-real-task-verification.md) (**Qualified PASS**)
