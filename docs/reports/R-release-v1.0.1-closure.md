@@ -26,7 +26,7 @@
 | Hạng mục | Giá trị |
 | --- | --- |
 | Phiên bản | `v1.0.1` |
-| Commit bất biến (peeled tag) | 4352902d314e015ef1fc26c7b71046e484af15ea |
+| Commit bất biến (peeled tag) | _RELEASE_COMMIT_ |
 | Đối tượng annotated tag | _TAG_OBJECT_ |
 | GitHub Release | https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.1 |
 | Source archive | `https://github.com/anmeo2204/project-skills-system/archive/refs/tags/v1.0.1.tar.gz` |
@@ -79,7 +79,7 @@ Ba tệp (không thay đổi so với ứng viên `7363e23`):
 | Runtime acceptance commit | `f480cefe077779b837996d4a14c667e7343af305` |
 | Tag | `v1.0.1` |
 | Tag object SHA | _TAG_OBJECT_ |
-| Peeled commit SHA (tag^{}) | 4352902d314e015ef1fc26c7b71046e484af15ea |
+| Peeled commit SHA (tag^{}) | _RELEASE_COMMIT_ |
 | Repo | `https://github.com/anmeo2204/project-skills-system.git` |
 | Tag URL | `https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.1` |
 | Archive URL | `https://github.com/anmeo2204/project-skills-system/archive/refs/tags/v1.0.1.tar.gz` |
