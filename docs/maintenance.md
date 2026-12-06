@@ -12,6 +12,7 @@ PSS đã đóng roadmap phát triển tại A5. `MAINTENANCE_MODE` dừng các l
 - Cập nhật nguồn canonical khi quy trình review, cài đặt, license hoặc discovery đã xác minh thay đổi và ảnh hưởng hướng dẫn thực tế. Kiểm tra diff và thử trên fixture trước.
 - Việc phân phối global cần phê duyệt riêng. Ghim nguồn đã duyệt, sao lưu ngoài đường dẫn discovery, so hash và tệp ngoài phạm vi, rồi xác minh native discovery trong phiên mới trên từng provider bị ảnh hưởng. Khôi phục từ backup nếu kiểm tra nội dung hoặc phạm vi thất bại. [Kế hoạch A4](reports/A4-global-management-skill-update-plan.md)
 - Từ `v1.0.0` → `v1.0.1`, gói Skill tăng từ **2** lên **3** tệp (`references/capability-assessment.md` mới). Công cụ cập nhật Global (ví dụ Paseo PSS Manager) phải ghim đủ inventory và hash mới; không đồng bộ chỉ hai tệp cũ. [Handoff v1.0.1](reports/R-release-v1.0.1-closure.md#5-handoff-paseo-pss-manager) · [Release notes](release-notes-v1.0.1.md)
+- Từ `v1.0.1` → `v1.0.2`, inventory gói Management Skill vẫn **3** tệp; nội dung discovery/approval đổi. Cập nhật Global chỉ sau phê duyệt phân phối riêng và sau khi Core `v1.0.2` được authorize/release. [Release notes v1.0.2](release-notes-v1.0.2.md) · [PSS-24](decisions.md#pss-24--technology-driven-discovery-t3)
 
 ## Đánh giá Skill mới
 

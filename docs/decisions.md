@@ -21,6 +21,8 @@
 | PSS-21 | Đã kết thúc (PASS) | Global Management Skill được cập nhật lên `v1.0.0`, bốn provider PASS. |
 | PSS-22 | Đang áp dụng | A5 Final Project Closure. Roadmap đóng, chuyển sang MAINTENANCE_MODE. |
 | PSS-23 | Đang áp dụng | Release Authorization `v1.0.1`. Chấp nhận R2.3 CONDITIONAL GO tại ứng viên Skill `7363e23`. |
+| PSS-24 | Đang áp dụng | Technology-driven Discovery (T3); mục tiêu ứng viên `v1.0.2`. |
+| PSS-25 | Đang áp dụng | Release Authorization `v1.0.2`. Chấp nhận Final Release Review CONDITIONAL GO đã remediate. |
 
 Đối với quyết định kiến trúc phát sinh, ghi ngày, trạng thái, phương án được xem xét, lý do, hệ quả và đường dẫn bằng chứng. Nếu thay thế quyết định cũ, liên kết mục kế nhiệm và giữ lịch sử.
 
@@ -172,3 +174,11 @@
   - **T-D9** — Không bổ sung Engine, Database, Provider Adapter hoặc Catalog riêng.
   - **T-D10** — Giữ nguyên giao diện và workflow của PSS Manager.
 - **Hệ quả** — Kết luận bao phủ “Đủ” không tự động bỏ qua khảo sát công nghệ chính khi chưa có bằng chứng khảo sát phù hợp. Maintenance ưu tiên công nghệ mới, đổi phiên bản, nhu cầu mới hoặc ứng viên cần đánh giá lại; không giả định đã khảo sát khi thiếu bằng chứng. [Management Skill](../.agents/skills/manage-project-skills/SKILL.md) · [Báo cáo T3](reports/T3-technology-driven-discovery.md)
+- **Gắn phiên bản phát hành** — Dù Technology-driven Discovery là mở rộng hành vi tương thích (policy có thể ánh xạ MINOR), ứng viên vẫn phát hành dưới **`v1.0.2` (PATCH)** theo mục tiêu đã chốt ở PSS-24: không đổi inventory gói Skill (3 tệp), không phá hợp đồng Core/Manager, và T4.2/T4.3 chủ yếu củng cố cổng phê duyệt đã có. Chi tiết và hướng dẫn nâng cấp: [Release notes v1.0.2](release-notes-v1.0.2.md).
+
+## PSS-25 — Release Authorization v1.0.2
+
+- **Nguồn phê duyệt** — 2026-12-06 (Asia/Ho_Chi_Minh), thông điệp người dùng “Duyệt và làm tiếp bước tiếp theo nhé” sau remediation CONDITIONAL GO. Chấp nhận Final Release Review **CONDITIONAL GO** đã được remediate; ứng viên Skill `7ef400ed2676570023334389b2a3a05b98c83045`; evidence continuity `81985eb6eef24318d74f8440eb726866757ad542`.
+- **Quyền cấp** — Cập nhật tài liệu phát hành, commit/push thường lên `main`, tạo annotated tag và publish GitHub Release `v1.0.2`. Không force-push. Không đổi kiến trúc, không sửa thêm Management Skill bytes, không cập nhật Global production Skill, không đổi Paseo PSS Manager, không đổi project thật hay cấu hình provider trong lượt này.
+- **Phạm vi nội dung** — Ba tệp Skill tại ứng viên phải khớp bản phát hành. Tài liệu mô tả Technology-driven Discovery, later-turn Explicit Approval Gate, Soft Policy limits, PATCH rationale và upgrade từ `v1.0.1`.
+- **Kết quả** — Xem [Release notes v1.0.2](release-notes-v1.0.2.md) và [Closure](reports/R-release-v1.0.2-closure.md).
