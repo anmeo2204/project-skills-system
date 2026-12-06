@@ -9,14 +9,14 @@ Giấy phép: [MIT](https://github.com/anmeo2204/project-skills-system/blob/v1.0
 Bản vá Maintenance Mode sau `v1.0.0`. Không đổi kiến trúc workspace, Rules/Knowledge hay công cụ lifecycle.
 
 - Management Skill `manage-project-skills` được cải thiện theo R1–R2.3:
-  - **Comprehensive Capability Assessment** — khung đánh giá năng lực theo workflow project ([capability-assessment.md](.agents/skills/manage-project-skills/references/capability-assessment.md)).
+  - **Comprehensive Capability Assessment** — khung đánh giá năng lực theo workflow project ([capability-assessment.md](../.agents/skills/manage-project-skills/references/capability-assessment.md)).
   - **Gap-driven Recommendations** — chỉ đề xuất Skill khi khoảng trống có bằng chứng và quy trình lặp lại được.
   - **Executable capability versus procedural guidance** — phân biệt thiếu phép kiểm chạy được với thiếu hướng dẫn; ưu tiên dựng kiểm chứng trước khi thêm Skill ngoài.
   - **Canonical Source Protection** — giữ `.agents/skills/` là nguồn chuẩn; mirror theo provider cần bằng chứng runtime và phê duyệt riêng.
   - **Explicit Approval Gate** — mỗi thao tác ghi cần câu hỏi phê duyệt tường minh (động từ + đường dẫn đích).
   - **Progressive Loading** — đọc `capability-assessment.md` trước; chỉ mở `discovery-review.md` sau khi xác nhận khoảng trống Skill ngoài; không quét đệ quy cả cây Skill.
 - Runtime acceptance trên Codex, Cursor, Kiro và Antigravity (R2.2 + R2.3 qua Paseo 0.18.1 khi cần).
-- Giữ L1–L9 theo [PSS-19](docs/decisions.md#pss-19--final-release-decision).
+- Giữ L1–L9 theo [PSS-19](decisions.md#pss-19--final-release-decision).
 
 ## Native discovery — tuyên bố phạm vi
 

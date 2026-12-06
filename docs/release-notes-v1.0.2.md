@@ -8,17 +8,17 @@ Giấy phép: [MIT](https://github.com/anmeo2204/project-skills-system/blob/v1.0
 
 Bản vá Maintenance Mode sau `v1.0.1`. Không đổi kiến trúc workspace, Rules/Knowledge, công cụ lifecycle, layout gói Management Skill (vẫn **3** tệp), hay giao diện PSS Manager.
 
-- **Technology-driven Discovery (T3)** — Management Skill kết hợp Gap-driven Recommendation với khảo sát theo stack/phiên bản thực tế từ manifest, lockfile và cấu hình. Kết luận bao phủ “Đủ” không tự bỏ khảo sát công nghệ chính khi chưa có bằng chứng khảo sát phù hợp. [PSS-24](docs/decisions.md#pss-24--technology-driven-discovery-t3)
+- **Technology-driven Discovery (T3)** — Management Skill kết hợp Gap-driven Recommendation với khảo sát theo stack/phiên bản thực tế từ manifest, lockfile và cấu hình. Kết luận bao phủ “Đủ” không tự bỏ khảo sát công nghệ chính khi chưa có bằng chứng khảo sát phù hợp. [PSS-24](decisions.md#pss-24--technology-driven-discovery-t3)
 - **Explicit Approval Gate cứng hơn (T4.2)** — Pha 1 chỉ đánh giá/đề xuất và dừng. Câu mơ hồ như “cứ thêm skill phù hợp” không phải phê duyệt. Pha 2 chỉ chạy ở **lượt sau** với thao tác và đường dẫn đã được khẳng định tường minh.
 - **Same-session continuity (T4.3)** — Đã xác minh trên Codex CLI `0.173.0` rằng phê duyệt ở lượt kế tiếp trong cùng thread chỉ ghi đúng path đã duyệt.
 
 ## Lý do gắn bản này là PATCH `v1.0.2`
 
-[Maintenance Policy](docs/maintenance.md#versioning-và-phát-hành) ánh xạ thay đổi tương thích mở rộng khả năng sang **MINOR**. Technology-driven Discovery là mở rộng hành vi hướng dẫn trong cùng Management Skill, nên theo policy thuần túy có thể là MINOR.
+[Maintenance Policy](maintenance.md#versioning-và-phát-hành) ánh xạ thay đổi tương thích mở rộng khả năng sang **MINOR**. Technology-driven Discovery là mở rộng hành vi hướng dẫn trong cùng Management Skill, nên theo policy thuần túy có thể là MINOR.
 
 Bản phát hành này vẫn gắn **`v1.0.2` (PATCH)** vì:
 
-1. [PSS-24](docs/decisions.md#pss-24--technology-driven-discovery-t3) đã chốt mục tiêu ứng viên `v1.0.2` từ baseline `v1.0.1`.
+1. [PSS-24](decisions.md#pss-24--technology-driven-discovery-t3) đã chốt mục tiêu ứng viên `v1.0.2` từ baseline `v1.0.1`.
 2. Không phá vỡ tương thích: không đổi API/tooling Core, không đổi inventory gói Skill (vẫn 3 tệp), không đổi Workspace Contract hay PSS Manager.
 3. Phần T4.2/T4.3 chủ yếu **sửa/củng cố** cổng phê duyệt đã có từ `v1.0.1`, không mở bề mặt tích hợp mới.
 4. Thay đổi discovery nằm trong instruction/behavior của Management Skill; consumer nâng cấp bằng thay thế nội dung Skill đã review, không cần migration schema.
