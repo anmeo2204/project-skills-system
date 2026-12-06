@@ -13,7 +13,7 @@ Baseline candidate reviewed: `81985eb6eef24318d74f8440eb726866757ad542`.
 | Finding | Action | Result |
 | --- | --- | --- |
 | Missing release notes and patch-version rationale | Added [release-notes-v1.0.2.md](../release-notes-v1.0.2.md) with discovery behavior, later-turn approval gate, Soft Policy limits, upgrade guidance, and explicit PATCH rationale vs Maintenance MINOR mapping | **Closed** |
-| Raw transcript distribution clearance | Redacted third-party `create-skill/SKILL.md` body and local account path/username in [T4.3 evidence](evidence/t4.3-approval-continuity/runtime-evidence.json); preserved tool call, path shape, exit/timing, `ls` listing, and `original_output_sha256` | **Closed** |
+| Raw transcript distribution clearance | Redacted third-party `create-skill/SKILL.md` body and local account path/username in [T4.3 evidence](https://github.com/anmeo2204/project-skills-system/blob/v1.0.2/docs/reports/evidence/t4.3-approval-continuity/runtime-evidence.json); preserved tool call, path shape, exit/timing, `ls` listing, and `original_output_sha256` | **Closed** |
 
 ## Low findings
 

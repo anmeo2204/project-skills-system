@@ -26,4 +26,3 @@
 
 - L1–L4 giữ nguyên giới hạn Kiro qua Paseo production, autonomous real-task chưa xác minh, Antigravity Qualified PASS và Flowly trên Kiro ACP V3 hoãn sang Paseo Ecosystem.
 - L5–L9 giữ nguyên workaround Git root cho Kiro, hoãn các giao diện Picker, portability Path-B trên cùng host, và phạm vi đã chấp nhận của catalog, xung đột ngữ nghĩa, token estimate, matrix và stack markers. [Danh sách L1–L9](UAT-05-final-acceptance.md#6-limitation-đã-được-user-chấp-nhận-l1l9)
-- G23-HIST **RESOLVED** trong reachable Git history. G23-CRED và G23-GHCACHE vẫn **OPEN / DEFERRED SECURITY RISKS** theo PSS-19. Việc vô hiệu credential chưa được xác minh, yêu cầu Support chưa gửi và bản sao bên thứ ba có thể còn tồn tại. [PSS-19](../decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred)

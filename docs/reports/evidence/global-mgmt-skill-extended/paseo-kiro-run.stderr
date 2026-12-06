@@ -1,7 +1,0 @@
-{
-  "error": {
-    "code": "DAEMON_NOT_RUNNING",
-    "message": "Cannot connect to daemon at home <TMP_FIXTURE>/paseo-home: Daemon is not running for <TMP_FIXTURE>/paseo-home. Start with: paseo daemon start --home \"<TMP_FIXTURE>/paseo-home\"",
-    "details": "Start with: paseo daemon start --home \"<TMP_FIXTURE>/paseo-home\""
-  }
-}

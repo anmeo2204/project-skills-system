@@ -21,7 +21,7 @@ PSS đã đóng roadmap phát triển tại A5. `MAINTENANCE_MODE` dừng các l
 ## Regression và security findings
 
 - Với regression, ghi phiên bản, môi trường, hành vi kỳ vọng và bằng chứng tối thiểu đã sanitize. Tái lập trong fixture, xác định phạm vi ảnh hưởng, kiểm lại ca lỗi cùng regression suite trước khi bàn giao bản sửa.
-- Với phát hiện bảo mật, dừng thao tác có khả năng làm lộ thêm dữ liệu, báo riêng cho người dùng hoặc chủ hệ thống và tách bằng chứng nhạy cảm khỏi tài liệu công khai. Chỉ ghi trạng thái xử lý sau khi có bằng chứng xác minh. G23-CRED và G23-GHCACHE tiếp tục ở trạng thái deferred theo PSS-19. [Mô hình bảo mật](security-model.md) · [PSS-19](decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred)
+- Với phát hiện bảo mật, dừng thao tác có khả năng làm lộ thêm dữ liệu, báo riêng cho người dùng hoặc chủ hệ thống và tách bằng chứng nhạy cảm khỏi tài liệu công khai. Chỉ ghi trạng thái xử lý sau khi có bằng chứng xác minh. [Mô hình bảo mật](security-model.md)
 
 ## Versioning và phát hành
 

@@ -62,7 +62,6 @@ Ba tệp (không thay đổi so với ứng viên `7ef400e`):
 
 - **L1–L9** đã chấp nhận từ `v1.0.0`/`v1.0.1`.
 - Soft Policy approval gate; same-session continuity chứng minh trên Codex CLI `0.173.0` / `gpt-6.2-sol`.
-- **G23-CRED**, **G23-GHCACHE:** OPEN / DEFERRED SECURITY RISKS — không chặn phát hành, chưa khắc phục.
 
 ---
 

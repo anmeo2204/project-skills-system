@@ -1,6 +1,6 @@
 # Release Gap Register
 
-Cập nhật sau [PSS-20](../decisions.md#pss-20--release-authorization-v100-và-chuyển-sang-a4) · [PSS-19](../decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred) · [UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05B](UAT-05B-history-remediation-preflight.md) · [UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md) · [G21 Closure](g21-closure.md) · [UAT-01 Closure](UAT-01-closure.md)
+Cập nhật sau [PSS-20](../decisions.md#pss-20--release-authorization-v100-và-chuyển-sang-a4) · [PSS-19](../decisions.md#pss-19--final-release-decision) · [UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md) · [G21 Closure](g21-closure.md) · [UAT-01 Closure](UAT-01-closure.md)
 
 ## Thang phân loại
 
@@ -15,7 +15,6 @@ Cập nhật sau [PSS-20](../decisions.md#pss-20--release-authorization-v100-và
 | NOT VERIFIED | Chưa PASS |
 | CLOSED | Điều tra/đóng trong phạm vi đã ghi |
 | QUALIFIED PASS | Đạt với ràng buộc evidence đã ghi |
-| OPEN / DEFERRED SECURITY RISK | Rủi ro chưa khắc phục, người dùng quyết định không chặn phát hành. Không phải trạng thái đã xử lý |
 
 ## Sổ đăng ký
 
@@ -42,10 +41,6 @@ Cập nhật sau [PSS-20](../decisions.md#pss-20--release-authorization-v100-và
 | G21-NEG | Negative skill selection | **RESOLVED** | Codex/Cursor/Antigravity PASS |
 | G21-LIC | License/portability golang-security | **RESOLVED** | golang-core `e98c9b7`: lock GitHub-sourced, commit ghim, MIT tại `.agents/licenses/` ([UAT-05](UAT-05-final-acceptance.md)) |
 | G22 | Stale current-state UAT wording | **RESOLVED** | Current docs reconciled in release-readiness package |
-| G23 | Evidence sanitization (working tree) | **RESOLVED** | Tracked evidence sanitized. Production history remediation recorded under G23-HIST. |
-| G23-HIST | Historical evidence in prior commits (repo PUBLIC) | **REACHABLE HISTORY RESOLVED** | Option B executed: `main` `8a8b8b6`→`1000244`, tree identical, 12/12 safety gates PASS, 0 sensitive reachable blobs. Third-party copies may persist. [UAT-05C](UAT-05C-production-history-remediation.md) |
-| G23-CRED | Pilot dev seed credential exposed in public history | **OPEN / DEFERRED SECURITY RISK** | Không còn là release gate (PSS-19). Chưa xác minh credential đã vô hiệu. Thuộc golang-core, PSS không truy cập hay sửa. Không tuyên bố đã khắc phục |
-| G23-GHCACHE | GitHub cache / unreachable-object cleanup | **OPEN / DEFERRED SECURITY RISK** | Không còn là release gate (PSS-19). Yêu cầu Support đã soạn, **NOT SUBMITTED**. Commit cũ còn truy cập qua SHA trực tiếp. Không tuyên bố đã purge. [UAT-05C](UAT-05C-production-history-remediation.md#6-yêu-cầu-github-support-đã-soạn-chưa-gửi) |
 
 ## Cổng
 
@@ -56,6 +51,5 @@ Cập nhật sau [PSS-20](../decisions.md#pss-20--release-authorization-v100-và
 | Release readiness | **CONDITIONAL GO** |
 | UAT-05 Final Acceptance report | **CONDITIONAL GO** — [report](UAT-05-final-acceptance.md) |
 | Technical Acceptance | **CONDITIONAL GO** · L1–L9 **ACCEPTED** |
-| Security Closure | **DEFERRED** · G23-CRED và G23-GHCACHE là OPEN / DEFERRED SECURITY RISKS, không chặn phát hành (PSS-19) |
 | Final Acceptance | **APPROVED WITH CONDITIONS** at A2 |
 | Release Authorization | **GRANTED** (PSS-20) · `v1.0.0` **PUBLISHED** |

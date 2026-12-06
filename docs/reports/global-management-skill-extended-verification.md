@@ -8,7 +8,7 @@ Native shared path `~/.agents/skills/manage-project-skills/` **PASS** trên Kiro
 **Không** tạo copy/symlink/adapter provider-specific. Không đổi global config, credentials hay golang-core. Không chạy lại Codex/Cursor.  
 **Điểm dừng** — Trước UAT-03 để người dùng review.
 
-Evidence: [`docs/reports/evidence/global-mgmt-skill-extended/`](evidence/global-mgmt-skill-extended/) · Prior: [`evidence/global-mgmt-skill/`](evidence/global-mgmt-skill/)
+Evidence: [`v1.0.2:docs/reports/evidence/global-mgmt-skill-extended/`](https://github.com/anmeo2204/project-skills-system/tree/v1.0.2/docs/reports/evidence/global-mgmt-skill-extended/) · Prior: [`v1.0.2:docs/reports/evidence/global-mgmt-skill/`](https://github.com/anmeo2204/project-skills-system/tree/v1.0.2/docs/reports/evidence/global-mgmt-skill/)
 
 ## 1. Runtime versions và binary
 
@@ -87,7 +87,7 @@ Side effect: một lượt `--mode plan` đã ghi `~/.gemini/antigravity-cli/bra
 | golang-core HEAD | `938dcab` không đổi; có untracked docs ngoài phạm vi lượt này (không do PSS tạo) |
 | Global Management Skill | Giữ nguyên |
 
-Chi tiết: `evidence/global-mgmt-skill-extended/preservation-extended.json`.
+Chi tiết: `v1.0.2:docs/reports/evidence/global-mgmt-skill-extended/preservation-extended.json`.
 
 ## 7. Quyết định UAT-03
 

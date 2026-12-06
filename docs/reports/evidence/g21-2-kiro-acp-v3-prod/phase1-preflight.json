@@ -1,9 +1,0 @@
-{
-  "kiro_cli": "3.8.2",
-  "paseo_app_cli": "0.18.1",
-  "paseo_path_cli": "0.12.0 (not used for daemon ops)",
-  "golang_kiro_sessions": "idle/closed only; latest security-review idle",
-  "flowly_golang_active_cards": 0,
-  "baseline_match": true,
-  "stop_for_disruption": false
-}

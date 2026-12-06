@@ -16,7 +16,7 @@ Bản vá Maintenance Mode sau `v1.0.0`. Không đổi kiến trúc workspace, R
   - **Explicit Approval Gate** — mỗi thao tác ghi cần câu hỏi phê duyệt tường minh (động từ + đường dẫn đích).
   - **Progressive Loading** — đọc `capability-assessment.md` trước; chỉ mở `discovery-review.md` sau khi xác nhận khoảng trống Skill ngoài; không quét đệ quy cả cây Skill.
 - Runtime acceptance trên Codex, Cursor, Kiro và Antigravity (R2.2 + R2.3 qua Paseo 0.18.1 khi cần).
-- Giữ L1–L9 và rủi ro bảo mật deferred theo [PSS-19](docs/decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred).
+- Giữ L1–L9 theo [PSS-19](docs/decisions.md#pss-19--final-release-decision).
 
 ## Native discovery — tuyên bố phạm vi
 
@@ -61,6 +61,3 @@ Giữ L1–L9 từ `v1.0.0`, cộng điều kiện R2.3:
 - Discovery catalog native của Kiro qua Paseo production chưa xác minh; nghiệm thu dựa trên loading path/tool và kết quả đánh giá.
 - Antigravity qua Paseo có thể cần cấp quyền `run_command` chỉ đọc và dọn artifact brain mode `plan` ngoài fixture.
 
-## Rủi ro bảo mật còn mở (deferred, chưa khắc phục)
-
-- **G23-CRED** và **G23-GHCACHE** — OPEN / DEFERRED theo [PSS-19](https://github.com/anmeo2204/project-skills-system/blob/v1.0.1/docs/decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred). Không chặn phát hành. Không tuyên bố đã xử lý.

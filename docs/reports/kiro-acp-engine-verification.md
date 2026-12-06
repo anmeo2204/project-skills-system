@@ -8,7 +8,7 @@
 **Binary** — `kiro-cli 3.8.2` · Paseo Desktop `0.18.1` (đối chiếu config, không đổi)  
 **Phạm vi** — Read-only runtime. Không sửa production Paseo config, Skills, golang-core, credentials. Không dừng daemon.
 
-Evidence: [`docs/reports/evidence/g21-kiro-acp-engine/`](evidence/g21-kiro-acp-engine/) · Prior: [Investigation](kiro-runtime-discovery-investigation.md)
+Evidence: [`v1.0.2:docs/reports/evidence/g21-kiro-acp-engine/`](https://github.com/anmeo2204/project-skills-system/tree/v1.0.2/docs/reports/evidence/g21-kiro-acp-engine/) · Prior: [Investigation](kiro-runtime-discovery-investigation.md)
 
 ## 1. Flag support (trước khi chạy)
 

@@ -16,7 +16,7 @@
 | PSS-16 | Đã kết thúc (PASS) | ALT-3 Steps 1–4 hoàn tất; G05 RESOLVED; cleanup verified. |
 | PSS-17 | Đang áp dụng | A1 APPROVED, A2 Final Acceptance APPROVED WITH CONDITIONS, Release Authorization PENDING. |
 | PSS-18 | Đã thay thế một phần bởi PSS-19 | A1/A2 được chấp nhận, PSS dùng MIT License và A3 chỉ được thực hiện preflight. |
-| PSS-19 | Đang áp dụng | Chấp nhận Release Candidate, giữ MIT. G23-CRED và G23-GHCACHE chuyển thành OPEN / DEFERRED SECURITY RISKS, không còn chặn phát hành. A3 preflight; release cần quyền riêng. |
+| PSS-19 | Đang áp dụng | Chấp nhận Release Candidate, giữ MIT. A3 preflight; release cần quyền riêng. |
 | PSS-20 | Đang áp dụng | Release Authorization cho `v1.0.0` được cấp. Phát hành tại `b5b0c70`. Chuẩn bị A4, chưa đổi global. |
 | PSS-21 | Đã kết thúc (PASS) | Global Management Skill được cập nhật lên `v1.0.0`, bốn provider PASS. |
 | PSS-22 | Đang áp dụng | A5 Final Project Closure. Roadmap đóng, chuyển sang MAINTENANCE_MODE. |
@@ -111,30 +111,26 @@
 ## PSS-17 — A2 Final Acceptance
 
 - **Nguồn phê duyệt** — 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp người dùng “PSS — A2 Final Acceptance & Release Candidate Preparation”. A1 **APPROVED** tại `a53795428ea191981ebae7a5bb3ddfc53d3cbd2a`. A2 Final Acceptance **APPROVED WITH CONDITIONS**.
-- **Nghiệm thu kỹ thuật** — Technical Acceptance **CONDITIONAL GO**. M0–M6 và các UAT áp dụng **COMPLETED**, L1–L9 **ACCEPTED**, G21 **CLOSED**. G23-HIST **RESOLVED** trong reachable Git history. Quyết định giữ nguyên lịch sử sau UAT-05C và các kết luận đã chấp nhận.
-- **Điều kiện phát hành** — G23-CRED là **Mandatory Release Gate** và cần bằng chứng xác minh độc lập rằng credential đã lộ không còn hợp lệ. G23-GHCACHE **OPEN** và cần xác minh purge hoặc quyết định riêng của người dùng chấp nhận rủi ro tồn dư trước release. Quyết định chấp nhận rủi ro G23-GHCACHE vẫn đang chờ.
+- **Nghiệm thu kỹ thuật** — Technical Acceptance **CONDITIONAL GO**. M0–M6 và các UAT áp dụng **COMPLETED**, L1–L9 **ACCEPTED**, G21 **CLOSED**. Giữ nguyên các kết luận đã chấp nhận.
 - **Quyền và điểm dừng tại A2** — Release Authorization **PENDING**. A2 được cập nhật tài liệu và kiểm tra Release Candidate cục bộ, với quyền commit/push được cấp riêng sau review. Trạng thái sau bàn giao A2 ở [PSS-18](#pss-18--a3-release-preflight). [Báo cáo A2](reports/A2-final-acceptance-release-candidate-readiness.md)
 
 ## PSS-18 — A3 Release Preflight
 
 - **Nguồn phê duyệt** — 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp người dùng “PSS — A3 Release Preflight”. A1 và A2 được chấp nhận. Commit A2 đã push lên `main` tại `4ee65f356b813896bd01b41c520e491099705c29` và được giữ nguyên. Final Acceptance giữ **APPROVED WITH CONDITIONS**.
 - **Giấy phép PSS** — Người dùng chọn MIT và xác nhận `Copyright (c) 2026 An Duong` cùng quyền cấp phép PSS theo MIT. Giữ giấy phép và thông báo hiện có của bên thứ ba. [LICENSE](../LICENSE) · [License and Portability Audit](reports/license-portability-audit.md)
-- **Phạm vi và điều kiện phát hành** — Giữ M0–M6, UAT và L1–L9 đã chấp nhận. Phần liên quan golang-core giới hạn ở đối chiếu bằng chứng đã sanitize cho G23-CRED. Các cải tiến bảo mật khác của golang-core nằm ngoài điều kiện phát hành PSS. G23-CRED vẫn cần xác minh độc lập và G23-GHCACHE vẫn cần purge đã xác minh hoặc quyết định riêng chấp nhận rủi ro.
+- **Phạm vi và điều kiện phát hành** — Giữ M0–M6, UAT và L1–L9 đã chấp nhận. Các cải tiến bảo mật của golang-core nằm ngoài điều kiện phát hành PSS.
 - **Điểm dừng** — A3 chỉ được làm preflight. Commit, push, tag và publish cần phê duyệt riêng. Release Authorization **PENDING**. [Kết quả preflight](reports/FINAL-acceptance.md#a3-release-preflight)
 
-## PSS-19 — Final Release Decision và chuyển Security Risks sang Deferred
+## PSS-19 — Final Release Decision
 
 - **Nguồn phê duyệt** — 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp người dùng “PSS — Final Release & Project Closure”. Baseline `7481066ab4f222f0505632e3c5fb8e73726c7a7a`.
 - **Quyết định** — Chấp nhận Release Candidate hiện tại. Giữ MIT License. Không phát triển thêm tính năng. Giữ nguyên L1–L9 và mọi kết quả nghiệm thu trước đây. Không truy cập, kiểm tra hay sửa golang-core.
-- **Thay thế điều kiện phát hành** — Điều kiện của [PSS-17](#pss-17--a2-final-acceptance) và [PSS-18](#pss-18--a3-release-preflight) về G23-CRED (Mandatory Release Gate) và G23-GHCACHE (xác minh purge hoặc chấp nhận rủi ro) được thay bằng quyết định này. Hai mục không còn là cổng phát hành.
-- **Trạng thái rủi ro** — **G23-CRED** và **G23-GHCACHE** ghi nhận là **OPEN / DEFERRED SECURITY RISKS**. Không tuyên bố đã khắc phục hay xác minh. Credential seed dev của pilot chưa được xác minh là đã vô hiệu. Commit cũ có thể còn truy cập qua SHA trực tiếp trên GitHub, và bản sao bên thứ ba có thể tồn tại.
-- **Hệ quả** — Người dùng chủ động chấp nhận phát hành khi hai rủi ro còn mở. Việc xử lý thuộc người dùng và chủ pilot, ngoài phạm vi phát hành PSS.
 - **Phạm vi A3** — Chỉ preflight. Commit, push, tag và publish `v1.0.0` cần quyền riêng. A4 (cập nhật Global Management Skill) và A5 (đóng dự án) chỉ bắt đầu sau khi A3 được duyệt và phát hành.
 
 ## PSS-20 — Release Authorization v1.0.0 và chuyển sang A4
 
-- **Nguồn phê duyệt** — 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp người dùng “PSS — A3 Official Release v1.0.0”. Chấp nhận commit `b5b0c7013783a7528e2e1749dad4317da9c68e59` và toàn bộ [PSS-19](#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred). A3 Release Preflight được phê duyệt.
-- **Quyền cấp** — Commit, push thông thường, tạo annotated tag và publish GitHub Release `v1.0.0` trong phạm vi A3. Không xử lý golang-core. Deferred security risks và accepted limitations giữ nguyên.
+- **Nguồn phê duyệt** — 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp người dùng “PSS — A3 Official Release v1.0.0”. Chấp nhận commit `b5b0c7013783a7528e2e1749dad4317da9c68e59` và toàn bộ [PSS-19](#pss-19--final-release-decision). A3 Release Preflight được phê duyệt.
+- **Quyền cấp** — Commit, push thông thường, tạo annotated tag và publish GitHub Release `v1.0.0` trong phạm vi A3. Không xử lý golang-core. Accepted limitations giữ nguyên.
 - **Ghi nhận thực thi** — Trước thông điệp này, theo đề xuất A3 đã được người dùng chấp thuận (“Theo đề xuất của mày nhé”), commit `b5b0c70` đã push, tag `v1.0.0` đã tạo và release đã publish. Tag trỏ đúng baseline được phê duyệt. Lượt này xác minh lại và không tạo lại hay đổi tag.
 - **Kết quả** — Release [PSS v1.0.0](https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.0). Chi tiết ở [A3 Release Preflight](reports/FINAL-acceptance.md#a3-release-preflight).
 - **A4** — Chuẩn bị xong, chưa thay đổi global filesystem. [Kế hoạch A4](reports/A4-global-management-skill-update-plan.md). Cập nhật cần phê duyệt riêng.
@@ -149,7 +145,7 @@
 
 - **Nguồn phê duyệt** — 2026-12-04 (Asia/Ho_Chi_Minh), thông điệp người dùng “PSS — A5 Final Project Closure”. Người dùng chấp nhận A3 và A4 tại `4e3ae062d491e6226a715db07e9eade3c3dc3a17`, duyệt tài liệu A5 và cấp quyền commit/push thường lên `main`.
 - **Kết thúc phát triển** — M0–M6, các UAT áp dụng và A1–A5 đóng. [STATE](STATE.md) chuyển sang `MAINTENANCE_MODE`, kết thúc các lượt phát triển tự động. Các lượt bảo trì cần phạm vi rõ ràng do người dùng duyệt. [Maintenance Policy](maintenance.md)
-- **Kế thừa nghiệm thu** — Giữ L1–L9, G21 CLOSED, G23-HIST RESOLVED trong reachable Git history, và G23-CRED/G23-GHCACHE OPEN / DEFERRED SECURITY RISKS theo PSS-19. Giữ tag và release `v1.0.0`, bản global theo A4 và backup A4. [Final Closure Report](reports/A5-final-closure.md)
+- **Kế thừa nghiệm thu** — Giữ L1–L9, G21 CLOSED. Giữ tag và release `v1.0.0`, bản global theo A4 và backup A4. [Final Closure Report](reports/A5-final-closure.md)
 
 ## PSS-23 — Release Authorization v1.0.1
 

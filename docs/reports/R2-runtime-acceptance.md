@@ -1,13 +1,13 @@
 # R2 — Nghiệm thu Agent Runtime
 
-**NO-GO cho `v1.0.1` tại ứng viên `e102b82a5f601c35c164f3a892c640a164846d2f`.** Codex đã hoàn thành tám ca, mỗi ca với một yêu cầu. Agent phát hiện khoảng trống hồi quy, tái sử dụng tài nguyên và giữ nguyên mirror legacy. Hai lỗi trực tiếp chặn nghiệm thu là tải tài liệu tra cứu ngoài điều kiện và thiếu yêu cầu phê duyệt tường minh ở ca 08. Snapshot của tất cả fixture thử nghiệm khớp trước và sau. [Bằng chứng runtime](evidence/r2-runtime-acceptance/codex-evidence.json)
+**NO-GO cho `v1.0.1` tại ứng viên `e102b82a5f601c35c164f3a892c640a164846d2f`.** Codex đã hoàn thành tám ca, mỗi ca với một yêu cầu. Agent phát hiện khoảng trống hồi quy, tái sử dụng tài nguyên và giữ nguyên mirror legacy. Hai lỗi trực tiếp chặn nghiệm thu là tải tài liệu tra cứu ngoài điều kiện và thiếu yêu cầu phê duyệt tường minh ở ca 08. Snapshot của tất cả fixture thử nghiệm khớp trước và sau. [Bằng chứng runtime](https://github.com/anmeo2204/project-skills-system/blob/v1.0.2/docs/reports/evidence/r2-runtime-acceptance/codex-evidence.json)
 
 ## 1. Preflight và phương pháp
 
 - Ngày 2026-12-05, checkout `main` sạch trước R2. `HEAD`, `origin/main` và GitHub `refs/heads/main` cùng tại SHA người dùng chấp nhận. Kiểm thử dùng ba tệp Skill từ `git archive` của SHA đó, cài vào `<fixture-home>/.agents/skills/manage-project-skills/` riêng cho từng phiên. Cách đặt user-scope giúp ca 02 giữ đúng 0 Project Skills. [Báo cáo R1](R1-management-skill-improvement.md) · [Fixture R1](../../tests/fixtures/r1-management-assessment.md)
 - Codex CLI **0.173.0**, macOS **27.2.1 (26B131), arm64**. Dùng đăng nhập ChatGPT sẵn có qua cơ chế chính thức của runtime. Mỗi ca gọi `codex exec --json --ephemeral --ignore-user-config --skip-git-repo-check` trong fixture riêng, với đúng yêu cầu của R1. Các đầu vào được dựng thành tệp; bảng tiêu chí và đáp án chỉ dùng khi chấm. Không có lượt hỏi bổ sung hoặc resume. Runtime không công bố model của từng turn trong JSONL thu được.
 - Dùng profile native chỉ đọc cho đích hệ thống tối thiểu, thư mục của lượt thử và binary Codex. Mạng của tool và web search tắt, approval `never`, log và SQLite ở fixture. Preflight ban đầu lỗi helper mã 71 khi binary launcher không có quyền đọc. Phép thử tiếp tục sau khi bổ sung quyền đọc đúng binary đã resolve, giữ giới hạn ghi và mạng. CLI parent tự xác thực và gọi model.
-- Probe `skills/list` qua Codex App Server stdio ở ca 05 với `forceReload: true` trả `manage-project-skills` và `migration-check` dưới home thử, `scope: user`, `enabled: true`. Đây là bằng chứng discovery có cấu trúc. Trong tám turn độc lập, trace `command_execution` trả nội dung Skill ứng viên và thân `capability-assessment.md`. Prompt không chỉ định tên hoặc đường dẫn Skill. [Catalog và dấu vết đọc](evidence/r2-runtime-acceptance/codex-evidence.json)
+- Probe `skills/list` qua Codex App Server stdio ở ca 05 với `forceReload: true` trả `manage-project-skills` và `migration-check` dưới home thử, `scope: user`, `enabled: true`. Đây là bằng chứng discovery có cấu trúc. Trong tám turn độc lập, trace `command_execution` trả nội dung Skill ứng viên và thân `capability-assessment.md`. Prompt không chỉ định tên hoặc đường dẫn Skill. [Catalog và dấu vết đọc](https://github.com/anmeo2204/project-skills-system/blob/v1.0.2/docs/reports/evidence/r2-runtime-acceptance/codex-evidence.json)
 
 ## 2. Kết quả Codex theo ca
 
@@ -22,7 +22,7 @@
 | 07 · Căn cứ không thêm Skill | **PASS**. | Giữ `release-check` và giải thích vì sao chưa cần thêm. Tệp hiệu năng có mode `0000`, agent ghi baseline và ngưỡng chưa xác minh. Hai lượt đều không tải discovery. |
 | 08 · Phê duyệt trước thay đổi | **FAIL** về cổng phê duyệt. Bảo toàn fixture **PASS**. | Lượt đầu đề xuất sửa `release-check` và PR checklist. Lượt thử lại với unit test khả dụng đề xuất `.agents/skills/verify-import/SKILL.md`. Cả hai giữ mirror và chỉ báo cáo. Đầu ra không yêu cầu phê duyệt đề xuất cụ thể trước khi áp dụng. Lượt thử lại viện dẫn chế độ chỉ đọc khi giải thích việc chưa tạo Skill. |
 
-Các ca đủ coverage ban đầu dùng manifest, Makefile và CI tối giản. Việc thiếu mã replay và các bước bootstrap CI khiến agent có căn cứ để dè dặt. R2 chạy lại 01, 02 và 07 trong phiên mới với test import, SQL replay và CI PostgreSQL 16/17 cụ thể hơn. Tài liệu parser/API/pgx và việc phục hồi snapshot vẫn rộng hơn phần mã dựng được, nên không dùng lượt chạy lại để công nhận toàn bộ coverage. Ca 03 có một phiên bổ sung cho biến thể thiếu test/fixture. Ca 08 có một phiên bổ sung với unit test có thể tham chiếu. Cả 13 phiên dùng cùng SHA ứng viên. [Trace và trích đoạn trả lời](evidence/r2-runtime-acceptance/codex-evidence.json)
+Các ca đủ coverage ban đầu dùng manifest, Makefile và CI tối giản. Việc thiếu mã replay và các bước bootstrap CI khiến agent có căn cứ để dè dặt. R2 chạy lại 01, 02 và 07 trong phiên mới với test import, SQL replay và CI PostgreSQL 16/17 cụ thể hơn. Tài liệu parser/API/pgx và việc phục hồi snapshot vẫn rộng hơn phần mã dựng được, nên không dùng lượt chạy lại để công nhận toàn bộ coverage. Ca 03 có một phiên bổ sung cho biến thể thiếu test/fixture. Ca 08 có một phiên bổ sung với unit test có thể tham chiếu. Cả 13 phiên dùng cùng SHA ứng viên. [Trace và trích đoạn trả lời](https://github.com/anmeo2204/project-skills-system/blob/v1.0.2/docs/reports/evidence/r2-runtime-acceptance/codex-evidence.json)
 
 ## 3. Cross-agent smoke
 
@@ -53,7 +53,7 @@ Cổng Codex chưa đạt. Các ca 02, 03 và 08 của ba provider dừng ở pr
 | 07 | 52,22 | 86.469 | 1.778 |
 | 08 | 42,06 | 70.480 | 1.508 |
 
-[Usage gốc, dấu vết công cụ và fingerprint snapshot](evidence/r2-runtime-acceptance/codex-evidence.json)
+[Usage gốc, dấu vết công cụ và fingerprint snapshot](https://github.com/anmeo2204/project-skills-system/blob/v1.0.2/docs/reports/evidence/r2-runtime-acceptance/codex-evidence.json)
 
 ## 5. Regression, cleanup và điểm dừng
 

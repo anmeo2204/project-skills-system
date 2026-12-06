@@ -6,7 +6,7 @@
 **Pilot** — golang-core `b173526` · CWD Git root  
 **Runtime** — Paseo Desktop CLI `0.18.1`
 
-Evidence: [`docs/reports/evidence/negative-skill-selection/`](evidence/negative-skill-selection/)
+Evidence: [`v1.0.2:docs/reports/evidence/negative-skill-selection/`](https://github.com/anmeo2204/project-skills-system/tree/v1.0.2/docs/reports/evidence/negative-skill-selection/)
 
 ## 1. Task (unrelated to security)
 

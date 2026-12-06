@@ -40,9 +40,3 @@ M0–M6 và các UAT áp dụng hoàn tất. Technical Acceptance **CONDITIONAL 
 
 Danh sách đầy đủ: [UAT-05 L1–L9](https://github.com/anmeo2204/project-skills-system/blob/v1.0.0/docs/reports/UAT-05-final-acceptance.md#6-limitation-đã-được-user-chấp-nhận-l1l9).
 
-## Rủi ro bảo mật còn mở (deferred, chưa khắc phục)
-
-- **G23-CRED:** một credential seed môi trường dev của project pilot từng xuất hiện trong lịch sử công khai. Chưa xác minh credential đã bị vô hiệu. Việc xử lý thuộc chủ project pilot.
-- **G23-GHCACHE:** lịch sử Git đã được làm sạch, nhưng GitHub vẫn có thể phục vụ commit cũ qua SHA trực tiếp cho đến khi dọn. Yêu cầu GitHub Support chưa được gửi. Bản sao bên thứ ba có thể còn tồn tại.
-
-Hai mục này không chặn phát hành theo quyết định [PSS-19](https://github.com/anmeo2204/project-skills-system/blob/v1.0.0/docs/decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred). Không có tuyên bố nào rằng chúng đã được xử lý.

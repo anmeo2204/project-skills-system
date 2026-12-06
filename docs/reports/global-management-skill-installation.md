@@ -8,7 +8,7 @@
 **Giữ bản cài** — Có. Không cleanup vì đây là tài nguyên pilot thực tế.  
 **Điểm dừng** — Trước UAT-03 Skill Management và UAT-04 Development Task.
 
-Evidence: [`docs/reports/evidence/global-mgmt-skill/`](evidence/global-mgmt-skill/) · Onboarding: [real-project-pilot-onboarding.md](real-project-pilot-onboarding.md)
+Evidence: [`v1.0.2:docs/reports/evidence/global-mgmt-skill/`](https://github.com/anmeo2204/project-skills-system/tree/v1.0.2/docs/reports/evidence/global-mgmt-skill/) · Onboarding: [real-project-pilot-onboarding.md](real-project-pilot-onboarding.md)
 
 ## 1. Pilot evidence sync — golang-core
 
@@ -67,14 +67,14 @@ Fixture run: `<TMP_FIXTURE>` với `project-a` và `project-b` (workspace initia
 
 | Ca | Agent | Evidence |
 | --- | --- | --- |
-| Catalog A/B | Codex | `evidence/global-mgmt-skill/codex-catalog-summary.json`, `*-excerpt.json` |
-| Inventory A | Codex | `evidence/global-mgmt-skill/codex-v3-exec-a.jsonl` |
-| Reuse B | Codex | `evidence/global-mgmt-skill/codex-v4-reuse-b.jsonl` |
-| Catalog A | Cursor | `evidence/global-mgmt-skill/cursor-v1-catalog-a.stream.jsonl` — marker `USER_SCOPE_MANAGE_PROJECT_SKILLS`, `tool_calls=0` |
-| Load A | Cursor | `evidence/global-mgmt-skill/cursor-v2-load-a.stream.jsonl` — chỉ đọc canonical `SKILL.md` |
-| Inventory A | Cursor | `evidence/global-mgmt-skill/cursor-v3-exec-a.stream.jsonl` |
-| Reuse B | Cursor | `evidence/global-mgmt-skill/cursor-v4-reuse-b.stream.jsonl` |
-| Trace summary | Cursor | `evidence/global-mgmt-skill/cursor-trace-summary.json` |
+| Catalog A/B | Codex | `v1.0.2:docs/reports/evidence/global-mgmt-skill/codex-catalog-summary.json`, `*-excerpt.json` |
+| Inventory A | Codex | `v1.0.2:docs/reports/evidence/global-mgmt-skill/codex-v3-exec-a.jsonl` |
+| Reuse B | Codex | `v1.0.2:docs/reports/evidence/global-mgmt-skill/codex-v4-reuse-b.jsonl` |
+| Catalog A | Cursor | `v1.0.2:docs/reports/evidence/global-mgmt-skill/cursor-v1-catalog-a.stream.jsonl` — marker `USER_SCOPE_MANAGE_PROJECT_SKILLS`, `tool_calls=0` |
+| Load A | Cursor | `v1.0.2:docs/reports/evidence/global-mgmt-skill/cursor-v2-load-a.stream.jsonl` — chỉ đọc canonical `SKILL.md` |
+| Inventory A | Cursor | `v1.0.2:docs/reports/evidence/global-mgmt-skill/cursor-v3-exec-a.stream.jsonl` |
+| Reuse B | Cursor | `v1.0.2:docs/reports/evidence/global-mgmt-skill/cursor-v4-reuse-b.stream.jsonl` |
+| Trace summary | Cursor | `v1.0.2:docs/reports/evidence/global-mgmt-skill/cursor-trace-summary.json` |
 
 ## 6. Preservation verification
 
@@ -88,7 +88,7 @@ Fixture run: `<TMP_FIXTURE>` với `project-a` và `project-b` (workspace initia
 | golang-core HEAD / working tree | `938dcab` / sạch |
 | Provider config / Keychain / Paseo | Không đụng |
 
-Chi tiết: `evidence/global-mgmt-skill/preservation.json`.
+Chi tiết: `v1.0.2:docs/reports/evidence/global-mgmt-skill/preservation.json`.
 
 ## 7. Rollback plan (chỉ khi cần — chưa thực hiện)
 

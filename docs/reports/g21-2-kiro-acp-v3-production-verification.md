@@ -6,7 +6,7 @@
 **Binary** — `kiro-cli 3.8.2` · Paseo Desktop CLI `0.18.1`  
 **Pilot cwd** — `<PILOT_REPO>`
 
-Evidence: [`docs/reports/evidence/g21-2-kiro-acp-v3-prod/`](evidence/g21-2-kiro-acp-v3-prod/)  
+Evidence: [`v1.0.2:docs/reports/evidence/g21-2-kiro-acp-v3-prod/`](https://github.com/anmeo2204/project-skills-system/tree/v1.0.2/docs/reports/evidence/g21-2-kiro-acp-v3-prod/)  
 Prior: [G21](kiro-acp-engine-verification.md) · [G21.1](g21-kiro-acp-v3-remediation-preflight.md)
 
 ## 1. Phase 1 — Preflight
@@ -89,7 +89,6 @@ Production hiện tại = **baseline G21.1 / Case B** trở lại. Daemon restar
 | ID | Disposition |
 | --- | --- |
 | G22 stale UAT state wording | **REQUIRED BEFORE RELEASE** |
-| G23 evidence sanitization | **REQUIRED BEFORE RELEASE** — evidence lượt này đã sanitize path user, email, UUID/session ids trước commit; public repo |
 
 Không reopen milestone đã GO. Không rewrite git history.
 

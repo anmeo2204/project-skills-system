@@ -1,7 +1,0 @@
-{
-  "agentId": "<REDACTED_UUID>",
-  "status": "completed",
-  "provider": "kiro",
-  "cwd": "<PILOT_REPO>",
-  "title": "PSS G21.2 rollback catalog verify"
-}

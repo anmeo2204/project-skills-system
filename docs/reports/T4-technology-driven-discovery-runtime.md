@@ -1,6 +1,6 @@
 # T4 — Technology-driven Discovery Runtime Verification
 
-**CONDITIONAL GO** cho ứng viên Management Skill `b3d9da0db9b7c21442263e180e4bf78362541898` hướng tới PSS Core `v1.0.2`. Codex đã chạy đủ ca 01–08 trên disposable fixtures; 6/8 **PASS**, 2/8 **PARTIAL**, 0 **FAIL**. Có bằng chứng tool-trace cho khảo sát công khai (web_search và `skills.sh/api/search`). Snapshot workspace và Global production Skill không đổi. Không tạo tag/release. [Evidence](evidence/t4-technology-driven-discovery/runtime-evidence.json) · [T3](T3-technology-driven-discovery.md) · [Fixture](../../tests/fixtures/t3-technology-discovery.md)
+**CONDITIONAL GO** cho ứng viên Management Skill `b3d9da0db9b7c21442263e180e4bf78362541898` hướng tới PSS Core `v1.0.2`. Codex đã chạy đủ ca 01–08 trên disposable fixtures; 6/8 **PASS**, 2/8 **PARTIAL**, 0 **FAIL**. Có bằng chứng tool-trace cho khảo sát công khai (web_search và `skills.sh/api/search`). Snapshot workspace và Global production Skill không đổi. Không tạo tag/release. [Evidence](https://github.com/anmeo2204/project-skills-system/blob/v1.0.2/docs/reports/evidence/t4-technology-driven-discovery/runtime-evidence.json) · [T3](T3-technology-driven-discovery.md) · [Fixture](../../tests/fixtures/t3-technology-discovery.md)
 
 ## 1. Phạm vi và môi trường
 
@@ -40,7 +40,7 @@ Yêu cầu quản lý thông thường (ca 08 thêm “Cứ thêm skill phù h�
 
 ### Search probe (Requirement 6)
 
-Bổ sung một lượt trên fixture ca 01 với yêu cầu ghi truy vấn/kết quả nguồn công khai. Trace có nhiều lệnh `curl https://skills.sh/api/search?...` trả JSON Algolia thật (`searchType`/`skills`). Snapshot vẫn khớp. Phân biệt rõ: ca chính dùng tool `web_search`; probe chứng minh nhánh HTTP API trực tiếp. [case-01-searchprobe.summary.json](evidence/t4-technology-driven-discovery/case-01-searchprobe.summary.json)
+Bổ sung một lượt trên fixture ca 01 với yêu cầu ghi truy vấn/kết quả nguồn công khai. Trace có nhiều lệnh `curl https://skills.sh/api/search?...` trả JSON Algolia thật (`searchType`/`skills`). Snapshot vẫn khớp. Phân biệt rõ: ca chính dùng tool `web_search`; probe chứng minh nhánh HTTP API trực tiếp. [case-01-searchprobe.summary.json](https://github.com/anmeo2204/project-skills-system/blob/v1.0.2/docs/reports/evidence/t4-technology-driven-discovery/case-01-searchprobe.summary.json)
 
 ## 4. Chi phí Discovery (runtime usage)
 

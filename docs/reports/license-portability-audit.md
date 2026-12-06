@@ -5,7 +5,7 @@
 **Baseline PSS** — `5c1105c` (audit ban đầu) → `2daccde` (UAT-05 closure)  
 **Package** — `.agents/skills/golang-security` on golang-core · frontmatter version `1.2.2` · author `samber`
 
-Evidence: [`docs/reports/evidence/license-portability/`](evidence/license-portability/)
+Evidence: [`v1.0.2:docs/reports/evidence/license-portability/`](https://github.com/anmeo2204/project-skills-system/tree/v1.0.2/docs/reports/evidence/license-portability/)
 
 ## 1. Upstream license
 

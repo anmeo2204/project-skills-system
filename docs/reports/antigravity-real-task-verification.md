@@ -6,7 +6,7 @@
 **Runtime** — Paseo Desktop CLI `0.18.1` · `agy` `1.5.24` · model `gemini-4-neon`  
 **Pilot cwd** — `<PILOT_REPO>` · HEAD `b173526` (git clean sau review)
 
-Evidence: [`docs/reports/evidence/g21-closure-antigravity/`](evidence/g21-closure-antigravity/)  
+Evidence: [`v1.0.2:docs/reports/evidence/g21-closure-antigravity/`](https://github.com/anmeo2204/project-skills-system/tree/v1.0.2/docs/reports/evidence/g21-closure-antigravity/)  
 Related: [G21 Closure](g21-closure.md)
 
 ## 1. Constraints honored
@@ -42,7 +42,7 @@ Prompt **did not** name `golang-security` or its path.
 | 6 | Actual application of skill instructions | **PASS** | **Runtime + output:** reference domains were read; findings use STRIDE/DREAD severity framing, cookie/header/secrets/logging concerns aligned with loaded references; `go test -race` and `gosec`/`govulncheck` availability checks match skill tooling guidance. |
 | 7 | Review output quality | **PASS** | Structured findings F-01…F-06 with severity, affected paths, and code evidence; scope limited to backend login; no remediation edits. |
 
-Full matrix JSON: `evidence/g21-closure-antigravity/verification-matrix.json` · tool timeline: `phase2-review.tool-timeline.json`.
+Full matrix JSON: `v1.0.2:docs/reports/evidence/g21-closure-antigravity/verification-matrix.json` · tool timeline: `phase2-review.tool-timeline.json`.
 
 ## 4. Permission behavior
 

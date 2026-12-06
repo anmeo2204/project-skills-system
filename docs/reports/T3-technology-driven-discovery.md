@@ -57,7 +57,7 @@ Không thêm reference mới: Progressive Loading vẫn còn đủ với hai t�
 - **Global Skill chưa cập nhật:** production global vẫn là hành vi v1.0.1 cho đến khi có phê duyệt phân phối riêng.
 - **Không có persistent survey state:** bằng chứng “đã khảo sát” phụ thuộc báo cáo/phiên/tài liệu project; có thể khảo sát lại nếu thiếu bằng chứng.
 - **Walkthrough ≠ runtime agent:** T4 cần xác minh selection/loading/báo cáo trên agent thật và snapshot không ghi khi chưa duyệt.
-- Kế thừa L1–L9 và G23-CRED/G23-GHCACHE deferred theo Maintenance Policy.
+- Kế thừa L1–L9 theo Maintenance Policy.
 
 ## 5. Đề xuất phạm vi T4 Runtime Verification
 

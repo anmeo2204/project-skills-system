@@ -14,7 +14,7 @@
 
 ## Evidence preserved
 
-Sanitized streams + `trace-summary.json` tại `docs/reports/evidence/g05-alt3-step2/` (email redacted; không copy credential).
+Sanitized streams + `trace-summary.json` tại `v1.0.2:docs/reports/evidence/g05-alt3-step2/` (email redacted; không copy credential).
 
 ### Trace boundary review (quan sát được)
 

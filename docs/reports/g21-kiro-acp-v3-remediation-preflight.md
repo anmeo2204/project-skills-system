@@ -6,7 +6,7 @@
 **Binary** — `kiro-cli 3.8.2` · Paseo Desktop `0.18.1`  
 **Phạm vi** — Read-only / isolated ACP. Không đổi production config, không restart daemon, không sửa Flowly/PSS Core/golang-core, không skill copy/symlink.
 
-Evidence: [`docs/reports/evidence/g21-1-kiro-acp-v3-preflight/`](evidence/g21-1-kiro-acp-v3-preflight/) · Prior: [G21 Verification](kiro-acp-engine-verification.md)
+Evidence: [`v1.0.2:docs/reports/evidence/g21-1-kiro-acp-v3-preflight/`](https://github.com/anmeo2204/project-skills-system/tree/v1.0.2/docs/reports/evidence/g21-1-kiro-acp-v3-preflight/) · Prior: [G21 Verification](kiro-acp-engine-verification.md)
 
 ## 1. Current Paseo Kiro launch
 

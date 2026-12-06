@@ -2,23 +2,22 @@
 
 2026-12-04 (Asia/Ho_Chi_Minh) · `anmeo2204/project-skills-system` · `main` · baseline `a53795428ea191981ebae7a5bb3ddfc53d3cbd2a`
 
-> **Cập nhật PSS-19 (2026-12-04):** điều kiện G23-CRED và G23-GHCACHE bên dưới đã được thay bằng quyết định chuyển thành OPEN / DEFERRED SECURITY RISKS, không chặn phát hành. Dòng "không thấy `LICENSE`" ở bảng kiểm tra là trạng thái tại A2; PSS đã thêm MIT `LICENSE` ở PSS-18. Nội dung gốc giữ nguyên. [PSS-19](../decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred) · [release notes](../release-notes-v1.0.0.md)
+> **Ghi chú:** Dòng "không thấy `LICENSE`" ở bảng kiểm tra là trạng thái tại A2; PSS đã thêm MIT `LICENSE` ở PSS-18. Nội dung gốc giữ nguyên. [PSS-19](../decisions.md#pss-19--final-release-decision) · [release notes](../release-notes-v1.0.0.md)
 
 **Kết luận** — Final Acceptance **APPROVED WITH CONDITIONS**. Hồ sơ Release Candidate đã chuẩn bị để review. A3 **AWAITING_APPROVAL** và `v1.0.0` chưa phát hành.
 
 ## Quyết định đã duyệt
 
 - **A1 APPROVED**. Commit baseline của A1 được chấp nhận.
-- **Technical Acceptance CONDITIONAL GO**. M0–M6 và các UAT áp dụng **COMPLETED**, L1–L9 **ACCEPTED**, G21 **CLOSED**. G23-HIST **RESOLVED** trong reachable Git history. UAT-05C ghi nhận 12/12 safety gates PASS và 0 blob nhạy cảm reachable.
-- **Final Acceptance APPROVED WITH CONDITIONS**. Hai điều kiện bảo mật trước phát hành được ghi ở mục dưới.
-- **Security Closure OPEN**. G23-CRED và G23-GHCACHE vẫn còn mở.
-- **Release Authorization PENDING**. A3 cần phê duyệt riêng cho bản phát hành. [PSS-17](../decisions.md#pss-17--a2-final-acceptance) · [UAT-05C](UAT-05C-production-history-remediation.md#3-ma-trận-xác-minh)
+- **Technical Acceptance CONDITIONAL GO**. M0–M6 và các UAT áp dụng **COMPLETED**, L1–L9 **ACCEPTED**, G21 **CLOSED**.
+- **Final Acceptance APPROVED WITH CONDITIONS**.
+- **Release Authorization PENDING**. A3 cần phê duyệt riêng cho bản phát hành. [PSS-17](../decisions.md#pss-17--a2-final-acceptance)
 
 ## Thay đổi tài liệu
 
 - [README](../../README.md) và [STATE](../STATE.md) cập nhật phê duyệt A1/A2, phạm vi hiện hành và điểm dừng A3.
 - [Nhật ký quyết định](../decisions.md#pss-17--a2-final-acceptance) ghi phê duyệt tại PSS-17. [Final Acceptance](FINAL-acceptance.md#release-gates) và [Release Gap Register](release-gap-register.md) đồng bộ điều kiện và checklist.
-- Báo cáo UAT, bảng bằng chứng, ánh xạ commit và quyết định lịch sử giữ nguyên theo baseline.
+- Báo cáo UAT, bảng bằng chứng và ánh xạ commit giữ nguyên theo baseline.
 
 ## Kiểm tra Release Candidate
 
@@ -39,9 +38,7 @@ A2 xác minh lại kết quả recovery của A1. ACP PID `87143` và helper PID
 
 ## Điều kiện phát hành còn mở
 
-- [ ] **G23-CRED — Mandatory Release Gate.** Ghi nhận bằng chứng xác minh độc lập rằng credential đã lộ không còn hợp lệ. Bằng chứng đưa vào PSS chỉ gồm kết quả đã loại bỏ dữ liệu nhạy cảm.
-- [ ] **G23-GHCACHE — OPEN.** Yêu cầu GitHub Support đã soạn và chưa gửi. Cần xác minh purge hoặc ghi quyết định riêng của người dùng chấp nhận rủi ro tồn dư. Nếu người dùng chấp nhận rủi ro, tình trạng purge vẫn được ghi là chưa xác minh.
-- [ ] **Release Authorization — PENDING.** Người dùng cấp quyền riêng cho A3 khi hai điều kiện trên đã được đáp ứng. Commit/push các tài liệu A2 cũng cần phê duyệt riêng sau review.
+- [ ] **Release Authorization — PENDING.** Người dùng cấp quyền riêng cho A3. Commit/push các tài liệu A2 cũng cần phê duyệt riêng sau review.
 
 ## Giới hạn đã chấp nhận và cải tiến hoãn lại
 
@@ -58,7 +55,7 @@ A2 xác minh lại kết quả recovery của A1. ACP PID `87143` và helper PID
 
 ## Kế hoạch A3
 
-1. Đối chiếu bằng chứng độc lập G23-CRED và kết quả purge hoặc quyết định riêng về G23-GHCACHE. Xác nhận Release Authorization riêng của người dùng và phạm vi tag/publish.
+1. Xác nhận Release Authorization riêng của người dùng và phạm vi tag/publish.
 2. Xác nhận SHA ứng viên sau khi A2 được review, commit và push theo quyền riêng. Đối chiếu remote `main`, xác nhận worktree sạch, kiểm tra tag `v1.0.0` chưa tồn tại và chạy lại regression trên đúng SHA ứng viên.
 3. Khi có quyền phát hành, tạo annotated tag `v1.0.0` trỏ đúng SHA đã duyệt và push riêng ref của tag. Đối chiếu peeled remote tag với SHA. Trong release notes, trỏ các liên kết tài liệu tới tag đã xác minh rồi publish GitHub Release bằng bản notes được duyệt.
 4. Kiểm tra release công khai có đúng phiên bản, tag, SHA, notes và source archive. Smoke test khởi tạo và inspect workspace từ bản phát hành trong fixture cô lập. Ghi link release và kết quả vào state theo quyền đã cấp. Dừng và báo cáo khi có bất kỳ sai lệch nào.

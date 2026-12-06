@@ -65,7 +65,6 @@ Ba tệp (không thay đổi so với ứng viên `7363e23`):
 
 - **L1–L9** đã chấp nhận từ `v1.0.0`.
 - **R2.3:** discovery catalog native của Kiro qua Paseo production chưa xác minh; Antigravity qua Paseo có thể cần permit tool chỉ đọc và dọn brain artifact.
-- **G23-CRED**, **G23-GHCACHE:** OPEN / DEFERRED SECURITY RISKS — không chặn phát hành, chưa khắc phục.
 
 ---
 

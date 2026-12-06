@@ -4,7 +4,7 @@
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)  
 **Nguồn** — tag `v1.0.0`, commit `b5b0c7013783a7528e2e1749dad4317da9c68e59`  
 **Kế hoạch đã duyệt** — [A4 plan](A4-global-management-skill-update-plan.md), phê duyệt theo đề xuất mặc định: ghi hai tệp, stage rồi `mv`, rollback nếu kiểm nội dung hoặc phạm vi thất bại. [PSS-21](../decisions.md#pss-21--a4-global-management-skill-update)  
-**Evidence** — [native-discovery-summary.json](evidence/a4-global-skill-update/native-discovery-summary.json) · [diff](evidence/a4-global-skill-update/global-to-v1.0.0.diff)
+**Evidence** — [native-discovery-summary.json](https://github.com/anmeo2204/project-skills-system/blob/v1.0.2/docs/reports/evidence/a4-global-skill-update/native-discovery-summary.json) · [diff](https://github.com/anmeo2204/project-skills-system/blob/v1.0.2/docs/reports/evidence/a4-global-skill-update/global-to-v1.0.0.diff)
 
 ## 1. Thực hiện
 
@@ -51,4 +51,4 @@ Fixture không bị sửa. Fixture tạm đã được xóa.
 
 ## 5. Trạng thái
 
-A4 **COMPLETED**. Deferred security risks (G23-CRED, G23-GHCACHE) và L1–L9 giữ nguyên. Bước tiếp theo là A5 Project Closure, cần phê duyệt trước khi bắt đầu.
+A4 **COMPLETED**. L1–L9 giữ nguyên. Bước tiếp theo là A5 Project Closure, cần phê duyệt trước khi bắt đầu.

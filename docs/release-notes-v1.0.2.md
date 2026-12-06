@@ -80,6 +80,3 @@ Giữ L1–L9 từ `v1.0.0`/`v1.0.1`, cộng:
 - Same-session continuity đã chứng minh trên Codex recorded build/model; chưa mở rộng provider khác trong phạm vi T4.3.
 - T4.2 D/E có giá trị bằng chứng hẹp hơn T4.3; T4.3 đóng gap continuity.
 
-## Rủi ro bảo mật còn mở (deferred, chưa khắc phục)
-
-- **G23-CRED** và **G23-GHCACHE** — OPEN / DEFERRED theo [PSS-19](https://github.com/anmeo2204/project-skills-system/blob/v1.0.1/docs/decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred). Không chặn phát hành. Không tuyên bố đã xử lý.

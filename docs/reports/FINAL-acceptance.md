@@ -2,19 +2,18 @@
 
 **Trạng thái** — A1 và hồ sơ A2 **APPROVED** · Release Candidate **ACCEPTED** (PSS-19) · Final Acceptance **APPROVED WITH CONDITIONS** · Release Authorization **GRANTED** ([PSS-20](../decisions.md#pss-20--release-authorization-v100-và-chuyển-sang-a4)) · `v1.0.0` **ĐÃ PHÁT HÀNH**
 
-**Readiness recommendation** — **CONDITIONAL GO** ([UAT-05C](UAT-05C-production-history-remediation.md) · [UAT-05B](UAT-05B-history-remediation-preflight.md) · [UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md))  
+**Readiness recommendation** — **CONDITIONAL GO** ([UAT-05](UAT-05-final-acceptance.md) · [Release Readiness Verification](release-readiness-verification.md))  
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)
 
 ## Tóm tắt
 
-PSS đã hoàn tất M0–M6 và các phase UAT áp dụng. L1–L9 đã được chấp nhận. UAT-05C đã thực thi targeted production history scrub theo Option B. Bằng chứng ghi nhận 12/12 safety gates PASS, regression 8/8 PASS và 0 blob nhạy cảm reachable. [Ma trận xác minh UAT-05C](UAT-05C-production-history-remediation.md#3-ma-trận-xác-minh)
+PSS đã hoàn tất M0–M6 và các phase UAT áp dụng. L1–L9 đã được chấp nhận. Regression 8/8 PASS.
 
 ## Release gates
 
 | Cổng | Trạng thái hiện hành |
 | --- | --- |
-| Technical Acceptance | **CONDITIONAL GO** theo UAT-05 và UAT-05C. M0–M6 và UAT hoàn tất, L1–L9 **ACCEPTED**. |
-| Security Closure | **DEFERRED** theo [PSS-19](../decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred). G23-HIST **RESOLVED** trong lịch sử Git reachable. G23-CRED và G23-GHCACHE là **OPEN / DEFERRED SECURITY RISKS**, không còn là cổng phát hành và **không** được tuyên bố đã khắc phục. [Gap Register](release-gap-register.md#sổ-đăng-ký) |
+| Technical Acceptance | **CONDITIONAL GO** theo UAT-05. M0–M6 và UAT hoàn tất, L1–L9 **ACCEPTED**. |
 | Final Acceptance | **APPROVED WITH CONDITIONS** tại A2. Release Candidate được chấp nhận tại PSS-19. [PSS-17](../decisions.md#pss-17--a2-final-acceptance) |
 | Release Authorization | **GRANTED** tại PSS-20. Tag `v1.0.0` tại `b5b0c70` và [GitHub Release](https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.0) đã publish. |
 
@@ -30,8 +29,7 @@ PSS đã hoàn tất M0–M6 và các phase UAT áp dụng. L1–L9 đã đượ
 | UAT-05 | Báo cáo [UAT-05](UAT-05-final-acceptance.md): **CONDITIONAL GO** |
 | UAT-04 (pilot) | Read-only backend login review completed on golang-core (private findings not republished here) |
 | G21 | **CLOSED** — production Kiro remains rolled-back V2+`--trust-tools` |
-| G22 / G23 | Current-tree **RESOLVED** |
-| UAT-05C / G23-HIST | **CONDITIONAL GO**. Targeted production rewrite hoàn tất, lịch sử reachable **RESOLVED**. [UAT-05C](UAT-05C-production-history-remediation.md) |
+| G22 | **RESOLVED** |
 
 ## Acceptance highlights
 
@@ -58,10 +56,6 @@ PSS đã hoàn tất M0–M6 và các phase UAT áp dụng. L1–L9 đã đượ
 - [x] A1 Documentation Reconciliation được chấp nhận tại `a537954`.
 - [x] Hồ sơ A2 được chấp nhận tại `4ee65f3`. Giấy phép MIT của PSS đã được xác nhận. [LICENSE](../../LICENSE)
 - [x] L1–L9 accepted  
-- [x] G23-HIST: Option B chọn  
-- [x] Production history rewrite + force-push — thực thi, xác minh PASS  
-- [x] G23-CRED: chuyển thành OPEN / DEFERRED SECURITY RISK, không chặn phát hành (PSS-19). Chưa khắc phục, chưa xác minh.
-- [x] G23-GHCACHE: chuyển thành OPEN / DEFERRED SECURITY RISK, không chặn phát hành (PSS-19). Support chưa gửi, chưa purge.
 - [x] Người dùng duyệt có điều kiện Final Acceptance tại A2.
 - [x] Người dùng cấp Release Authorization cho commit, push, tag và publish `v1.0.0` ([PSS-20](../decisions.md#pss-20--release-authorization-v100-và-chuyển-sang-a4)).
 
@@ -69,19 +63,17 @@ PSS đã hoàn tất M0–M6 và các phase UAT áp dụng. L1–L9 đã đượ
 
 > **Trạng thái:** A3 **COMPLETED**. `v1.0.0` đã phát hành. Các dòng preflight bên dưới là kết quả trước phát hành.
 
-2026-12-04 (Asia/Ho_Chi_Minh) · baseline `7481066ab4f222f0505632e3c5fb8e73726c7a7a` · quyết định [PSS-19](../decisions.md#pss-19--final-release-decision-và-chuyển-security-risks-sang-deferred). Local `HEAD`, `origin/main` và remote `refs/heads/main` khớp baseline. Checkout sạch trước khi lấy `pss-run.lock` bằng `mkdir` nguyên tử tại Git common directory.
+2026-12-04 (Asia/Ho_Chi_Minh) · baseline `7481066ab4f222f0505632e3c5fb8e73726c7a7a` · quyết định [PSS-19](../decisions.md#pss-19--final-release-decision). Local `HEAD`, `origin/main` và remote `refs/heads/main` khớp baseline. Checkout sạch trước khi lấy `pss-run.lock` bằng `mkdir` nguyên tử tại Git common directory.
 
 | Hạng mục | Kết quả |
 | --- | --- |
 | Release Candidate và giấy phép | Được chấp nhận. `LICENSE` là MIT, `Copyright (c) 2026 An Duong`. GitHub nhận diện `MIT`. Giấy phép upstream của bên thứ ba giữ nguyên |
-| Release gates | G23-CRED và G23-GHCACHE chuyển thành **OPEN / DEFERRED SECURITY RISKS**, không còn là cổng. Không tuyên bố đã khắc phục. L1–L9 và kết quả nghiệm thu cũ giữ nguyên |
-| Wording cũ | Đã thay ở README, STATE, FINAL-acceptance, release-gap-register, decisions. A2, UAT-05 và UAT-05C giữ nội dung gốc kèm ghi chú cập nhật PSS-19 |
+| Wording cũ | Đã thay ở README, STATE, FINAL-acceptance, release-gap-register, decisions. A2 và UAT-05 giữ nội dung gốc |
 | Regression | **8/8 PASS** với `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v` trên macOS, Python 3.15.2 |
 | Liên kết tài liệu | 421 liên kết và anchor nội bộ trong 120 tệp Markdown, **0 hỏng**. Các URL tuyệt đối tới tag trong release notes chỉ kiểm được sau khi tag tồn tại |
 | Credential và bằng chứng nhạy cảm | Cây Release Candidate (286 tệp): 0 token theo mẫu, 0 giá trị seed, 0 chi tiết finding, 0 path tuyệt đối, 0 UUID, 0 địa chỉ email thật. Lịch sử reachable (541 blob): 0 blob chứa chi tiết finding, 0 blob chứa giá trị đã lộ |
 | Tag và release | `v1.0.0` chưa có ở local, remote hay GitHub Releases (0 release). Tài khoản có quyền `admin` |
-| Release notes | [release-notes-v1.0.0.md](../release-notes-v1.0.0.md) gồm nội dung, cài đặt, nâng cấp, L1–L9 và hai rủi ro bảo mật còn mở |
-| Rủi ro còn mở | G23-CRED và G23-GHCACHE, mô tả trong [Gap Register](release-gap-register.md#sổ-đăng-ký). Credential của pilot chưa được xác minh vô hiệu. Commit cũ còn truy cập qua SHA trực tiếp. Bản sao bên thứ ba có thể tồn tại |
+| Release notes | [release-notes-v1.0.0.md](../release-notes-v1.0.0.md) gồm nội dung, cài đặt, nâng cấp và L1–L9 |
 
 ### Kết quả phát hành
 

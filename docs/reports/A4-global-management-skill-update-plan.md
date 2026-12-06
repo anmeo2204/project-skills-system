@@ -3,7 +3,7 @@
 **Trạng thái** — Đã được duyệt và thực hiện. Kết quả: [A4 Global Management Skill Update](A4-global-management-skill-update.md) (**PASS**). Nội dung bên dưới là kế hoạch gốc.  
 **Ngày** — 2026-12-04 (Asia/Ho_Chi_Minh)  
 **Nguồn cập nhật** — tag `v1.0.0`, commit `b5b0c7013783a7528e2e1749dad4317da9c68e59`  
-**Evidence** — [inventory.json](evidence/a4-global-skill-update/inventory.json) · [global-to-v1.0.0.diff](evidence/a4-global-skill-update/global-to-v1.0.0.diff)
+**Evidence** — [inventory.json](https://github.com/anmeo2204/project-skills-system/blob/v1.0.2/docs/reports/evidence/a4-global-skill-update/inventory.json) · [global-to-v1.0.0.diff](https://github.com/anmeo2204/project-skills-system/blob/v1.0.2/docs/reports/evidence/a4-global-skill-update/global-to-v1.0.0.diff)
 
 ## 1. Kiểm kê hiện tại (chỉ đọc)
 

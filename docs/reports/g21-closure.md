@@ -48,7 +48,6 @@ Antigravity real-task verification on golang-core was run in the same closure pa
 | ID | Disposition |
 | --- | --- |
 | G22 stale UAT wording | **REQUIRED BEFORE RELEASE** |
-| G23 evidence sanitization | **REQUIRED BEFORE RELEASE** |
 
 ## 6. Stop boundary
 
