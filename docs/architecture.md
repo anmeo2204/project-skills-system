@@ -30,7 +30,7 @@ Các lựa chọn nghiên cứu ở M0 đã được phê duyệt có điều ki
 
 - **Nguồn chuẩn** — Nội dung gốc tại `.agents/`. Root `AGENTS.md` là điểm vào ngắn; đọc Rules/Knowledge/Skills theo nhu cầu.
 - **Tích hợp agent** — Ưu tiên discovery native đã xác minh. Tham chiếu tường minh qua `AGENTS.md` khi native chưa đủ. Ánh xạ (symlink/bản sao) cần xác minh sự cần thiết trong runtime, phê duyệt tường minh và một nơi chỉnh sửa.
-- **Management Skill** — Đánh giá năng lực theo workflow dựa trên Skills, Rules, Knowledge và công cụ hiện có. Đề xuất hành động cho khoảng trống đã xác minh. Dùng Find Skills và review tĩnh khi cần xét ứng viên ngoài. Áp dụng thay đổi sau phê duyệt theo [Skill Lifecycle](skill-lifecycle.md). [Khung đánh giá](../.agents/skills/manage-project-skills/references/capability-assessment.md)
+- **Management Skill** — Đánh giá năng lực theo workflow dựa trên Skills, Rules, Knowledge và công cụ hiện có. Kết hợp Gap-driven Recommendation với Technology-driven Discovery theo stack/phiên bản thực tế. Đề xuất hành động cho khoảng trống đã xác minh hoặc ứng viên có giá trị bổ sung. Dùng Find Skills và review tĩnh khi cần xét ứng viên ngoài. Áp dụng thay đổi sau phê duyệt theo [Skill Lifecycle](skill-lifecycle.md). [Khung đánh giá](../.agents/skills/manage-project-skills/references/capability-assessment.md) · [PSS-24](decisions.md#pss-24--technology-driven-discovery-t3)
 - **Dữ liệu theo dõi** — Sở hữu, canonical path, locator/revision/hash cho tài nguyên nhập, phê duyệt và snapshot phục hồi.
 
 Chi tiết hợp đồng workspace và khởi tạo thuộc M1. Evidence runtime theo agent thuộc M4–M6 và UAT.
@@ -48,9 +48,9 @@ Chi tiết hợp đồng workspace và khởi tạo thuộc M1. Evidence runtime
 
 ### Luồng Management Skill
 
-1. Đọc phạm vi project và kiểm kê tài nguyên sẵn có. Xác định khoảng trống và kết quả mong muốn trước khi tìm.
-2. Tìm với từ khóa công khai qua catalog hoặc `skills find <query>` của CLI đã đánh giá. Tách trường hợp có ứng viên, truy vấn thành công nhưng rỗng và lỗi tra cứu. Khi không có ứng viên phù hợp, báo khoảng trống và cân nhắc skill instruction-only do project sở hữu. [Nghiên cứu Find Skills](reports/M0.2-find-skills.md)
-3. Đọc tĩnh ứng viên tại phiên bản nhận diện được. Báo cáo nguồn, nội dung, quyền, đích ghi, thay đổi dự kiến và cách phục hồi. Đề xuất kết thúc khi đã trình đủ thông tin ra quyết định.
+1. Đọc phạm vi project, nhận diện công nghệ/phiên bản từ manifest–lockfile–cấu hình, và kiểm kê tài nguyên sẵn có. Xác định khoảng trống Gap-driven cùng nhu cầu khảo sát Technology-driven trước khi tìm.
+2. Tìm với từ khóa công khai qua catalog hoặc `skills find <query>` của CLI đã đánh giá khi còn khoảng trống đáng xét hoặc còn công nghệ cần khảo sát. Tách trường hợp có ứng viên, truy vấn thành công nhưng rỗng và lỗi tra cứu. Khi không có ứng viên phù hợp, báo khoảng trống hoặc giới hạn khảo sát và cân nhắc skill instruction-only do project sở hữu. [Nghiên cứu Find Skills](reports/M0.2-find-skills.md)
+3. Đọc tĩnh ứng viên tại phiên bản nhận diện được. Kiểm compatibility, giá trị bổ sung và provenance/license. Báo cáo nguồn, nội dung, quyền, đích ghi, thay đổi dự kiến và cách phục hồi. Đề xuất kết thúc khi đã trình đủ thông tin ra quyết định.
 4. Sau phê duyệt, lifecycle dùng quy trình kiểm kê, áp dụng, kiểm tra và phục hồi của [mô hình bảo mật](security-model.md). CLI là công cụ có thể tái sử dụng cho thao tác trong phạm vi đã kiểm, với bản phát hành được xác định. Đối chiếu từng thao tác ở M3. [Nghiên cứu CLI](reports/M0.1-skills-cli.md)
 
 ### Dữ liệu theo dõi tối thiểu

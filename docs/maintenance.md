@@ -15,7 +15,7 @@ PSS đã đóng roadmap phát triển tại A5. `MAINTENANCE_MODE` dừng các l
 
 ## Đánh giá Skill mới
 
-Đánh giá năng lực theo workflow của project và xác định khoảng trống có bằng chứng. Khi ứng viên ngoài đáng xem xét, dùng Management Skill để tra và review tĩnh nguồn, publisher, revision, license, scripts, quyền và side effects. Thử bản nguồn đã ghim trong fixture cô lập, ghi diff và cách phục hồi rồi trình duyệt trước khi cài, cập nhật hoặc gỡ trong project. [Khung đánh giá](../.agents/skills/manage-project-skills/references/capability-assessment.md) · [Quy trình review](../.agents/skills/manage-project-skills/references/discovery-review.md) · [Skill Lifecycle](skill-lifecycle.md)
+Đánh giá năng lực theo workflow của project và xác định khoảng trống có bằng chứng. Kết hợp Technology-driven Discovery: nhận diện stack/phiên bản từ manifest, lockfile và cấu hình, rồi khảo sát Skills phù hợp kể cả khi bao phủ cơ bản đã đủ, trừ khi có bằng chứng maintenance rằng công nghệ đó đã được khảo sát và không đổi. Khi ứng viên ngoài đáng xem xét, dùng Management Skill để tra và review tĩnh nguồn, publisher, revision, license, compatibility, giá trị bổ sung, scripts, quyền và side effects. Thử bản nguồn đã ghim trong fixture cô lập, ghi diff và cách phục hồi rồi trình duyệt trước khi cài, cập nhật hoặc gỡ trong project. [Khung đánh giá](../.agents/skills/manage-project-skills/references/capability-assessment.md) · [Quy trình review](../.agents/skills/manage-project-skills/references/discovery-review.md) · [Skill Lifecycle](skill-lifecycle.md) · [PSS-24](decisions.md#pss-24--technology-driven-discovery-t3)
 
 ## Regression và security findings
 

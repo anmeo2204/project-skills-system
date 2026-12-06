@@ -16,15 +16,29 @@
 
 Bổ sung năng lực đặc thù khi có bằng chứng. Khung này đánh giá khả năng thực hiện công việc. Số lượng skill và việc có skill mang tên năng lực chỉ là thông tin kiểm kê.
 
+## Nhận diện công nghệ
+
+Trước hoặc song song với đánh giá năng lực, lập danh sách công nghệ chính từ bằng chứng project:
+
+- Manifest và khai báo phiên bản: `package.json`, `go.mod`, `composer.json`, `pyproject.toml`, `Cargo.toml`, `Gemfile`, và tương đương.
+- Lockfile hoặc pin thực tế khi cần xác nhận phiên bản đang dùng: `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `go.sum`, `composer.lock`, `uv.lock`, `Cargo.lock`, và tương đương.
+- Cấu hình framework/tooling liên quan: `tsconfig.json`, cấu hình Next/Angular/Laravel, Dockerfile, CI matrix, hoặc tài liệu stack đã đối chiếu.
+
+Ghi tên công nghệ, phiên bản quan sát được, nguồn bằng chứng và mức độ tin cậy. Ưu tiên runtime/framework chính và công cụ workflow lặp lại. Không bắt buộc liệt kê mọi transitive dependency. Kết luận bao phủ **Đủ** không tự động kết thúc việc khảo sát Skills theo stack; xem điều kiện mở [Find Skills và đánh giá ứng viên](discovery-review.md).
+
 ## Trạng thái và quyết định
 
-- **Đủ** — Bằng chứng xác nhận các bước cần thiết đã có và phù hợp. Ghi cách tái sử dụng và lý do giữ.
+- **Đủ** — Bằng chứng xác nhận các bước cần thiết đã có và phù hợp. Ghi cách tái sử dụng và lý do giữ. Vẫn ghi công nghệ đã nhận diện và trạng thái khảo sát Technology-driven nếu còn cần.
 - **Một phần** — Có nền tảng sử dụng được nhưng thiếu bước hoặc phạm vi cụ thể. Ghi phần còn thiếu và ảnh hưởng.
 - **Thiếu** — Có nhu cầu xác nhận được và bằng chứng từ các nguồn liên quan cho thấy workflow cần thiết chưa có. Ghi phạm vi kiểm tra.
 - **Không áp dụng** — Năng lực nằm ngoài công việc hoặc bề mặt của project. Ghi căn cứ.
 - **Chưa xác minh** — Thiếu quyền đọc, bằng chứng hoặc điều kiện để kết luận. Ghi điều cần xác minh và tác động đến đề xuất.
 
-Với khoảng trống có tác động thực tế, so sánh tái sử dụng tài nguyên hiện có, cải tiến skill, cài skill ngoài, đề xuất skill nội bộ ngắn gọn và hoãn. Chọn theo mức phù hợp với workflow, stack và agent, chi phí duy trì, phần trùng lặp, quyền và rủi ro bảo mật, provenance và license khi áp dụng. Ưu tiên hành động ít thay đổi nhất đáp ứng nhu cầu. Với skill nội bộ, nêu nhiệm vụ lặp lại, tài nguyên sẵn có nên tham chiếu và đích canonical dự kiến. Nếu đã đủ bằng chứng chọn hành động, kết thúc đánh giá mà không tra catalog.
+Với khoảng trống có tác động thực tế, so sánh tái sử dụng tài nguyên hiện có, cải tiến skill, cài skill ngoài, đề xuất skill nội bộ ngắn gọn và hoãn. Chọn theo mức phù hợp với workflow, stack và agent, chi phí duy trì, phần trùng lặp, quyền và rủi ro bảo mật, provenance và license khi áp dụng. Ưu tiên hành động ít thay đổi nhất đáp ứng nhu cầu.
+
+Ngoài Gap-driven Recommendation, xác định nhu cầu Technology-driven Discovery cho các công nghệ chính đã nhận diện. Không giả định đã khảo sát nếu thiếu bằng chứng trong phiên, báo cáo trước hoặc tài liệu project. Initial setup khảo sát công nghệ chính; maintenance ưu tiên công nghệ mới, đổi phiên bản, nhu cầu mới và ứng viên cần đánh giá lại. Chỉ mở hướng dẫn discovery khi khoảng trống đáng xét Skill ngoài hoặc khảo sát theo công nghệ còn cần thiết. Dừng tìm kiếm khi đủ bằng chứng quyết định; không xây persistent state, database hay cache engine mới.
+
+Với skill nội bộ, nêu nhiệm vụ lặp lại, tài nguyên sẵn có nên tham chiếu và đích canonical dự kiến. Nếu đã đủ bằng chứng chọn hành động Gap-driven và không còn nhu cầu khảo sát theo công nghệ, kết thúc đánh giá mà không tra catalog.
 
 - **Thiếu khả năng thực thi** — Xếp **Thiếu** ở năng lực **Kiểm chứng thay đổi và hồi quy** khi chưa có phép kiểm chạy được cho hành vi cần xác nhận. Build, lint, kiểm tay chỉ quan sát ứng dụng phản hồi, và kiểm tra migration độc lập vẫn có giá trị trong phạm vi riêng. Chỉ xếp **Một phần** cho năng lực này khi đã có một phần phép kiểm hành vi thực thi được. Ghi rõ test, fixture hoặc công cụ còn thiếu, ưu tiên xây phép kiểm có kết quả mong đợi và hoãn đề xuất Skill cho đến khi workflow có thể thực hiện.
 - **Thiếu hướng dẫn** — Nếu đã có các thành phần thực thi cần thiết mà người thực hiện còn thiếu cách chọn, kết hợp hoặc diễn giải chúng, bổ sung hướng dẫn tại nguồn phù hợp. Cân nhắc Skill khi agent cần lặp lại trình tự có ý nghĩa qua nhiều tác vụ.
@@ -32,6 +46,7 @@ Với khoảng trống có tác động thực tế, so sánh tái sử dụng t
 ## Bàn giao
 
 - Ghi phạm vi và bằng chứng theo từng năng lực, mức bao phủ, tài nguyên nên giữ cùng lý do, và các giả thuyết hoặc giới hạn chưa kiểm chứng.
-- Ghi khoảng trống có ý nghĩa, hành động đề xuất và lý do chọn. Nếu không đề xuất thêm skill, chỉ rõ cách tài nguyên hiện có đáp ứng nhu cầu hoặc vì sao nên hoãn.
+- Ghi công nghệ đã nhận diện, công nghệ sẽ khảo sát hoặc đã khảo sát, và công nghệ chưa khảo sát kèm lý do.
+- Ghi khoảng trống có ý nghĩa, hành động đề xuất và lý do chọn. Nếu không đề xuất thêm skill, chỉ rõ cách tài nguyên hiện có đáp ứng nhu cầu, vì sao ứng viên ngoài thiếu giá trị bổ sung, hoặc vì sao nên hoãn.
 - Gộp trùng theo canonical đã xác minh. Báo tài nguyên legacy đã thấy với trạng thái chưa xác minh nếu thiếu bằng chứng về liên kết hoặc vai trò runtime. Một Global Skill chỉ được tính theo phạm vi khả dụng đã kiểm tra. Với kết luận về tích hợp native, ghi agent, phiên bản, môi trường và phương pháp kiểm tra.
 - Với thay đổi đề xuất, ghi phạm vi, đích dự kiến và cách xác minh. Kết thúc bằng câu hỏi phê duyệt nêu từng thao tác và đích. Việc chỉ báo lại rằng workspace ở chế độ đọc không thay thế câu hỏi phê duyệt. Bằng chứng đọc tĩnh chỉ xác nhận điều quan sát được trong nguồn.

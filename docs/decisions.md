@@ -155,3 +155,20 @@
 - **Quyền cấp** — Cập nhật tài liệu phát hành, commit/push thường lên `main`, tạo annotated tag và publish GitHub Release `v1.0.1`. Không force-push. Không đổi kiến trúc, không sửa thêm Management Skill, không cập nhật Global production Skill, không đổi Paseo PSS Manager, không đổi project thật hay cấu hình provider.
 - **Phạm vi nội dung** — Ba tệp Skill tại ứng viên phải khớp bản phát hành. Tài liệu mô tả Comprehensive Capability Assessment, gap-driven recommendations, executable vs procedural guidance, canonical source protection, explicit approval gate, progressive loading, runtime Codex/Cursor/Kiro/Antigravity và giới hạn native discovery còn lại.
 - **Kết quả** — Xem [Release notes v1.0.1](release-notes-v1.0.1.md) và [Closure](reports/R-release-v1.0.1-closure.md).
+
+## PSS-24 — Technology-driven Discovery (T3)
+
+- **Nguồn phê duyệt** — 2026-12-06 (Asia/Ho_Chi_Minh), thông điệp người dùng “T3 — Technology-driven Discovery Implementation”. Baseline PSS Core `v1.0.1`; mục tiêu ứng viên `v1.0.2`.
+- **Quyền cấp** — Cập nhật Management Skill canonical trong repository, references, tài liệu và regression liên quan; commit/push thường lên `main`. Không sửa Global Management Skill đang dùng, PSS Manager, VBI/Viefone hay project thật. Không thêm Engine/Database/Provider Adapter/Catalog riêng. Không tạo tag hoặc release `v1.0.2` trong T3. Dừng sau báo cáo T3 để chờ review trước T4.
+- **Quyết định kiến trúc (T-D1–T-D10)** —
+  - **T-D1** — Kết hợp Gap-driven Recommendation và Technology-driven Discovery trong cùng Management Skill.
+  - **T-D2** — Tích hợp trực tiếp vào Manage Project Skills; không tách skill hay workflow riêng.
+  - **T-D3** — Nhận diện stack và phiên bản thực tế từ manifest, lockfile và cấu hình project.
+  - **T-D4** — Ưu tiên Official Skills, skills.sh và Skills CLI đã đánh giá.
+  - **T-D5** — Kiểm tra compatibility theo version, architecture, tooling và agent trước khi đề xuất.
+  - **T-D6** — Chỉ đề xuất ứng viên có giá trị bổ sung thực tế so với Skills, Rules và Knowledge hiện có.
+  - **T-D7** — Giới hạn phạm vi tìm kiếm và context; dừng khi đủ bằng chứng quyết định.
+  - **T-D8** — Giữ Explicit User Approval trước mọi tạo/cài/cập nhật/gỡ/ánh xạ.
+  - **T-D9** — Không bổ sung Engine, Database, Provider Adapter hoặc Catalog riêng.
+  - **T-D10** — Giữ nguyên giao diện và workflow của PSS Manager.
+- **Hệ quả** — Kết luận bao phủ “Đủ” không tự động bỏ qua khảo sát công nghệ chính khi chưa có bằng chứng khảo sát phù hợp. Maintenance ưu tiên công nghệ mới, đổi phiên bản, nhu cầu mới hoặc ứng viên cần đánh giá lại; không giả định đã khảo sát khi thiếu bằng chứng. [Management Skill](../.agents/skills/manage-project-skills/SKILL.md) · [Báo cáo T3](reports/T3-technology-driven-discovery.md)
