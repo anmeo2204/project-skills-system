@@ -22,6 +22,7 @@
 - Plugin reload + Global Update production `v1.0.1` → `v1.0.2` hoàn tất; checksum khớp pin.
 - Rút gọn bảo trì 2026-12-06 (người dùng duyệt): rút `AGENTS.md` và rule `development` về Maintenance Mode; rút README; gỡ `docs/reports/evidence/` khỏi `main` (220 tệp, giữ nguyên tại tag `v1.0.2`, link trong reports trỏ về tag); đổi test Management Skill sang kiểm tra cấu trúc (14 tests OK); gỡ các mục rủi ro bảo mật của pilot khỏi tài liệu (không thuộc PSS), xóa báo cáo UAT-05B/UAT-05C (vẫn có tại tag `v1.0.2`).
 - Kiểm lại L1 ngày 2026-12-06 (`kiro-cli 3.8.2`, macOS, fixture `/tmp` có skill `pss-l1-probe` dưới `.agents/skills/`, client ACP tự viết gửi `initialize` + `session/new`): `kiro-cli acp --trust-tools=` chỉ advertise `graphify`, skill probe **ABSENT**; `kiro-cli acp --agent-engine=v3` advertise 31 commands gồm `pss-l1-probe`. L1 giữ nguyên. [Provider setup](provider-setup.md#kiro)
+- 2026-12-06: Paseo production Kiro chuyển sang `kiro-cli acp --agent-engine v3`; discovery `.agents` qua Paseo **PASS** (agent mới), MCP HTTP có header qua ACP V3 **PASS** (probe). L1 về discovery Kiro qua Paseo được khắc phục; card Worklane thật chưa kiểm. [Provider setup](provider-setup.md#kiro)
 
 ## Pending tasks
 
