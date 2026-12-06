@@ -26,14 +26,14 @@
 | Hạng mục | Giá trị |
 | --- | --- |
 | Phiên bản | `v1.0.2` |
-| Commit bất biến (peeled tag) | `PENDING_POST_TAG` |
-| Đối tượng annotated tag | `PENDING_POST_TAG` |
-| GitHub Release | `PENDING_POST_TAG` |
+| Commit bất biến (peeled tag) | `8408a7ad6318eae66c6505e3153c78b6c5f533a1` |
+| Đối tượng annotated tag | `c976ecee3bc4f9cfb6e5de88be98302a223855a3` |
+| GitHub Release | https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.2 |
 | Source archive | `https://github.com/anmeo2204/project-skills-system/archive/refs/tags/v1.0.2.tar.gz` |
-| SHA-256 archive | `PENDING_POST_TAG` |
-| Skill trong archive khớp ứng viên `7ef400e` | `PENDING_POST_TAG` |
-| Hồi quy từ archive | `PENDING_POST_TAG` |
-| Smoke `workspace.py` từ archive | `PENDING_POST_TAG` |
+| SHA-256 archive | `33adfbed9bef5a29ceab10341d2520e33c85c4a8c3a83187d4c6057c10cf7a9f` |
+| Skill trong archive khớp ứng viên `7ef400e` | **PASS** (3/3 tệp) |
+| Hồi quy từ archive | **12/12 PASS** |
+| Smoke `workspace.py` từ archive | **PASS** — `initialize` + `inspect` tạo đủ `AGENTS.md` và `.agents/{skills,rules,knowledge}` |
 | Global production Skill | **Không đổi** trong lượt này |
 
 ---
@@ -78,8 +78,8 @@ Ba tệp (không thay đổi so với ứng viên `7ef400e`):
 | Immutable commit SHA (ứng viên Skill) | `7ef400ed2676570023334389b2a3a05b98c83045` |
 | Continuity evidence commit | `81985eb6eef24318d74f8440eb726866757ad542` |
 | Tag | `v1.0.2` |
-| Tag object SHA | `PENDING_POST_TAG` |
-| Peeled commit SHA (tag^{}) | `PENDING_POST_TAG` |
+| Tag object SHA | `c976ecee3bc4f9cfb6e5de88be98302a223855a3` |
+| Peeled commit SHA (tag^{}) | `8408a7ad6318eae66c6505e3153c78b6c5f533a1` |
 | Repo | `https://github.com/anmeo2204/project-skills-system.git` |
 | Tag URL | `https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.2` |
 | Archive URL | `https://github.com/anmeo2204/project-skills-system/archive/refs/tags/v1.0.2.tar.gz` |
@@ -112,4 +112,6 @@ Ba tệp (không thay đổi so với ứng viên `7ef400e`):
 
 ## 6. Kết luận
 
-PSS Core `v1.0.2` đã được ủy quyền và chuẩn bị phát hành theo Maintenance Mode. Điền mục xác minh sau tag/publish trong cùng lượt. Không mở milestone remediation mới trừ khi có lỗi chặn phát hành mới được chứng minh.
+PSS Core `v1.0.2` đã được ủy quyền, phát hành và xác minh archive theo Maintenance Mode. Không mở milestone remediation mới trừ khi có lỗi chặn phát hành mới được chứng minh.
+
+Dừng sau closure này. Cập nhật PSS Manager và Global Skill cần quyền riêng.

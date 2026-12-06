@@ -2,28 +2,28 @@
 
 | Trường | Giá trị |
 | --- | --- |
-| Current milestone | Maintenance — v1.0.2 Release Authorization |
-| Current task | v1.0.2 release authorization and closure **IN_PROGRESS** |
+| Current milestone | Maintenance Mode |
+| Current task | v1.0.2 release authorization and closure **COMPLETE** |
 | Development mode | Maintenance Mode |
-| Approved scope | [PSS-25](decisions.md#pss-25--release-authorization-v102): commit/push thường, annotated tag và GitHub Release `v1.0.2`. Không đổi Management Skill bytes, Global Skill, PSS Manager. |
-| Gates | T3 **ACCEPTED** · T4/T4.1 **ACCEPTED** · T4.2 **PASS** · T4.3 **PASS** · Final Release Review **CONDITIONAL GO remediated** · Release `v1.0.2` **AUTHORIZED (in progress)** |
-| Status | IN_PROGRESS |
-| Next action | Commit/push tài liệu, tạo tag `v1.0.2`, publish GitHub Release, xác minh archive, đóng STATE. |
-| Stop boundary | Không force-push. Không cập nhật Global Skill hoặc PSS Manager trong lượt này. |
-| Git Authorization | PSS-25: commit/push thường + annotated tag + GitHub Release `v1.0.2`. |
+| Approved scope | Không có task bảo trì đang mở. PSS Manager / Global Skill update cần quyền riêng. |
+| Gates | T3 **ACCEPTED** · T4/T4.1 **ACCEPTED** · T4.2 **PASS** · T4.3 **PASS** · Final Release Review **CONDITIONAL GO remediated** · Release `v1.0.2` **PUBLISHED** |
+| Status | COMPLETED |
+| Next action | Chờ phạm vi bảo trì mới. Ứng viên tiếp theo có thể là PSS Manager pin `v1.0.1` → `v1.0.2` khi được duyệt. |
+| Stop boundary | Không tự mở task bảo trì, tag thêm, Global Skill update hoặc PSS Manager thay đổi khi chưa có phạm vi duyệt mới. |
+| Git Authorization | PSS-25 đã dùng cho commit/push/tag/release `v1.0.2`. Quyền tiếp theo cần cấp riêng. |
 | Last updated | 2026-12-06 (Asia/Ho_Chi_Minh) |
 
 ## Completed tasks
 
-- M0–M6, A1–A5, `v1.0.0`/`v1.0.1` published.
+- M0–M6, A1–A5, `v1.0.0`/`v1.0.1`/`v1.0.2` published.
 - T3 Technology-driven Discovery **ACCEPTED**.
-- T4 / T4.1 / T4.2 / T4.3 verification chain complete for `v1.0.2` candidate.
+- T4 / T4.1 / T4.2 / T4.3 verification chain complete.
 - Final Release Review **CONDITIONAL GO** + remediation **COMPLETE**.
+- Core `v1.0.2` tagged and published. [Closure](reports/R-release-v1.0.2-closure.md) · [Release](https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.2).
 
 ## Pending tasks
 
-- Finish tag/publish/archive verification for `v1.0.2`.
-- PSS Manager pin update `v1.0.1` → `v1.0.2` — cần quyền riêng sau Core release.
+- PSS Manager pin update `v1.0.1` → `v1.0.2` — cần quyền riêng.
 - Global Management Skill distribution update — cần quyền riêng.
 - G23-CRED / G23-GHCACHE — OPEN / DEFERRED.
 
