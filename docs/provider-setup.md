@@ -33,6 +33,7 @@ Gỡ skill project: `npx skills@1.10.0 remove manage-project-skills --yes` trong
 
 - Native CLI V3 và ACP V3: discovery/load `.agents` đã xác minh ([G21 Closure](reports/g21-closure.md)).
 - **Paseo production (hiện tại):** launch vẫn là `kiro-cli acp --trust-tools …` (ACP V2-style) sau G21.2 rollback — shared-path `.agents` discovery qua Paseo là limitation đã ghi; **không** reopen G21 trong lượt release.
+- Kiểm lại L1 ngày 2026-12-06 (`kiro-cli 3.8.2`, macOS, fixture `/tmp` có skill `pss-l1-probe` dưới `.agents/skills/`, client ACP tự viết gửi `initialize` + `session/new`): `kiro-cli acp --trust-tools=` chỉ advertise `graphify`, skill probe **ABSENT**; `kiro-cli acp --agent-engine=v3` advertise 31 commands gồm `pss-l1-probe`. L1 giữ nguyên.
 - Nested CWD có thể thiếu skill — mở tại **Git root**; G08 deferred.
 - Symlink `.kiro/skills/<name> -> ../.agents/skills/<name>` chỉ là phương án fixture lịch sử, không phải yêu cầu kiến trúc PSS.
 - Evidence: [M4 functional](reports/M4-functional-verification.md) · [G21 Closure](reports/g21-closure.md).
