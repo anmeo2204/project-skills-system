@@ -7,7 +7,7 @@ PSS giúp một project dùng chung Skills, Rules và Knowledge dưới `.agents
 Chuẩn bị Git và Python 3. Node.js và `npx` chỉ cần khi dùng Skills CLI. Từ thư mục chứa các project, lấy bộ công cụ tại tag đã phát hành:
 
 ```sh
-git clone --branch v1.0.0 --single-branch https://github.com/anmeo2204/project-skills-system.git
+git clone --branch v1.0.2 --single-branch https://github.com/anmeo2204/project-skills-system.git
 pss_tool="$(pwd -P)/project-skills-system/tools/workspace.py"
 ```
 
