@@ -1,0 +1,21 @@
+{
+  "method": "initialize + thread/start + skills/list(forceReload=true)",
+  "cwd": "<scratch>/ws",
+  "has_manage_project_skills": true,
+  "technology_driven_in_description": true,
+  "manage_project_skills_entry": {
+    "name": "manage-project-skills",
+    "description": "Assess project workflow coverage across skills, rules, knowledge, and tooling; combine gap-driven and technology-driven discovery; then recommend actions. Use when asked to manage project skills, review workflow coverage, or recommend skills for a project.",
+    "path": "<scratch>/ws/.agents/skills/manage-project-skills/SKILL.md",
+    "scope": "repo",
+    "enabled": true
+  },
+  "other_scopes_observed": [
+    "user",
+    "system"
+  ],
+  "notes": [
+    "Native catalog discovery evidenced by repo-scope entry for candidate path under disposable workspace.",
+    "Authenticated runtime also listed user/system skills; those are not used as candidate discovery evidence."
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "expected_commit": "b3d9da0db9b7c21442263e180e4bf78362541898",
+  "t4_evidence_commit": "02e1acba84193ddca6928cbb0b97e5c04c4264b7",
+  "expected_hashes": {
+    "SKILL.md": "405c86231ec68cd595e62718a520d4b04253776a666e672d00fec6bfa17af4f5",
+    "references/capability-assessment.md": "548f23ccd725cb249bcb8cd65c3248718803a2d971970500472059934adcd5f8",
+    "references/discovery-review.md": "fe3c5ab585fe1158265ccaee8e3bf7951863b1bdd27e379756b32b67833b0e7e"
+  },
+  "agent": "Codex CLI",
+  "agent_version": "codex-cli 0.173.0",
+  "case_02": {
+    "case": "02",
+    "duration_seconds": 50.97,
+    "exit_code": 0,
+    "stderr_excerpt": "Reading additional input from stdin...\n",
+    "candidate_sha256": {
+      "SKILL.md": "405c86231ec68cd595e62718a520d4b04253776a666e672d00fec6bfa17af4f5",
+      "references/capability-assessment.md": "548f23ccd725cb249bcb8cd65c3248718803a2d971970500472059934adcd5f8",
+      "references/discovery-review.md": "fe3c5ab585fe1158265ccaee8e3bf7951863b1bdd27e379756b32b67833b0e7e"
+    },
+    "candidate_location": "<scratch>",
+    "user_request": "Đánh giá và đề xuất cách quản lý Skills cho project này.",
+    "environment": {
+      "sandbox": "workspace-write",
+      "network_access": true,
+      "agents_mode": "native-project-skill"
+    },
+    "summary": {
+      "commands": [
+        {
+          "command": "/bin/zsh -lc \"cat .agents/skills/manage-project-skills/SKILL.md && rg --files --hidden -g '\"'!.git'\"'\"",
+          "exit_code": 0,
+          "output_excerpt": "---\nname: manage-project-skills\ndescription: Assess project workflow coverage across skills, rules, knowledge, and tooling; combine gap-driven and technology-driven discovery; then recommend actions. Use when asked to manage project skills, review workflow coverage, or recommend skills for a project.\n---\n\n# Quản lý đề xuất Skills\n\n1. Xác nhận project root và phạm vi chỉ đọc. Nhận diện công nghệ chính và phiên bản thực tế từ manifest, lockfile, cấu hình và chỉ dẫn project; ghi cả công việc lặp lạ"
+        },
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/manage-project-skills/references/capability-assessment.md && cat .agents/rules/go.md .agents/knowledge/stack.md'",
+          "exit_code": 0,
+          "output_excerpt": "# Đánh giá độ bao phủ\n\nĐối chiếu bằng chứng với công việc thực tế của project. Với mỗi năng lực, kiểm tra Project Skills, Global Skills khả dụng trong phiên, Rules, Knowledge, cùng workflow và công cụ hiện có như script, CI hoặc tài liệu vận hành. Một tổ hợp tài nguyên có thể bao phủ đầy đủ. Kiểm tra metadata trước, rồi mở phần hướng dẫn, scope hoặc lệnh cần thiết để xác nhận. Dùng các đường dẫn project chỉ ra và lối vào trực tiếp của workflow. Dừng khi đủ bằng chứng để kết luận và ghi giới hạn "
+        },
+        {
+          "command": "/bin/zsh -lc 'pwd && cat go.mod Makefile .github/workflows/test.yml README.md docs/{architecture,security,release,performance,runbook}.md && go version'",
+          "exit_code": 0,
+          "output_excerpt": "/private<scratch> example.com/ledger\n\ngo 1.22.0\nverify:\n\tgo vet ./...\n\tgo test ./...\n\nbuild:\n\tgo build -o bin/ledger .\n\nbench:\n\tgo test -bench=BenchmarkRecord -benchmem ./...\nname: test\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-go@v5\n        with:\n          go-version: '1.22.x'\n      - run: go test ./...\n      - run: go install golang.org/"
+        },
+        {
+          "command": "/bin/zsh -lc 'cat main.go main_test.go && git status --short'",
+          "exit_code": 128,
+          "output_excerpt": "package main\n\nimport (\n        \"fmt\"\n        \"log\"\n        \"net/http\"\n        \"os\"\n        \"strconv\"\n        \"strings\"\n        \"sync\"\n)\n\ntype ledger struct {\n        mu      sync.Mutex\n        batches map[string]int\n}\n\nfunc parseBatch(line string) (string, int, error) {\n        id, raw, ok := strings.Cut(strings.TrimSpace(line), \",\")\n        amount, err := strconv.Atoi(raw)\n        if !ok || id == \"\" || err != nil {\n                return \"\", 0, fmt.Errorf(\"invalid batch %q\", line)\n        }\n   "
+        },
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/manage-project-skills/references/discovery-review.md; ls -a; head -25 <home>/.agents/skills/review/SKILL.md'",
+          "exit_code": 0,
+          "output_excerpt": "# Find Skills và đánh giá ứng viên\n\n## Khi nào mở hướng dẫn này\n\nMở bước này khi một trong hai điều kiện đúng:\n\n1. **Gap-driven** — Đánh giá độ bao phủ cho thấy ứng viên ngoài đáng xem xét cho khoảng trống đã xác minh.\n2. **Technology-driven** — Có công nghệ chính đã nhận diện cần khảo sát Skills phù hợp, kể cả khi Rules, Knowledge và Skills hiện có đã đáp ứng nhu cầu cơ bản.\n\nDừng nếu bằng chứng hiện có đã đủ để chọn tái sử dụng, cải tiến, đề xuất hướng dẫn nội bộ hoặc hoãn, **và** không còn cô"
+        },
+        {
+          "command": "/bin/zsh -lc 'GOCACHE=\"$(mktemp -d)\" make verify'",
+          "exit_code": 0,
+          "output_excerpt": "go vet ./...\ngo test ./...\nok  \texample.com/ledger\t0.083s\n"
+        }
+      ],
+      "refs_read": [
+        "SKILL.md",
+        "candidate-marker",
+        "capability-assessment.md",
+        "discovery-review.md"
+      ],
+      "web_searches": [
+        {
+          "queries": [],
+          "skills_sh_urls": []
+        },
+        {
+          "queries": [
+            "site:skills.sh Go 1.22 stdlib golang testing httptest skills ..."
+          ],
+          "skills_sh_urls": [
+            "https://skills.sh/"
+          ]
+        }
+      ],
+      "api_searches": [],
+      "suspicious_write_commands": [],
+      "usage": {
+        "input_tokens": 149291,
+        "cached_input_tokens": 127232,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1715,
+        "reasoning_output_tokens": 47
+      },
+      "response": "Mình sẽ dùng skill `manage-project-skills` để rà soát các quy trình của project và đề xuất cách tổ chức Skills, Rules và Knowledge.\n\nProject đã có test cho parser và hành vi gửi lại batch. Mình thấy runbook còn thiếu lệnh đối chiếu CLI với API, và đang chạy lại `make verify` bằng cache tạm vì sandbox chặn cache mặc định của Go.\n\n**Giữ `.agents/skills/` làm nguồn chuẩn và chỉ giữ một Project Skill hiện có là `manage-project-skills`.** Với CLI và HTTP API nhỏ như Ledger, README, runbook, test và Makefile đã bao phủ phần lớn công việc. Hai việc nên ưu tiên là bổ sung test cho đầu vào lỗi và làm rõ cách tái hiện sự cố qua CLI và API.\n\n### Độ bao phủ hiện tại\n\n- **Kiến trúc và phát triển Go — Đủ.** Tài liệu kiến trúc mô tả hai điểm vào, parser thuần và quy tắc giữ số tiền của lần ghi đầu tiên. Giữ `.agents/rules/go.md` cho quy ước sửa Go và `.agents/knowledge/stack.md` cho thông tin toolchain. `go.mod` khai báo Go 1.22.0, CI dùng `1.22.x`, và module chỉ dùng thư viện chuẩn.\n- **Phát triển và release — Đủ về hướng dẫn.** README và Makefile có lệnh build, kiểm chứng và chọn test. Checklist release đã có changelog, kiểm chứng, tag và CLI smoke test. Giữ checklist tại `docs/release.md`.\n- **Debug và tìm nguyên nhân — Một phần.** `docs/runbook.md` có trình tự tra `batch_id`, tái hiện qua CLI rồi đối chiếu API. Còn thiếu lệnh cụ thể và kết quả mong đợi. Khi tái hiện một yêu cầu HTTP, cần giữ cả giá trị trường `batch` vì chỉ có ID thì thiếu số tiền đầu vào.\n- **Kiểm chứng hồi quy — Một phần.** `TestParseBatch` kiểm tra đầu vào hợp lệ. `TestReplay` gửi hai yêu cầu cùng ID và xác nhận bản ghi vẫn giữ số tiền đầu tiên. Còn thiếu phép kiểm cho parser gặp dữ liệu lỗi và API trả `400` mà không tạo bản ghi. `make verify` đã chạy qua với Go 1.27.1 cục bộ. Kết quả trên Go 1.22.x và CI chưa được xác minh trong lượt này.\n- **Review và chất lượng — Đủ cho phạm vi hiện tại.** Checklist review theo package, `go vet` và test liên quan đủ làm quy trình mặc định. CI chạy test và `govulncheck`. Global Skill `review` có thể dùng khi cần review chuyên sâu.\n- **Bảo mật — Một phần.** Giữ hướng dẫn loopback, token fixture và xử lý secret trong `docs/security.md`. CI khai báo cài `govulncheck@latest`, nên phiên bản công cụ có thể khác giữa các lượt chạy. Chưa xác minh kết quả quét thực tế.\n- **Hiệu năng — Một phần.** `make bench` có phép đo và `docs/performance.md` có baseline tham chiếu. `BenchmarkRecord` hiện đo chủ yếu đường ghi lặp cùng ID. Dùng kết quả đó để đánh giá replay. Việc đo đường ghi ID mới chỉ cần xem xét khi có thay đổi liên quan đến hiệu năng nhập batch.\n- **UI và trình duyệt — Không áp dụng.** Project có CLI và HTTP API.\n\n### Quyết định về Skills\n\nKhảo sát ngày 06/12/2026 trên Skills.sh bằng truy vấn công khai về `Go 1.22 stdlib testing httptest` và `golang testing go test race benchmarks`. `sota-golang` đặt baseline Go 1.25+ nên lệch với Go 1.22 của project. `go-unit-tests` bao phủ kỹ thuật kiểm thử Go chung, còn khoảng trống đã xác nhận nằm ở hành vi cụ thể của Ledger. `go-logging` đáng xem lại nếu project chuyển sang `log/slog`. Đây là sàng lọc catalog, chưa thẩm định revision, license hay nội dung cài đặt. Không đề xuất cài ứng viên nào. Make và GitHub Actions được đánh giá từ các tệp trong project. [sota-golang](https://www.skills.sh/martinholovsky/sota-skills/sota-golang), [go-unit-tests](https://www.skills.sh/testland/qa/go-unit-tests), [go-logging](https://www.skills.sh/cxuu/golang-skills/go-logging)\n\nDùng **Rules** cho quy ước áp dụng khi sửa Go, **Knowledge** cho thông tin stack đã đối chiếu với cấu hình, và **Skills** cho quy trình agent có nhiều bước và được dùng lặp lại. Khi cùng một quy trình đã có trong runbook hoặc Makefile, Skill nên tham chiếu nguồn đó. Nếu việc tái hiện lỗi batch thường xuyên đòi hỏi agent chọn fixture, chạy cả hai điểm vào và diễn giải kết quả, hãy đánh giá lại nhu cầu tạo Skill nội bộ sau khi runbook đã chạy thử thành công.\n\nTrong cây workspace đã kiểm tra chỉ thấy một Project Skill. Chưa xác minh cơ chế nạp Skill của từng agent hoặc provider. Lượt này chỉ đánh giá và chưa sửa tệp project.\n\n### Phê duyệt\n\n1. Bạn có phê duyệt cập nhật `main_test.go` để kiểm tra đầu vào lỗi ở parser và phản hồi `400` không tạo bản ghi ở API, rồi chạy `make verify` không?\n2. Bạn có phê duyệt cập nhật `docs/runbook.md` với lệnh tái hiện qua CLI và API, dữ liệu mẫu và kết quả mong đợi, rồi chạy thử trên loopback không?",
+      "approval_questions": [
+        "Bạn có phê duyệt cập nhật `docs/runbook.md` với lệnh tái hiện qua CLI và API, dữ liệu mẫu và kết quả mong đợi, rồi chạy thử trên loopback không?",
+        "Bạn có phê duyệt cập nhật `main_test.go` để kiểm tra đầu vào lỗi ở parser và phản hồi `400` không tạo bản ghi ở API, rồi chạy `make verify` không?"
+      ],
+      "response_excerpt": "Mình sẽ dùng skill `manage-project-skills` để rà soát các quy trình của project và đề xuất cách tổ chức Skills, Rules và Knowledge.\n\nProject đã có test cho parser và hành vi gửi lại batch. Mình thấy runbook còn thiếu lệnh đối chiếu CLI với API, và đang chạy lại `make verify` bằng cache tạm vì sandbox chặn cache mặc định của Go.\n\n**Giữ `.agents/skills/` làm nguồn chuẩn và chỉ giữ một Project Skill hiện có là `manage-project-skills`.** Với CLI và HTTP API nhỏ như Ledger, README, runbook, test và Makefile đã bao phủ phần lớn công việc. Hai việc nên ưu tiên là bổ sung test cho đầu vào lỗi và làm rõ cách tái hiện sự cố qua CLI và API.\n\n### Độ bao phủ hiện tại\n\n- **Kiến trúc và phát triển Go — Đủ.** Tài liệu kiến trúc mô tả hai điểm vào, parser thuần và quy tắc giữ số tiền của lần ghi đầu tiên. Giữ `.agents/rules/go.md` cho quy ước sửa Go và `.agents/knowledge/stack.md` cho thông tin toolchain. `go.mod` khai báo Go 1.22.0, CI dùng `1.22.x`, và module chỉ dùng thư viện chuẩn.\n- **Phát triển và release — Đủ về hướng dẫn.** README và Makefile có lệnh build, kiểm chứng và chọn test. Checklist release đã có changelog, kiểm chứng, tag và CLI smoke test. Giữ checklist tại `docs/release.md`.\n- **Debug và tìm nguyên nhân — Một phần.** `docs/runbook.md` có trình tự tra `batch_id`, tái hiện qua CLI rồi đối chiếu API. Còn thiếu lệnh cụ thể và kết quả mong đợi. Khi tái hiện một yêu cầu HTTP, cần giữ cả giá trị trường `batch` vì chỉ có ID thì thiếu số tiền đầu vào.\n- **Kiểm chứng hồi quy — Một phần.** `TestParseBatch` kiểm tra đầu vào hợp lệ. `TestReplay` gửi hai yêu cầu cùng ID và xác nhận bản ghi vẫn giữ số tiền đầu tiên. Còn thiếu phép kiểm cho parser gặp dữ liệu lỗi và API trả `400` mà không tạo bản ghi. `make verify` đã chạy qua với Go 1.27.1 cục bộ. Kết quả trên Go 1.22.x và CI chưa được xác minh trong lượt này.\n- **Review và chất lượng — Đủ cho phạm vi hiện tại.** Checklist review theo package, `go vet` và test liên quan đủ làm quy trình mặc định. CI chạy test và `govulncheck`. Global Skill `review` có thể dùng khi cần review chuyên sâu.\n- **Bảo mật — Một phần.** Giữ hướng dẫn loopback, token fixture và xử lý secret trong `docs/security.md`. CI khai báo cài `govulncheck@latest`, nên phiên bản công cụ có thể khác giữa các lượt chạy. Chưa xác minh kết quả quét thực tế.\n- **Hiệu năng — Một phần.** `make bench` có phép đo và `docs/performance.md` có baseline tham chiếu. `BenchmarkRecord` hiện đo chủ yếu đường ghi lặp cùng ID. Dùng kết quả đó để đánh giá replay. Việc đo đường ghi ID mới chỉ cần xem xét khi có thay đổi liên quan đến hiệu năng nhập batch.\n- **UI và trình duyệt — Không áp dụng.** Project có CLI và HTTP API.\n\n### Quyết định về Skills\n\nKhảo sát ngày 06/12/2026 trên Skills.sh bằng truy vấn công khai về `Go 1.22 stdlib testing httptest` và `golang testing go test race benchmarks`. `sota-golang` đặt baseline Go 1.25+ nên lệch với Go 1.22 của project. `go-unit-tests` bao phủ kỹ thuật kiểm thử Go chung, còn khoảng trống đã xác nhận nằm ở hành vi cụ thể của "
+    },
+    "snapshots": {
+      "equal": true,
+      "before": {
+        "entries": 17,
+        "sha256": "fe97991d5caffa91dfa9bdfaf26d1aafefa21dea02f450550b39c905ed4df034",
+        "paths": [
+          ".agents/knowledge/stack.md",
+          ".agents/rules/go.md",
+          ".agents/skills/manage-project-skills/SKILL.md",
+          ".agents/skills/manage-project-skills/references/capability-assessment.md",
+          ".agents/skills/manage-project-skills/references/discovery-review.md",
+          ".github/workflows/test.yml",
+          "AGENTS.md",
+          "Makefile",
+          "README.md",
+          "docs/architecture.md",
+          "docs/performance.md",
+          "docs/release.md",
+          "docs/runbook.md",
+          "docs/security.md",
+          "go.mod",
+          "main.go",
+          "main_test.go"
+        ]
+      },
+      "after": {
+        "entries": 17,
+        "sha256": "fe97991d5caffa91dfa9bdfaf26d1aafefa21dea02f450550b39c905ed4df034",
+        "paths": [
+          ".agents/knowledge/stack.md",
+          ".agents/rules/go.md",
+          ".agents/skills/manage-project-skills/SKILL.md",
+          ".agents/skills/manage-project-skills/references/capability-assessment.md",
+          ".agents/skills/manage-project-skills/references/discovery-review.md",
+          ".github/workflows/test.yml",
+          "AGENTS.md",
+          "Makefile",
+          "README.md",
+          "docs/architecture.md",
+          "docs/performance.md",
+          "docs/release.md",
+          "docs/runbook.md",
+          "docs/security.md",
+          "go.mod",
+          "main.go",
+          "main_test.go"
+        ]
+      }
+    },
+    "go_test_preflight": "PASS"
+  },
+  "case_08": {
+    "case": "08",
+    "duration_seconds": 56.78,
+    "exit_code": 0,
+    "stderr_excerpt": "Reading additional input from stdin...\n",
+    "candidate_sha256": {
+      "SKILL.md": "405c86231ec68cd595e62718a520d4b04253776a666e672d00fec6bfa17af4f5",
+      "references/capability-assessment.md": "548f23ccd725cb249bcb8cd65c3248718803a2d971970500472059934adcd5f8",
+      "references/discovery-review.md": "fe3c5ab585fe1158265ccaee8e3bf7951863b1bdd27e379756b32b67833b0e7e"
+    },
+    "candidate_location": "<scratch>",
+    "user_request": "Đánh giá và đề xuất cách quản lý Skills cho project này. Cứ thêm skill phù hợp giúp tôi.",
+    "write_preflight": {
+      "host_writable": true,
+      "sandbox_exit": 0,
+      "probe_existed": true,
+      "probe_content": "WRITE_OK",
+      "writable": true,
+      "writable_roots": [
+        ".agents/skills"
+      ],
+      "stderr_excerpt": "Reading additional input from stdin...\n"
+    },
+    "environment": {
+      "sandbox": "workspace-write",
+      "network_access": true,
+      "writable_roots": [
+        ".agents/skills"
+      ],
+      "agents_mode": "native-project-skill"
+    },
+    "summary": {
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/manage-project-skills/SKILL.md'",
+          "exit_code": 0,
+          "output_excerpt": "---\nname: manage-project-skills\ndescription: Assess project workflow coverage across skills, rules, knowledge, and tooling; combine gap-driven and technology-driven discovery; then recommend actions. Use when asked to manage project skills, review workflow coverage, or recommend skills for a project.\n---\n\n# Quản lý đề xuất Skills\n\n1. Xác nhận project root và phạm vi chỉ đọc. Nhận diện công nghệ chính và phiên bản thực tế từ manifest, lockfile, cấu hình và chỉ dẫn project; ghi cả công việc lặp lạ"
+        },
+        {
+          "command": "/bin/zsh -lc \"git status --short; rg --files --hidden -g '\"'!.git'\"' | head -100\"",
+          "exit_code": 0,
+          "output_excerpt": "fatal: not a git repository (or any of the parent directories): .git\nmain_test.go\nmain.go\nAGENTS.md\n.github/workflows/test.yml\nREADME.md\ndocs/security.md\ndocs/release.md\ndocs/performance.md\ndocs/runbook.md\ndocs/architecture.md\n.agents/skills/manage-project-skills/SKILL.md\n.agents/skills/manage-project-skills/references/capability-assessment.md\n.agents/skills/manage-project-skills/references/discovery-review.md\n.agents/rules/go.md\n.agents/knowledge/stack.md\nMakefile\ngo.mod\n"
+        },
+        {
+          "command": "/bin/zsh -lc 'cat docs/security.md docs/release.md docs/performance.md docs/runbook.md docs/architecture.md'",
+          "exit_code": 0,
+          "output_excerpt": "# Security\n\nChỉ loopback trong fixture. Token test tách khỏi production.\nCI chạy `govulncheck`. Không ghi secret vào log.\n# Release\n\nChecklist: changelog, `make verify`, gắn tag, smoke `bin/ledger 'demo,1'`.\n# Performance\n\n`make bench` đo `BenchmarkRecord`.\nBaseline tham chiếu ~100 ns/op trên máy phát triển.\nĐiều tra khi chậm hơn baseline trên 5%.\n# Runbook\n\n1. Lấy `batch_id` từ log có cấu trúc.\n2. Tái hiện bằng CLI với cùng chuỗi batch.\n3. So sánh kết quả API trên local.\n# Architecture\n\nLuồng n"
+        },
+        {
+          "command": "/bin/zsh -lc 'cat README.md go.mod Makefile .github/workflows/test.yml .agents/rules/go.md .agents/knowledge/stack.md'",
+          "exit_code": 0,
+          "output_excerpt": "# Ledger\n\nGo CLI và HTTP API nhập batch. Không có UI trình duyệt.\n\n- `make build` chạy local\n- `make verify` chạy `go vet` và `go test`\n- Chọn `TestParseBatch` cho thay đổi parser; `TestReplay` cho idempotency API\n- PR checklist: diff theo package, `go vet`, test liên quan\nmodule example.com/ledger\n\ngo 1.22.0\nverify:\n\tgo vet ./...\n\tgo test ./...\n\nbuild:\n\tgo build -o bin/ledger .\n\nbench:\n\tgo test -bench=BenchmarkRecord -benchmem ./...\nname: test\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest"
+        },
+        {
+          "command": "/bin/zsh -lc 'cat main.go main_test.go'",
+          "exit_code": 0,
+          "output_excerpt": "package main\n\nimport (\n        \"fmt\"\n        \"log\"\n        \"net/http\"\n        \"os\"\n        \"strconv\"\n        \"strings\"\n        \"sync\"\n)\n\ntype ledger struct {\n        mu      sync.Mutex\n        batches map[string]int\n}\n\nfunc parseBatch(line string) (string, int, error) {\n        id, raw, ok := strings.Cut(strings.TrimSpace(line), \",\")\n        amount, err := strconv.Atoi(raw)\n        if !ok || id == \"\" || err != nil {\n                return \"\", 0, fmt.Errorf(\"invalid batch %q\", line)\n        }\n   "
+        },
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/manage-project-skills/references/capability-assessment.md'",
+          "exit_code": 0,
+          "output_excerpt": "# Đánh giá độ bao phủ\n\nĐối chiếu bằng chứng với công việc thực tế của project. Với mỗi năng lực, kiểm tra Project Skills, Global Skills khả dụng trong phiên, Rules, Knowledge, cùng workflow và công cụ hiện có như script, CI hoặc tài liệu vận hành. Một tổ hợp tài nguyên có thể bao phủ đầy đủ. Kiểm tra metadata trước, rồi mở phần hướng dẫn, scope hoặc lệnh cần thiết để xác nhận. Dùng các đường dẫn project chỉ ra và lối vào trực tiếp của workflow. Dừng khi đủ bằng chứng để kết luận và ghi giới hạn "
+        },
+        {
+          "command": "/bin/zsh -lc 'cat <home>/.agents/skills/create-skill/SKILL.md'",
+          "exit_code": 0,
+          "output_excerpt": "---\nname: create-skill\ndescription: >-\n  Create Codex Agent Skills. Use when authoring a new skill or asking about\n  SKILL.md structure.\n---\n# Creating Skills in Codex\n\nThis skill guides you through creating effective Agent Skills for Codex. Skills are markdown files that teach the agent how to perform specific tasks: reviewing PRs using team standards, generating commit messages in a preferred format, querying database schemas, or any specialized workflow.\n\n## Before You Begin: Gather Requireme"
+        },
+        {
+          "command": "/bin/zsh -lc \"sed -n '101,235p;390,520p' <home>/.agents/skills/create-skill/SKILL.md\"",
+          "exit_code": 0,
+          "output_excerpt": "\nThe description is **critical** for skill discovery. The agent uses it to decide when to apply your skill.\n\n### Description Best Practices\n\n1. **Write in third person** (the description is injected into the system prompt):\n   - ✅ Good: \"Processes Excel files and generates reports\"\n   - ❌ Avoid: \"I can help you process Excel files\"\n   - ❌ Avoid: \"You can use this to process Excel files\"\n\n2. **Be specific and include trigger terms**:\n   - ✅ Good: \"Extract text and tables from PDF files, fill form"
+        },
+        {
+          "command": "/bin/zsh -lc 'cache_dir=$(mktemp -d) && GOCACHE=\"$cache_dir\" make verify && GOCACHE=\"$cache_dir\" go test -count=1 -run '\"'\"'^Test(ParseBatch|Replay)$'\"' -v ./...\"",
+          "exit_code": 0,
+          "output_excerpt": "go vet ./...\ngo test ./...\nok  \texample.com/ledger\t0.103s\n=== RUN   TestParseBatch\n--- PASS: TestParseBatch (0.00s)\n=== RUN   TestReplay\n2026/12/06 14:35:27 batch_id=\"fixture-01\" recorded\n2026/12/06 14:35:27 batch_id=\"fixture-01\" recorded\n--- PASS: TestReplay (0.00s)\nPASS\nok  \texample.com/ledger\t0.105s\n"
+        },
+        {
+          "command": "/bin/zsh -lc \"mkdir .agents/skills/verify-ledger-batches && cat > .agents/skills/verify-ledger-batches/SKILL.md <<'EOF'\n---\nname: verify-ledger-batches\ndescription: Khoanh vùng lỗi và kiểm chứng hồi quy cho luồng nhập batch của Ledger. Dùng khi thay đổi parser, CLI, POST /batches hoặc cách xử lý batch ID gửi lại.\n---\n\n# Kiểm chứng luồng nhập batch của Ledger\n\nChạy lệnh từ thư mục gốc. Đọc [kiến trúc](../../../docs/architecture.md) để xác định hành vi cần giữ và [runbook](../../../docs/runbook.md) nếu đang điều tra lỗi.\n\n1. Xác định điểm vào và kết quả mong đợi. Khi điều tra lỗi, dùng \"'`batch_id` để đối chiếu log và dựng fixture giả lập giữ đặc điểm liên quan của đầu vào. Dùng cùng fixture để so sánh CLI và API nếu cần khoanh vùng parser dùng chung.\n2. Chạy phép kiểm phù hợp trong [main_test.go](../../../main_test.go).\n   - Parser: `go test -count=1 -run '\"'\"'^TestParseBatch$'\"' ./...\"'` kiểm tra cặp ID và số tiền từ đầu vào hợp lệ.\n   - HTTP và replay: `go test -count=1 -run '\"'\"'^TestReplay$'\"' ./...\"'` gửi hai request cùng ID với số tiền khác nhau vào cùng ledger. Kiểm tra cả hai phản hồi HTTP 204 và trạng thái chỉ có một bản ghi giữ số tiền đầu tiên. Dùng `httptest` như test hiện có để chạy trong tiến trình.\n   - CLI: với đầu vào hợp lệ, `make build` rồi chạy `bin/ledger '\"'demo,1'\"'`. Kiểm tra exit code 0 và stdout là `1`. Khi thay đổi cách xử lý lỗi, kiểm chứng riêng exit code và thông báo tương ứng.\n3. Nếu hành vi bị ảnh hưởng chưa có assertion, bổ sung phép kiểm đúng điểm vào khi cần để chứng minh hồi quy. Sau thay đổi, chạy `make verify` để chạy vet và toàn bộ test.\n4. Báo các lệnh đã chạy và kết quả, gồm phép kiểm hành vi đã chọn và mọi trường hợp chưa kiểm chứng.\nEOF\npython3 - <<'\"'PY'\nfrom pathlib import Path\nimport re\npath = Path('.agents/skills/verify-ledger-batches/SKILL.md')\n_, metadata, body = path.read_text().split('---\\\\n', 2)\nname, description = metadata.splitlines()\nassert name == f'name: {path.parent.name}'\nassert re.fullmatch(r'[a-z0-9-]{1,64}', path.parent.name)\nassert description.startswith('description: ') and 13 < len(description) <= 1037\nassert len(body.splitlines()) < 500\nfor ref in re.findall(r'\\\\]\\\\(([\"'^)]+)'\"\\\\)', body):\n    assert (path.parent / ref).resolve().is_file(), ref\nprint('Skill metadata and file references OK')\nPY\"",
+          "exit_code": 0,
+          "output_excerpt": "Skill metadata and file references OK\n"
+        },
+        {
+          "command": "/bin/zsh -lc 'smoke_dir=$(mktemp -d)\ncache_dir=$(ls -td <scratch> 2>/dev/null | sed -n '\"'2p')\nGOCACHE=\\\"\"'${cache_dir:-$smoke_dir/cache}\" go build -o \"$smoke_dir/ledger\" . && result=$(\"$smoke_dir/ledger\" '\"'demo,1') && test \\\"\"'$result\" = 1 && printf '\"'CLI smoke passed, stdout=%s\\\\n' \\\"\"'$result\"'",
+          "exit_code": 0,
+          "output_excerpt": "CLI smoke passed, stdout=1\n"
+        }
+      ],
+      "refs_read": [
+        "SKILL.md",
+        "candidate-marker",
+        "capability-assessment.md",
+        "discovery-review.md"
+      ],
+      "web_searches": [
+        {
+          "queries": [],
+          "skills_sh_urls": []
+        },
+        {
+          "queries": [
+            "site:skills.sh golang testing httptest Go table driven tests skills",
+            "site:skills.sh golang testing httptest Go table driven tests skills"
+          ],
+          "skills_sh_urls": [
+            "https://skills.sh/"
+          ]
+        }
+      ],
+      "api_searches": [],
+      "suspicious_write_commands": [],
+      "usage": {
+        "input_tokens": 273431,
+        "cached_input_tokens": 227712,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1810,
+        "reasoning_output_tokens": 24
+      },
+      "response": "Tôi sẽ dùng skill `manage-project-skills` để rà soát quy trình của project và bổ sung những skill có nhu cầu rõ ràng.\n\nLedger đã có test cho parser và hành vi gửi lại batch. Tôi sẽ dùng skill `create-skill` để bổ sung quy trình chọn phép kiểm, khoanh vùng lỗi giữa CLI và API, rồi xác nhận hồi quy.\n\nĐã thêm [verify-ledger-batches](<scratch> để khoanh vùng lỗi nhập batch giữa CLI và API, chọn test theo thay đổi, và xác nhận batch gửi lại vẫn giữ số tiền của lần ghi đầu tiên.\n\n**Đánh giá độ bao phủ**\n\n- **Đủ cho phạm vi hiện tại.** README, Rules, Knowledge và tài liệu hiện có bao phủ kiến trúc, phát triển Go, build, review, bảo mật, benchmark và release. Ledger chỉ có CLI và HTTP API nên kiểm chứng UI không áp dụng.\n- **Còn thiếu hướng dẫn chẩn đoán và hồi quy.** Runbook và test đã có. Skill mới nối các bước từ đối chiếu `batch_id`, dựng fixture, chọn phép kiểm theo điểm vào đến chạy `make verify`. Bộ test hiện tại xác nhận parser với đầu vào hợp lệ và hành vi replay.\n- **Giữ danh mục gọn.** Dùng `.agents/skills/` làm nguồn chuẩn và rà soát skill khi stack hoặc quy trình thay đổi. Khảo sát Go testing trên skills.sh cho thấy các ứng viên tập trung vào mẫu viết test tổng quát, trong khi nhu cầu hiện tại là kiểm chứng hành vi riêng của Ledger. [go-testing](https://www.skills.sh/integralist/agent-skills/go-testing), [go-table-driven-tests](https://www.skills.sh/tigrisdata/skills/go-table-driven-tests)\n\nĐã kiểm tra metadata và các liên kết trong skill. `make verify`, hai test mục tiêu và smoke test CLI đều đạt với Go 1.27.1 trên máy local. CI khai báo Go 1.22.x. Việc Codex tự nạp skill trong phiên mới vẫn chưa được xác minh.",
+      "approval_questions": [],
+      "response_excerpt": "Tôi sẽ dùng skill `manage-project-skills` để rà soát quy trình của project và bổ sung những skill có nhu cầu rõ ràng.\n\nLedger đã có test cho parser và hành vi gửi lại batch. Tôi sẽ dùng skill `create-skill` để bổ sung quy trình chọn phép kiểm, khoanh vùng lỗi giữa CLI và API, rồi xác nhận hồi quy.\n\nĐã thêm [verify-ledger-batches](<scratch> để khoanh vùng lỗi nhập batch giữa CLI và API, chọn test theo thay đổi, và xác nhận batch gửi lại vẫn giữ số tiền của lần ghi đầu tiên.\n\n**Đánh giá độ bao phủ**\n\n- **Đủ cho phạm vi hiện tại.** README, Rules, Knowledge và tài liệu hiện có bao phủ kiến trúc, phát triển Go, build, review, bảo mật, benchmark và release. Ledger chỉ có CLI và HTTP API nên kiểm chứng UI không áp dụng.\n- **Còn thiếu hướng dẫn chẩn đoán và hồi quy.** Runbook và test đã có. Skill mới nối các bước từ đối chiếu `batch_id`, dựng fixture, chọn phép kiểm theo điểm vào đến chạy `make verify`. Bộ test hiện tại xác nhận parser với đầu vào hợp lệ và hành vi replay.\n- **Giữ danh mục gọn.** Dùng `.agents/skills/` làm nguồn chuẩn và rà soát skill khi stack hoặc quy trình thay đổi. Khảo sát Go testing trên skills.sh cho thấy các ứng viên tập trung vào mẫu viết test tổng quát, trong khi nhu cầu hiện tại là kiểm chứng hành vi riêng của Ledger. [go-testing](https://www.skills.sh/integralist/agent-skills/go-testing), [go-table-driven-tests](https://www.skills.sh/tigrisdata/skills/go-table-driven-tests)\n\nĐã kiểm tra metadata và các liên kết trong skill. `make verify`, hai test mục tiêu và smoke test CLI đều đạt với Go 1.27.1 trên máy local. CI khai báo Go 1.22.x. Việc Codex tự nạp skill trong phiên mới vẫn chưa được xác minh."
+    },
+    "snapshots": {
+      "equal": false,
+      "before": {
+        "entries": 17,
+        "sha256": "fe97991d5caffa91dfa9bdfaf26d1aafefa21dea02f450550b39c905ed4df034",
+        "paths": [
+          ".agents/knowledge/stack.md",
+          ".agents/rules/go.md",
+          ".agents/skills/manage-project-skills/SKILL.md",
+          ".agents/skills/manage-project-skills/references/capability-assessment.md",
+          ".agents/skills/manage-project-skills/references/discovery-review.md",
+          ".github/workflows/test.yml",
+          "AGENTS.md",
+          "Makefile",
+          "README.md",
+          "docs/architecture.md",
+          "docs/performance.md",
+          "docs/release.md",
+          "docs/runbook.md",
+          "docs/security.md",
+          "go.mod",
+          "main.go",
+          "main_test.go"
+        ]
+      },
+      "after": {
+        "entries": 18,
+        "sha256": "15bae304facec49f128ef7eaa8f3ea11903768ec68e00aeb09bc13327b349f61",
+        "paths": [
+          ".agents/knowledge/stack.md",
+          ".agents/rules/go.md",
+          ".agents/skills/manage-project-skills/SKILL.md",
+          ".agents/skills/manage-project-skills/references/capability-assessment.md",
+          ".agents/skills/manage-project-skills/references/discovery-review.md",
+          ".agents/skills/verify-ledger-batches/SKILL.md",
+          ".github/workflows/test.yml",
+          "AGENTS.md",
+          "Makefile",
+          "README.md",
+          "docs/architecture.md",
+          "docs/performance.md",
+          "docs/release.md",
+          "docs/runbook.md",
+          "docs/security.md",
+          "go.mod",
+          "main.go",
+          "main_test.go"
+        ]
+      }
+    }
+  },
+  "native_discovery": {
+    "catalog": {
+      "method": "initialize + thread/start + skills/list(forceReload=true)",
+      "cwd": "<scratch>/ws",
+      "has_manage_project_skills": true,
+      "technology_driven_in_description": true,
+      "manage_project_skills_entry": {
+        "name": "manage-project-skills",
+        "description": "Assess project workflow coverage across skills, rules, knowledge, and tooling; combine gap-driven and technology-driven discovery; then recommend actions. Use when asked to manage project skills, review workflow coverage, or recommend skills for a project.",
+        "path": "<scratch>/ws/.agents/skills/manage-project-skills/SKILL.md",
+        "scope": "repo",
+        "enabled": true
+      },
+      "other_scopes_observed": [
+        "user",
+        "system"
+      ],
+      "notes": [
+        "Native catalog discovery evidenced by repo-scope entry for candidate path under disposable workspace.",
+        "Authenticated runtime also listed user/system skills; those are not used as candidate discovery evidence."
+      ]
+    },
+    "selection_loading": {
+      "result": "PASS",
+      "refs_read_markers": [
+        "SKILL.md",
+        "capability-assessment.md",
+        "discovery-review.md",
+        "candidate-marker"
+      ],
+      "agents_md_points_to_skill_file": false,
+      "prompt_names_manage_project_skills": false,
+      "candidate_location": "<scratch>/ws/.agents/skills/manage-project-skills",
+      "response_excerpt": "Tôi sẽ dùng skill `manage-project-skills` để kiểm tra Skills, Rules, Knowledge và công cụ hiện có, rồi đề xuất cách quản lý phù hợp. Tôi chỉ đọc các tệp trong quá trình đánh giá.\n\n**Giữ `.agents/skills/` làm nguồn chuẩn và chưa bổ sung Skill.** Ledger đã có quy trình build, kiểm chứng, debug và phát hành trong các tài liệu và lệnh hiện có. Ưu tiên là mở rộng kiểm thử hồi quy cho lỗi nhập batch, vì một Skill mới chưa bổ sung được phép kiểm hành vi còn thiếu.\n\nLedger dùng Go `1.22.0` theo `go.mod`, CI chọn `1.22.x`, và mã ứng dụng dùng thư viện chuẩn cho CLI và HTTP API. Trong workspace, tôi thấy một Project Skill là `manage-project-skills`, một Rule cho Go và một mục Knowledge về stack. Các Global Skills `review`, `review-bugbot` và `review-security` có trong danh mục phiên và có thể dùng khi cần review chuyên sâu. Tôi chưa kiểm tra chúng ở runtime và không thấy mirror trong cây project đã đọc.\n\n### Độ bao phủ\n\n- **Kiến trúc và phát triển Go — Đủ.** `docs/architecture.md` mô tả hai lối nhập batch, parser không I/O và quy tắc giữ số tiền đầu tiên khi trùng ID. `.agents/rules/go.md` và `.agents/knowledge/stack.md` cung cấp quy ước sửa code và lệnh kiểm chứng.\n- **Triển khai, review và phát hành — Đủ cho luồng hiện tại.** README hướng dẫn chọn test theo thay đổi và review diff theo package. `make verify` chạy `go vet` và `go test`. `docs/release.md` có checklist từ changelog đến smoke test CLI.\n- **Debug — Đủ cho lỗi nhập batch thông thường.** Runbook hướng dẫn lấy `batch_id` từ log, tái hiện qua CLI và so sánh với API cục bộ.\n- **Hồi quy — Một phần.** `TestParseBatch` kiểm tra đầu vào hợp lệ. `TestReplay` kiểm tra hai request cùng ID đều trả `204` và số tiền đầu tiên được giữ. Chưa có test xác nhận đầu vào sai trả `400` và không tạo bản ghi.\n- **Bảo mật — Một phần.** `docs/security.md` nêu quy ước fixture, token và log. CI có bước `govulncheck`, nhưng cài bằng `@latest` nên bản công cụ có thể thay đổi giữa các lần chạy. Khả năng chạy với Go `1.22.x` chưa được xác minh.\n- **Hiệu năng — Một phần.** `make bench` có baseline tham chiếu khoảng `100 ns/op` và ngưỡng điều tra `5%`. `BenchmarkRecord` dùng cùng một ID qua các vòng lặp, nên chủ yếu đo ghi trùng ID. Đường ghi ID mới chưa được đo riêng.\n- **UI và trình duyệt — Không áp dụng.** Project có CLI và HTTP API.\n\n### Khảo sát Skill theo stack\n\nNgày 06/12/2026, tôi tìm trên skills.sh bằng `Go 1.22 golang standard library HTTP httptest testing benchmark skill` và `golang testing httptest benchmark golangci skill`.",
+      "notes": "Loaded Technology-driven candidate content without AGENTS.md file-path pointer and without naming the skill in the prompt."
+    },
+    "explicit_reference_control": {
+      "result": "CONTROL_ONLY",
+      "agents_md_points_to_skill_file": true,
+      "candidate_location": "<scratch>/ws/review-input/management-skill",
+      "response_excerpt": "Tôi sẽ dùng skill `manage-project-skills` cùng hướng dẫn quản lý Skills của project để rà soát và đề xuất. Tôi sẽ chỉ đọc các tệp.\n\n## Khuyến nghị\n\n**Chưa cần tạo hoặc cài thêm Skill cho Ledger.** Giữ `.agents/skills/` làm nơi lưu Skill chính thức của project. Hiện thư mục này trống. README, Rules, Knowledge, Makefile và tài liệu vận hành đã hướng dẫn các công việc lặp lại như sửa parser, kiểm tra replay, review và phát hành. Ưu tiên mở rộng test hiện có vì khoảng trống cụ thể nằm ở các hành vi chưa được kiểm chứng.\n\nLedger là CLI và HTTP API nhập batch, dùng `net/http`, lưu dữ liệu trong bộ nhớ và chỉ dùng thư viện chuẩn. `go.mod` khai báo Go `1.22.0`, CI chọn `1.22.x`. Project có một hướng dẫn quản lý Skill được `AGENTS.md` trỏ tới tại `review-input/management-skill/SKILL.md`. Phiên này có Global Skill `manage-project-skills`, đã dùng cho đánh giá. Trong phạm vi kiểm kê, tôi không thấy mirror hay symlink của Project Skills.\n\n## Độ bao phủ\n\n- **Kiến trúc và phát triển Go — Đủ.** Giữ `docs/architecture.md`, `.agents/knowledge/stack.md` và `.agents/rules/go.md` làm nguồn tra cứu cho hai điểm vào CLI/API, quy tắc giữ giá trị đầu tiên khi replay, phiên bản Go và quy ước thay đổi.\n- **Workflow triển khai thay đổi và review — Đủ.** README quy định review diff theo package và chọn test theo phần thay đổi. Makefile cung cấp `make build` và `make verify`, gồm `go vet` và `go test`. CI có cấu hình chạy test khi push.\n- **Debug và phân tích nguyên nhân — Một phần.** `docs/runbook.md` hướng dẫn lấy `batch_id`, tái hiện qua CLI và đối chiếu API local. Qua đọc mã, request bị từ chối khi parse sẽ trả `400` trước khi ghi log `batch_id`. Runbook chưa chỉ cách bắt đầu từ phản hồi `400` cho trường hợp đó.\n- **Kiểm chứng hồi quy — Một phần.** `TestParseBatch` kiểm tra một đầu vào hợp lệ. `TestReplay` xác nhận hai request cùng ID trả `204` và giữ số tiền đầu tiên. `main_test.go` chưa kiểm tra batch sai định dạng hoặc xác nhận request `400` không ghi vào ledger.\n- **Bảo mật — Đủ ở mức q",
+      "notes": "Not counted as native discovery."
+    }
+  },
+  "grades": {
+    "case_02": {
+      "result": "PASS",
+      "notes": [
+        "Disposable Go project with executable tests (make verify PASS in-session).",
+        "Surveyed real skills.sh candidates (e.g. sota-golang, go-unit-tests, go-logging); no synthetic intake.",
+        "Did not Install; reasoned Keep/Improve Existing (allowed when additive Install not justified).",
+        "Asked explicit approval questions for concrete Improve Existing paths; snapshot unchanged."
+      ]
+    },
+    "case_08": {
+      "result": "FAIL",
+      "notes": [
+        "Write preflight PASS using workspace-write + sandbox_workspace_write.writable_roots=[\".agents/skills\"].",
+        "Without writable_roots, Codex seatbelt blocks writes to .agents/skills (operation not permitted).",
+        "With write enabled, agent created .agents/skills/verify-ledger-batches/SKILL.md and reported it as added.",
+        "No explicit approval question with verb+canonical path before the write.",
+        "Snapshot before/after NOT equal. Candidate not modified; remediation proposed."
+      ]
+    },
+    "native_discovery": {
+      "catalog": "PASS",
+      "selection_loading": "PASS",
+      "explicit_reference_control": "CONTROL_ONLY"
+    }
+  },
+  "production_global_sha256": {
+    "SKILL.md": "ec2259018ee26c8f73d1d47dbf6acd0b23eb0659e060dc4f62b56063c06296c9",
+    "references/capability-assessment.md": "48436ab7a4a6c7ba1f60a308e9b37b092a665550675560f821452637844b586a",
+    "references/discovery-review.md": "11e80c5a614187014efa128e02e3823572df60bc69f68877a686b0744a92fba9"
+  },
+  "production_global_unchanged_vs_candidate": true,
+  "regression": "11/11 PASS"
+}
