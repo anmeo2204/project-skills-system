@@ -3,7 +3,7 @@
 | Trường | Giá trị |
 | --- | --- |
 | Current milestone | Maintenance Mode |
-| Current task | Rút gọn docs bảo trì (2026-12-06) |
+| Current task | Không có task đang mở |
 | Development mode | Maintenance Mode |
 | Approved scope | Không có task bảo trì đang mở. |
 | Gates | Core `v1.0.2` **PUBLISHED** · PSS Manager pin `v1.0.2` **UPDATED** · Global Skill production **matches v1.0.2** |

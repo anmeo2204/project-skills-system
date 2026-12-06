@@ -74,7 +74,7 @@ paseo run --cwd "$(pwd -P)" --provider codex \
   'Đọc AGENTS.md, kiểm kê Skills phù hợp với project và báo cáo. Chỉ đọc.'
 ```
 
-Khi giao việc ghi, nêu rõ phạm vi, cách xác minh và điểm dừng. Các lượt bảo trì PSS phải theo [Maintenance Policy](maintenance.md). Với giới hạn discovery của Kiro qua Paseo production, dùng Kiro native nếu cần xác minh discovery. [G21 Closure](reports/g21-closure.md)
+Khi giao việc ghi, nêu rõ phạm vi, cách xác minh và điểm dừng. Các lượt bảo trì PSS phải theo [Maintenance Policy](maintenance.md). Kiro qua Paseo dùng ACP V3 và tự tìm skill trong `.agents/` ([Provider setup](provider-setup.md#kiro)).
 
 ## Gỡ và di chuyển
 

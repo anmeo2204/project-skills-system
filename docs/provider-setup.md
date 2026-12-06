@@ -50,7 +50,7 @@ Gỡ skill project: `npx skills@1.10.0 remove manage-project-skills --yes` trong
 
 - Paseo là lớp điều phối tùy chọn. Workspace phải dùng được qua native runtime độc lập.
 - Khi dùng Paseo, giữ daemon/home thử nghiệm tách biệt; tắt MCP không cần thiết.
-- R2.3 (Paseo Desktop/daemon **0.18.1**): Kiro và Antigravity đạt **PASS chức năng** trên fixture disposable với Management Skill ứng viên `7363e23` bằng path/tool loading. **Không** xác minh full native catalog discovery `.agents` qua Paseo cho mọi provider (giữ L1). Antigravity có thể cần `paseo permit` cho lệnh kiểm kê chỉ đọc và dọn artifact brain mode `plan`. [R2.3](reports/R2.3-paseo-native-runtime-acceptance.md) · [Compatibility backlog](reports/compatibility-backlog.md)
+- R2.3 (Paseo Desktop/daemon **0.18.1**): Kiro và Antigravity đạt **PASS chức năng** trên fixture disposable với Management Skill ứng viên `7363e23` bằng path/tool loading. Tại R2.3 chưa xác minh native catalog discovery `.agents` qua Paseo; với Kiro, phần này PASS từ 2026-12-06 sau khi chuyển sang ACP V3 (mục Kiro). Antigravity có thể cần `paseo permit` cho lệnh kiểm kê chỉ đọc và dọn artifact brain mode `plan`. [R2.3](reports/R2.3-paseo-native-runtime-acceptance.md) · [Compatibility backlog](reports/compatibility-backlog.md)
 
 ## Tương thích runtime (tóm tắt v1.0.1)
 
@@ -58,7 +58,7 @@ Gỡ skill project: `npx skills@1.10.0 remove manage-project-skills --yes` trong
 | --- | --- | --- |
 | Codex | PASS (R2.2) | Đã xác minh trong phạm vi trước đó |
 | Cursor | PASS (R2.2) | Project `.agents/skills/` đã xác minh |
-| Kiro native | Đã xác minh CLI/ACP V3 trước R2 | Qua Paseo production: hạn chế L1 |
+| Kiro native | Đã xác minh CLI/ACP V3 trước R2 | Qua Paseo production: PASS từ 2026-12-06 (ACP V3) |
 | Antigravity | PASS chức năng qua Paseo (R2.3) | Catalog protocol độc lập vẫn hạn chế |
 
 Không tuyên bố “full native discovery trên tất cả provider”.
