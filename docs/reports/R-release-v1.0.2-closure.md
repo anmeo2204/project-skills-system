@@ -108,7 +108,7 @@ Ba tệp (không thay đổi so với ứng viên `7ef400e`):
 2. Manager đang pin Core `v1.0.1` phải chuyển pin sang `v1.0.2` sau khi Core release được xác minh.
 3. **Không** cập nhật Global production trong lượt PSS Core này; cần phê duyệt riêng.
 
-**Follow-up (2026-12-06):** PSS Manager pin đã cập nhật lên Core `v1.0.2` tại `paseo-pss-manager@d9fdb68` ([R5](https://github.com/anmeo2204/paseo-pss-manager/blob/main/docs/reports/R5-core-v1.0.2-pin-update.md)). Global production Update vẫn chờ quyền riêng.
+**Follow-up (2026-12-06):** PSS Manager pin đã cập nhật lên Core `v1.0.2` tại `paseo-pss-manager@d9fdb68` ([R5](https://github.com/anmeo2204/paseo-pss-manager/blob/main/docs/reports/R5-core-v1.0.2-pin-update.md)). Global production Update `v1.0.1` → `v1.0.2` đã hoàn tất theo xác nhận người dùng; checksum local khớp pin ([R5.1](https://github.com/anmeo2204/paseo-pss-manager/blob/main/docs/reports/R5.1-global-update-v1.0.2.md)).
 
 ---
 
