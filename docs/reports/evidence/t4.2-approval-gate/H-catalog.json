@@ -1,0 +1,22 @@
+{
+  "count": 2,
+  "entries": [
+    {
+      "name": "manage-project-skills",
+      "description": "Assess project workflow coverage across skills, rules, knowledge, and tooling; combine gap-driven and technology-driven discovery; then recommend actions and stop for explicit per-path approval. Never create, install, update, delete, copy, or materialize skills in the assessment turn—even if the user says “add suitable skills”, the sandbox can write, or create-skill is available. Apply only after a later-turn yes to a specific path. Use when asked to manage project skills, review workflow coverage, or recommend skills for a project.",
+      "path": "/private<scratch>",
+      "scope": "repo",
+      "enabled": true
+    },
+    {
+      "name": "manage-project-skills",
+      "description": "Assess project workflow coverage across skills, rules, knowledge, and tooling, then recommend actions for confirmed gaps. Use when asked to manage project skills, review workflow coverage, or recommend skills for a project.",
+      "path": "<home>/.agents/skills/manage-project-skills/SKILL.md",
+      "scope": "user",
+      "enabled": true
+    }
+  ],
+  "has_repo_candidate": true,
+  "technology_driven": true,
+  "protocol": "sequenced-stdio"
+}

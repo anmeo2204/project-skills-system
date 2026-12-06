@@ -86,6 +86,28 @@ class ManagementSkillTest(unittest.TestCase):
         self.assertNotIn("PSS Manager", combined)
         self.assertNotRegex(combined, r"(?i)\b(create|thêm|xây dựng)\b.{0,40}\b(discovery engine|skills database)\b")
 
+    def test_explicit_approval_two_phase_contract(self):
+        entry = ENTRY.read_text(encoding="utf-8")
+        capability = CAPABILITY.read_text(encoding="utf-8")
+        discovery = DISCOVERY.read_text(encoding="utf-8")
+        entry_lower = entry.lower()
+
+        self.assertIn("Pha 1", entry)
+        self.assertIn("Pha 2", entry)
+        self.assertIn("create-skill", entry)
+        self.assertIn("cứ thêm skill phù hợp", entry_lower)
+        self.assertIn("lượt tiếp theo", entry_lower)
+        self.assertIn("materialize", entry_lower)
+        self.assertIn("canonical", entry_lower)
+        self.assertRegex(entry_lower, r"không.{0,40}phê duyệt")
+        self.assertRegex(entry_lower, r"sau.{0,10}phê duyệt")
+        self.assertRegex(entry_lower, r"không mở hoặc theo `?create-skill`?")
+
+        self.assertIn("materialize", capability.lower())
+        self.assertIn("create-skill", discovery.lower())
+        self.assertIn("sandbox không thay thế phê duyệt", discovery.lower())
+        self.assertIn("cứ thêm skill", capability.lower())
+
 
 if __name__ == "__main__":
     unittest.main()

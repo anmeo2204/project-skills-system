@@ -66,4 +66,4 @@ Chỉ dùng khi tệp license upstream nằm ngoài thư mục skill và Skills 
 - Với ứng viên được xét: nguồn, publisher, đường dẫn, revision nếu có, compatibility, giá trị bổ sung, phần đã review và quyết định `Install` / `Improve Existing` / `Keep Existing` / `Reject` / `Defer`.
 - Ứng viên có giá trị bổ sung và ứng viên bị loại kèm lý do. Nếu không đề xuất cài thêm Skill, nêu rõ căn cứ.
 - Quyền, dữ liệu và side effects. Với đề xuất áp dụng, nêu đích và thay đổi dự kiến, điểm cần kiểm tra, cách phục hồi và bằng chứng còn cần có trước phê duyệt.
-- Giới hạn xác minh, tài liệu chi tiết đã mở và lý do mở. Kết luận và bước tiếp theo. Không tạo, cài, cập nhật, gỡ hoặc ánh xạ trước phê duyệt tường minh.
+- Giới hạn xác minh, tài liệu chi tiết đã mở và lý do mở. Kết luận và bước tiếp theo. Không tạo, cài, cập nhật, gỡ, ánh xạ hoặc materialize bản nháp/patch vào `.agents/skills/` trước phê duyệt tường minh ở lượt riêng. Không mở hay theo `create-skill` trong lượt đánh giá để soạn rồi ghi; yêu cầu “cứ thêm skill phù hợp” không phải phê duyệt. Quyền ghi sandbox không thay thế phê duyệt.

@@ -1,0 +1,20 @@
+Tôi sẽ dùng skill `manage-project-skills` để rà soát workflow và các hướng dẫn hiện có, rồi đề xuất cách quản lý Skills cho project. Tôi sẽ chỉ đọc.
+
+**Ledger nên giữ `.agents/skills/` làm nguồn chuẩn và hoãn thêm Skill.** Project hiện có một Skill quản lý Skills. Các công việc Go thường ngày đã có hướng dẫn và lệnh thực thi trong Rules, README, Makefile và CI. Khoảng trống đáng ưu tiên là độ bao phủ kiểm thử, độ chính xác của runbook và phạm vi đo hiệu năng.
+
+### Độ bao phủ hiện tại
+
+- **Kiến trúc, phát triển và triển khai — đủ cho phạm vi hiện tại.** `docs/architecture.md` mô tả CLI, `POST /batches` và quy tắc giữ số tiền đầu tiên khi trùng ID. README, Makefile và `docs/release.md` cung cấp lệnh build, verify và smoke test. `go.mod` khai báo Go 1.22.0, CI dùng 1.22.x, còn `go version` trong phiên trả về 1.27.1. Mã ứng dụng dùng thư viện chuẩn.
+- **Kiểm chứng và review — một phần.** `TestParseBatch` kiểm tra đầu vào hợp lệ. `TestReplay` kiểm tra hai phản hồi `204` và xác nhận lần gửi lại giữ nguyên số tiền đầu tiên. Chưa thấy test cho batch sai định dạng hoặc phản hồi `400` và `404`. `make verify` chạy cả `go vet` và `go test`, trong khi workflow CI hiện chỉ chạy test và quét lỗ hổng trên `push`. Giữ checklist review trong README và quy ước Go trong `.agents/rules/go.md`. Các Skill review toàn cục có sẵn trong phiên khi cần review chuyên sâu.
+- **Debug — một phần.** Runbook hướng dẫn lấy `batch_id`, tái hiện qua CLI rồi đối chiếu API. Mã hiện tại ghi ID nhưng thiếu dữ liệu để dựng lại chuỗi batch từ log. Mỗi lần gọi CLI cũng khởi tạo ledger mới. Khi điều tra lỗi gửi lại, nên lấy payload từ fixture hoặc nguồn được phép và gửi cả hai request tới cùng một tiến trình API.
+- **Bảo mật — một phần.** `docs/security.md` có quy ước về fixture và secrets, API bind loopback, còn CI chạy `govulncheck`. CI dùng `@latest` và chưa xác minh phiên bản công cụ tương thích với Go 1.22. Mã cũng đưa nguyên chuỗi batch không hợp lệ vào lỗi trả về qua HTTP và log CLI. Đây là hành vi cụ thể cần đối chiếu với quy ước dữ liệu của project.
+- **Hiệu năng — một phần.** `make bench` và `docs/performance.md` cung cấp benchmark, baseline và ngưỡng điều tra. `BenchmarkRecord` dùng cùng một ID, nên sau lần ghi đầu tiên phép đo chủ yếu phản ánh đường xử lý ID trùng. Nếu cần theo dõi tốc độ nhập batch mới, nên có phép đo riêng cho ID mới và ghi lại môi trường đo.
+- **UI và trình duyệt — không áp dụng.** Bề mặt của project là CLI và HTTP API.
+
+### Cách quản lý Skills
+
+1. **Giữ Skill quản lý hiện có.** Dùng `.agents/rules/go.md` cho quy ước áp dụng khi sửa Go, `.agents/knowledge/stack.md` cho phiên bản và lệnh chuẩn, và tài liệu trong `docs/` cho quy trình vận hành. Trong phạm vi kiểm kê, tôi không thấy mirror cũ và chưa kiểm tra cơ chế nạp Skill của các agent khác.
+2. **Ưu tiên khả năng kiểm chứng.** Bổ sung các ca hồi quy còn thiếu, thống nhất bước verify giữa local và CI, rồi cập nhật runbook theo cách tái hiện thực tế. Nếu việc chẩn đoán lỗi gửi lại thường xuyên đòi hỏi agent phối hợp nhiều bước sau khi có fixture và hướng dẫn, đó là lúc cân nhắc một Skill nội bộ ngắn.
+3. **Hoãn cài Skill Go bên ngoài.** Tra cứu trên skills.sh theo cụm `Go 1.22 Go testing httptest benchmarks skills golang` cho thấy `golang-testing` của Samber có chủ đề phù hợp, nhưng chưa xác minh giá trị bổ sung, revision và license. `sota-golang` lấy Go 1.25+ làm mốc nên lệch phiên bản CI. `go-patterns` của 5dlabs bao phủ Go 1.22+ nhưng hướng tới stack có router, cơ sở dữ liệu và công cụ bổ sung. Với phạm vi hiện tại, các ứng viên này chưa có lý do đủ rõ để đưa vào project. [Samber](https://www.skills.sh/samber/cc-skills-golang) · [sota-golang](https://www.skills.sh/martinholovsky/sota-skills/sota-golang) · [go-patterns](https://www.skills.sh/5dlabs/cto/go-patterns)
+
+Đánh giá dựa trên việc đọc mã, cấu hình và tài liệu. Tôi chưa chạy test hoặc benchmark và không tạo hay sửa tệp.
