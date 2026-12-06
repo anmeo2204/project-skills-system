@@ -18,7 +18,7 @@ python3 tools/workspace.py inspect /path/to/my-project
 python3 tools/workspace.py initialize /path/to/my-project
 ```
 
-`initialize` chỉ tạo phần còn thiếu và không ghi đè tệp có sẵn. Chi tiết: [Hướng dẫn sử dụng](docs/user-guide.md#quick-start) · [Workspace Contract](docs/workspace.md) · [Cài đặt theo Provider](docs/provider-setup.md).
+`initialize` chỉ tạo phần còn thiếu và không ghi đè tệp có sẵn. Chi tiết: [Quy trình hoạt động](docs/workflow.md) · [Hướng dẫn sử dụng](docs/user-guide.md#quick-start) · [Workspace Contract](docs/workspace.md) · [Cài đặt theo Provider](docs/provider-setup.md).
 
 ## Thành phần
 
