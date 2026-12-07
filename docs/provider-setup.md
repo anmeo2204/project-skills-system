@@ -23,9 +23,11 @@ Gỡ skill project: `npx skills@1.10.0 remove manage-project-skills --yes` trong
 
 - Project skills (official): `.agents/skills/` và `.cursor/skills/`. PSS dùng `.agents/skills/` làm canonical.
 - User skills (official): `~/.cursor/skills/` và `~/.agents/skills/` — [Cursor Agent Skills](https://cursor.com/docs/context/skills). **Không** dùng `CURSOR_CONFIG_DIR/skills` làm giả thuyết phân phối (đã bác bỏ ở UAT-01).
-- Native Discovery project-scope: UAT-01 xác minh catalog session liệt kê skill trong `.agents/skills/` **không** qua glob filesystem ([UAT-01](reports/UAT-01-readiness.md)).
+- Native Discovery project-scope **unscoped**: UAT-01 xác minh catalog session liệt kê skill trong `.agents/skills/` **không** qua glob filesystem ([UAT-01](reports/UAT-01-readiness.md)). Tái xác nhận 2026-12-07 trên Cursor Agent `2026.12.02-8b70b6c` với probe không có `paths` ([paths discovery report](reports/cursor-project-skills-paths-discovery.md)).
+- **Limitation (2026-12-07):** skill project có frontmatter `paths:` (ví dụ `**/*.go`) **không** xuất hiện trong native catalog `<agent_skills>` trên Cursor Agent CLI/ACP bản đã đo — Global user-scope và project unscoped vẫn PRESENT; inventory disk vẫn PASS. Đọc tệp khớp `paths` trong cùng phiên **không** đưa skill vào catalog. Không dùng ánh xạ `.cursor/skills` để “sửa” triệu chứng này khi nguyên nhân là `paths`. Chi tiết và checklist verify: [paths discovery report](reports/cursor-project-skills-paths-discovery.md).
+- Alias PATH `cursor-agent` có thể trỏ binary khác (đã gặp Grok). Đo Cursor bằng đường dẫn phiên bản dưới `~/.local/share/cursor-agent/versions/<ver>/cursor-agent` (Paseo production Cursor cũng ghim binary này).
 - User-global distribution (G05): PASS — official `~/.cursor/skills/` verified ALT-3; isolated `HOME` không tách Keychain ([auth analysis](reports/UAT-01-g05-auth-analysis.md), [Step 2](reports/UAT-01-g05-alt3-step2.md)).
-- Native Discovery (G06): PASS trên project `.agents/skills/`.
+- Native Discovery (G06): PASS cho project skill **không** `paths` trên `.agents/skills/`. Path-scoped: xem limitation trên.
 - Desktop/Interactive Picker: deferred (G10). CLI/ACP đủ cho workflow đã đo.
 - Evidence Loading ACP: M6 PASS.
 
@@ -50,6 +52,7 @@ Gỡ skill project: `npx skills@1.10.0 remove manage-project-skills --yes` trong
 
 - Paseo là lớp điều phối tùy chọn. Workspace phải dùng được qua native runtime độc lập.
 - Khi dùng Paseo, giữ daemon/home thử nghiệm tách biệt; tắt MCP không cần thiết.
+- Khi đo discovery theo project, dùng `--workspace <id>` (hoặc phiên trong đúng workspace project). `paseo run --cwd …` từ phiên đã gắn workspace khác có thể giữ cwd caller và bỏ qua `--cwd` ([paths discovery report](reports/cursor-project-skills-paths-discovery.md#4-paseo-methodology-note)).
 - R2.3 (Paseo Desktop/daemon **0.18.1**): Kiro và Antigravity đạt **PASS chức năng** trên fixture disposable với Management Skill ứng viên `7363e23` bằng path/tool loading. Tại R2.3 chưa xác minh native catalog discovery `.agents` qua Paseo; với Kiro, phần này PASS từ 2026-12-06 sau khi chuyển sang ACP V3 (mục Kiro). Antigravity có thể cần `paseo permit` cho lệnh kiểm kê chỉ đọc và dọn artifact brain mode `plan`. [R2.3](reports/R2.3-paseo-native-runtime-acceptance.md) · [Compatibility backlog](reports/compatibility-backlog.md)
 
 ## Tương thích runtime (tóm tắt v1.0.1)
@@ -57,7 +60,7 @@ Gỡ skill project: `npx skills@1.10.0 remove manage-project-skills --yes` trong
 | Provider | Đánh giá theo Management Skill | Native discovery catalog |
 | --- | --- | --- |
 | Codex | PASS (R2.2) | Đã xác minh trong phạm vi trước đó |
-| Cursor | PASS (R2.2) | Project `.agents/skills/` đã xác minh |
+| Cursor | PASS (R2.2) | Project unscoped `.agents/skills/` đã xác minh; skill có `paths:` không vào `<agent_skills>` trên CLI/ACP đã đo (2026-12-07) |
 | Kiro native | Đã xác minh CLI/ACP V3 trước R2 | Qua Paseo production: PASS từ 2026-12-06 (ACP V3) |
 | Antigravity | PASS chức năng qua Paseo (R2.3) | Catalog protocol độc lập vẫn hạn chế |
 

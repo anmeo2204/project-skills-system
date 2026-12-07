@@ -85,6 +85,6 @@ Khi giao việc ghi, nêu rõ phạm vi, cách xác minh và điểm dừng. Cá
 
 Xem [L1–L9 đã được chấp nhận](reports/UAT-05-final-acceptance.md#6-limitation-đã-được-user-chấp-nhận-l1l9) và [Compatibility Backlog](reports/compatibility-backlog.md).
 
-- Cursor **Native Discovery** (G06): PASS — catalog session cho project `.agents/skills/` (không gộp Desktop/Picker).
+- Cursor **Native Discovery** (G06): PASS cho project skill **không** có `paths` trong catalog session (không gộp Desktop/Picker). Skill project có `paths:` có thể **ABSENT** khỏi `<agent_skills>` trên Cursor Agent CLI/ACP đã đo dù file vẫn đúng dưới `.agents/skills/` ([paths discovery](reports/cursor-project-skills-paths-discovery.md)).
 - Cursor **Global** Management Skill (G05): PASS qua ALT-3 controlled verification tại `~/.cursor/skills/` với runtime đã auth; isolated `HOME` không tách macOS Keychain ([auth analysis](reports/UAT-01-g05-auth-analysis.md)).
 - Desktop/Picker tương tác và Kiro nested CWD: deferred / workaround.
