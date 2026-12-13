@@ -45,7 +45,7 @@ Với mỗi phát hiện:
 1. Đối chiếu `.agents/` (rules, knowledge, skills, `AGENTS.md`) và các tài liệu mà `AGENTS.md` dẫn tới xem đã được mô tả chưa.
 2. Xác minh dùng được: CLI có mặt, dữ liệu do công cụ sinh ra khớp project root và worktree hiện tại. Kết luận về thuộc tính của dữ liệu đó dựa vào metadata do chính công cụ ghi (ví dụ cờ build), không suy từ cách đếm trường.
 3. Dùng tài liệu của chính công cụ (README, `SKILL.md`) làm bằng chứng cho đề xuất.
-4. Gắn nhãn **đã xác minh**, **giả thuyết** hoặc **chưa xác minh**, kèm bằng chứng. Mục chỉ còn trong exclude hoặc `.gitignore`, khi cả thư mục lẫn CLI đều vắng mặt, ghi là dấu vết cũ và không đề xuất tài nguyên.
+4. Gắn nhãn **đã xác minh**, **giả thuyết** hoặc **chưa xác minh**, kèm bằng chứng. Chỉ xét dấu vết cũ cho mục exclude hoặc `.gitignore` gắn với một công cụ cụ thể (qua tên hoặc comment), bỏ qua mẫu mặc định của framework và editor. Kiểm vắng mặt theo cách `.gitignore` khớp mẫu: mẫu không có `/` ở đầu hoặc giữa khớp ở mọi cấp thư mục. Nếu không còn đường dẫn khớp và CLI cũng vắng mặt, ghi là dấu vết cũ và không đề xuất tài nguyên.
 5. Đề xuất loại tài nguyên (rule, knowledge hoặc skill), đường dẫn đích trong `.agents/` và cách tối ưu theo stack project, rồi đưa vào câu hỏi phê duyệt ở [Bàn giao](#bàn-giao).
 
 Skill ngoài `.agents/` được xét theo [Find Skills và đánh giá ứng viên](discovery-review.md): nguồn, license, scripts và quyền. Chỉ cài sau khi người dùng duyệt đúng thao tác và đích. Với skill đã cài, ghi các công cụ skill nhắc tới mà project không dùng. Đây là thông tin về độ khớp, không phải đề xuất cài.

@@ -82,6 +82,7 @@ class ManagementSkillTest(unittest.TestCase):
             "approval": ("](discovery-review.md)", "](#bàn-giao)", "phê duyệt"),
             # Anchors added from the phase 2 field trial on two real projects.
             "phase2": ("cầu nối", "`rules/`", "mà `AGENTS.md` dẫn tới", "symlink hỏng", "dấu vết cũ", "metadata", "`.env`"),
+            "stale_trace": ("công cụ cụ thể", "mẫu mặc định", "mọi cấp thư mục"),
         }
         for group, values in tokens.items():
             for token in values:

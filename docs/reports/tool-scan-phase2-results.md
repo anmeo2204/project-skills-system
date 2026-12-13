@@ -123,3 +123,17 @@ Tiêu chí nghiệm thu ở mục 7 của đề xuất, áp cho `viefone`:
 4. Quyết định số phận `rules/` ở gốc.
 
 **Đề xuất cho `golang-core`**: không có thay đổi bắt buộc.
+
+## 8. Chỉnh quy tắc dấu vết cũ và chạy lại
+
+**Ngày**: 2026-12-13. Quy tắc mới trong bước 4: chỉ xét mục gắn với một công cụ cụ thể (qua tên hoặc comment), bỏ mẫu mặc định của framework và editor, kiểm vắng mặt ở mọi cấp thư mục theo cách `.gitignore` khớp mẫu. sha256 `capability-assessment.md` mới: `b847b570…81f2`. Kiểm chỉ đọc bằng `find`, bỏ qua `.git`, `node_modules`, `vendor`.
+
+| Project | Mục gắn với công cụ | Kết quả |
+| --- | --- | --- |
+| `viefone` | `paseo.json`, `graphify-out/` (exclude) | Có mặt, không phải dấu vết cũ |
+| `viefone` | `.slp/` (exclude) và khối "Added by slp-manager" (`dist/`, `coverage/`, `test-results/`, `playwright-report/`) | Không có ở cấp nào, `slp`/`slp-manager` không có trong `PATH`: **dấu vết cũ** (một nhóm) |
+| `golang-core` | `test-results/`, `playwright-report/` (khối "Test and browser artifacts") | Có ở `admin/`. **Hết báo nhầm.** |
+| `golang-core` | `coverage.out`, `coverage/` | Chưa sinh ra, nhưng công cụ (`go`, vitest) có mặt, nên không phải dấu vết cũ |
+| `golang-core` | `/backend/tmp/` | Không có tên hay comment công cụ, nên không thuộc diện xét. Giả thuyết `air` ở mục 4 vẫn giữ là giả thuyết. |
+
+Nhiễu dấu vết cũ giảm từ 21 mục xuống 1 nhóm ở `viefone`, và từ 7 xuống 0 ở `golang-core`. Đổi lại, `/backend/tmp/` không còn được báo. Đây là phần quy tắc chấp nhận bỏ qua, vì mục này không chỉ ra công cụ nào.

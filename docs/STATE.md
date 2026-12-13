@@ -3,14 +3,14 @@
 | Trường | Giá trị |
 | --- | --- |
 | Current milestone | Maintenance Mode |
-| Current task | Không có task đang mở |
+| Current task | Giai đoạn 3: phát hành Core bản có quét công cụ |
 | Development mode | Maintenance Mode |
-| Approved scope | Không có task bảo trì đang mở. Ghi vào `viefone` và Giai đoạn 3 cần phạm vi duyệt riêng. |
+| Approved scope | Giai đoạn 3 đã duyệt hướng. Đã xong: chỉnh quy tắc dấu vết cũ, bản nháp release notes, đối chiếu pin. Tag, publish, cập nhật Manager và Global Update chờ Release Authorization nêu số phiên bản và SHA. |
 | Gates | Core `v1.0.2` **PUBLISHED** · PSS Manager pin `v1.0.2` **UPDATED** · Global Skill production **matches v1.0.2** |
-| Status | COMPLETED |
-| Next action | Chờ người dùng: ghi đề xuất vào `viefone` (trong phiên project hoặc qua Manager) và quyết định thời điểm Giai đoạn 3. |
+| Status | AWAITING_APPROVAL |
+| Next action | Người dùng chốt số phiên bản (`v1.0.3` hoặc `v1.1.0`) và cấp Release Authorization cho SHA ứng viên. |
 | Stop boundary | Không tự mở task bảo trì khi chưa có yêu cầu mới. |
-| Git Authorization | Người dùng cấp quyền một commit cục bộ cho thay đổi quét công cụ (2026-12-13), không push. Không có quyền commit/push khác. |
+| Git Authorization | Người dùng cấp push `cbd688f` (đã push) và commit cục bộ cho chỉnh quy tắc dấu vết cũ cùng bản nháp release notes. Push tiếp, tag và release cần quyền riêng. |
 | Last updated | 2026-12-13 (Asia/Ho_Chi_Minh) |
 
 ## Completed tasks
@@ -29,10 +29,11 @@
 - 2026-12-13: Giai đoạn 2 quét công cụ và skill ngoài `.agents/` (người dùng duyệt, chỉ đọc) trên `viefone` (HEAD `361d9ef`) và `golang-core`, Kiro IDE trên macOS; global quét `~/.kiro/skills`, `~/.agents/skills`. viefone: graphify đã xác minh (root, commit khớp, `code_only: true`), chưa có rule → đề xuất `.agents/rules/graphify.md`; steering Kiro `40-vps-deploy.md` có nội dung thật ngoài `.agents/`; bỏ sót `rules/` ở gốc. golang-core: không có khoảng trống cần hành động; quy trình tạo 4 khoảng trống giả vì chỉ đối chiếu `.agents/` mà bỏ qua `docs/`. Đính chính đề xuất gốc: graph viefone là code-only. 8 đề xuất chỉnh quy trình, chưa sửa `capability-assessment.md`. Không ghi project mục tiêu, không commit. [Kết quả](reports/tool-scan-phase2-results.md)
 - 2026-12-13: Áp dụng 8 đề xuất chỉnh quy trình từ Giai đoạn 2 (người dùng duyệt) vào `capability-assessment.md`: đối chiếu cả tài liệu `AGENTS.md` dẫn tới, phân biệt cầu nối với nội dung thật, thêm nguồn rule cũ ở gốc, lọc skill global theo dấu vết và ghi symlink hỏng, dấu vết cũ, kết luận theo metadata của công cụ, độ khớp của skill đã cài, không mở secrets. Gói vẫn 3 tệp; sha256 mới `72da10de…157c`. Test thêm nhóm mốc `phase2`: 15 tests OK (Python 3.15.2, macOS), FAIL khi bỏ một mốc. Chưa chạy lại trên project, chưa commit. [Kết quả Giai đoạn 2](reports/tool-scan-phase2-results.md#5-đề-xuất-chỉnh-quy-trình-chưa-sửa-capability-assessmentmd)
 - 2026-12-13: Chạy lại quy trình đã chỉnh (chỉ đọc) trên `viefone`, `golang-core`. Hai bỏ sót của lượt đầu (`rules/` ở viefone, `/backend/tmp/` ở golang-core) được bắt; 4 khoảng trống giả ở golang-core hết; nhiễu skill global 27 → 0. Nhiễu mới: áp dấu vết cũ theo nghĩa đen cho `.gitignore` mặc định; ghi đề xuất chỉnh tiếp, chưa sửa. Không ghi project mục tiêu. [Kết quả chạy lại](reports/tool-scan-phase2-results.md#7-chạy-lại-với-quy-trình-đã-chỉnh)
+- 2026-12-13: Push `cbd688f` lên `origin/main`. Chỉnh quy tắc dấu vết cũ (chỉ mục gắn công cụ, khớp mọi cấp thư mục), chạy lại chỉ đọc: nhiễu 21 → 1 nhóm (viefone), 7 → 0 (golang-core). sha256 `capability-assessment.md` `b847b570…81f2`; 15 tests OK. Đối chiếu mục 8 đề xuất: `d9fdb68` là commit của `paseo-pss-manager` ("pin PSS Manager to Core v1.0.2"), còn `8408a7a` là peeled commit Core `v1.0.2`; không mâu thuẫn. Hash 3 tệp tại `v1.0.2` khớp pin Manager và Global production. Bản nháp [release notes](release-notes-v1.0.3.md). [Kết quả](reports/tool-scan-phase2-results.md#8-chỉnh-quy-tắc-dấu-vết-cũ-và-chạy-lại)
 
 ## Pending tasks
 
-- Không có.
+- Giai đoạn 3: tag và release Core, cập nhật `paseo-pss-manager` (pin, nút Scan Tools & External Skills, test), reload plugin, Global Update, kiểm native discovery. Chờ Release Authorization.
 
 ## Verification evidence
 
