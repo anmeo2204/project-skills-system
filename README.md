@@ -28,7 +28,7 @@ python3 tools/workspace.py initialize /path/to/my-project
 
 ## Trạng thái
 
-Bản mới nhất: [v1.0.2](https://github.com/anmeo2204/project-skills-system/releases/tag/v1.0.2) ([release notes](docs/release-notes-v1.0.2.md)). Dự án ở chế độ bảo trì theo [Maintenance Policy](docs/maintenance.md). Tài liệu thiết kế: [kiến trúc](docs/architecture.md), [quyết định](docs/decisions.md), [mô hình bảo mật](docs/security-model.md).
+Bản mới nhất: [v1.1.0](https://github.com/anmeo2204/project-skills-system/releases/tag/v1.1.0) ([release notes](docs/release-notes-v1.1.0.md)). Dự án ở chế độ bảo trì theo [Maintenance Policy](docs/maintenance.md). Tài liệu thiết kế: [kiến trúc](docs/architecture.md), [quyết định](docs/decisions.md), [mô hình bảo mật](docs/security-model.md).
 
 ## Giấy phép
 

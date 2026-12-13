@@ -1,8 +1,6 @@
-# PSS v1.0.3 (bản nháp, chưa phát hành)
+# PSS v1.1.0
 
-> Bản nháp chờ Release Authorization. Số phiên bản và SHA chưa chốt. Liên kết `blob/v1.0.3/...` chỉ hợp lệ sau khi tạo tag.
-
-Giấy phép: [MIT](https://github.com/anmeo2204/project-skills-system/blob/v1.0.3/LICENSE).
+Giấy phép: [MIT](https://github.com/anmeo2204/project-skills-system/blob/v1.1.0/LICENSE).
 
 ## Có gì trong bản này
 
@@ -13,11 +11,11 @@ Bản Maintenance Mode sau `v1.0.2`. Gói Management Skill vẫn **3** tệp. Ch
 
 ## Phiên bản
 
-[Maintenance Policy](maintenance.md#versioning-và-phát-hành) xếp thay đổi tương thích có mở rộng khả năng vào **MINOR**, tức `v1.1.0`. Đề xuất gốc dự kiến `v1.0.3`. Người phát hành chốt số trong Release Authorization.
+**MINOR** theo [Maintenance Policy](maintenance.md#versioning-và-phát-hành): thay đổi tương thích, mở rộng khả năng của Management Skill. Đề xuất gốc dự kiến `v1.0.3`; người dùng chốt `v1.1.0` ngày 2026-12-13.
 
 ## Nâng cấp từ v1.0.2
 
-1. So diff `references/capability-assessment.md` giữa `v1.0.2` và tag mới.
+1. So diff `references/capability-assessment.md` giữa `v1.0.2` và `v1.1.0`.
 2. Cập nhật Global Skill chỉ sau phê duyệt riêng. Công cụ cập nhật Global phải ghim hash mới của cả 3 tệp.
 3. Hành vi mới: lượt đánh giá có thể đọc `~/.kiro/skills`, `~/.agents/skills` và các thư mục cấu hình agent trong project. Lượt này vẫn chỉ đọc.
 
