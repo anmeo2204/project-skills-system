@@ -66,5 +66,28 @@ class ManagementSkillTest(unittest.TestCase):
         combined = "".join(d.read_text(encoding="utf-8") for d in (ENTRY, CAPABILITY, DISCOVERY))
         self.assertNotIn("PSS Manager", combined)
 
+    def test_tool_scan_procedure(self):
+        text = CAPABILITY.read_text(encoding="utf-8")
+        section = re.search(r"^## Nhận diện công nghệ.*?(?=^## )", text, re.MULTILINE | re.DOTALL)
+        self.assertIsNotNone(section)
+        section = section[0]
+        subsections = re.findall(r"^###\s+(.+)$", section, re.MULTILINE)
+        self.assertIn("Công nghệ", subsections)
+        self.assertTrue(any(s.startswith("Công cụ và skill ngoài") for s in subsections))
+        # Signal sources, read-only boundary and approval hand-off are the procedure's anchors.
+        tokens = {
+            "signals": (".kiro/", ".cursor/", ".claude/", "~/.agents/skills", ".git/info/exclude", ".gitignore", "*-out/"),
+            "read_only": ("chỉ đọc", "command -v", "--help", "không ghi tệp"),
+            "labels": ("**đã xác minh**", "**giả thuyết**", "**chưa xác minh**"),
+            "approval": ("](discovery-review.md)", "](#bàn-giao)", "phê duyệt"),
+            # Anchors added from the phase 2 field trial on two real projects.
+            "phase2": ("cầu nối", "`rules/`", "mà `AGENTS.md` dẫn tới", "symlink hỏng", "dấu vết cũ", "metadata", "`.env`"),
+        }
+        for group, values in tokens.items():
+            for token in values:
+                with self.subTest(group=group, token=token):
+                    self.assertIn(token, section)
+
+
 if __name__ == "__main__":
     unittest.main()
