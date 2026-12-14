@@ -16,6 +16,8 @@ Giữ một bản nội dung chuẩn. Đối với tài nguyên do project soạ
 
 Đặt Project Skills tại `.agents/skills/`. Bản sao, symlink hoặc ánh xạ theo provider chỉ được tạo khi có bằng chứng runtime về sự cần thiết và phê duyệt tường minh cho đích cụ thể. Ghi nhận và bảo toàn tài nguyên provider đã tồn tại trong lượt đánh giá. Mẫu thư mục legacy chỉ là dữ liệu kiểm kê.
 
+Khi kiểm discovery với Grok Build CLI, ghi trạng thái `Project trusted` và nguồn `user` hay `project` từ `grok inspect`. Phép đo một lần tại mỗi cwd trên Grok `2.0.21 [unified]` (macOS 27.2.1 arm64) thấy skill project tại Git root PSS đã trusted. Tại fixture chưa trusted, cả hai skill thử đều vắng. Tại fixture đã trusted, `inspect` liệt kê cả skill có `paths:`, còn một probe Ask báo skill đó MISSING. [Kết quả đo Grok](provider-setup.md#grok-build-cli)
+
 ## Inspect và Initialize
 
 Chạy bằng Python 3.9+ từ repository PSS. Cung cấp đường dẫn trực tiếp đến project root đã tồn tại và thuộc phạm vi được phép.

@@ -61,9 +61,9 @@ Chi tiết định dạng: [Rules & Knowledge](rules-knowledge.md).
 
 ## Làm việc với agent
 
-1. Mở Git root bằng Codex, Cursor Agent, Kiro CLI hoặc Antigravity CLI. Với Kiro, dùng Git root cả khi làm việc ở service con và chỉ rõ `AGENTS.md` của service.
+1. Mở Git root bằng agent đã cấu hình, ví dụ Codex, Grok Build CLI, Kiro CLI hoặc Antigravity CLI. Với Kiro, dùng Git root cả khi làm việc ở service con và chỉ rõ `AGENTS.md` của service.
 2. Giao task cho agent bắt đầu bằng `AGENTS.md`. Với task thử, yêu cầu agent cho biết skill nào phù hợp và đường dẫn nguồn của skill. Nạp metadata trước, đọc thân tài nguyên khi task cần.
-3. Nếu agent thiếu skill, đối chiếu đường dẫn và cách xác minh trong hướng dẫn cho [Codex](provider-setup.md#codex), [Cursor](provider-setup.md#cursor), [Kiro](provider-setup.md#kiro) hoặc [Antigravity](provider-setup.md#antigravity).
+3. Nếu agent thiếu skill, đối chiếu đường dẫn và cách xác minh trong hướng dẫn cho [Codex](provider-setup.md#codex), [Grok Build CLI](provider-setup.md#grok-build-cli), [Kiro](provider-setup.md#kiro) hoặc [Antigravity](provider-setup.md#antigravity).
 
 ### Direct Agent trong Paseo
 
@@ -75,6 +75,8 @@ paseo run --cwd "$(pwd -P)" --provider codex \
 ```
 
 Khi giao việc ghi, nêu rõ phạm vi, cách xác minh và điểm dừng. Các lượt bảo trì PSS phải theo [Maintenance Policy](maintenance.md). Kiro qua Paseo dùng ACP V3 và tự tìm skill trong `.agents/` ([Provider setup](provider-setup.md#kiro)).
+
+Với Grok, chọn provider `grok` và đúng workspace Git root. Dùng mode Ask cho probe chỉ đọc. Khi xác minh skill project, chạy `grok inspect` tại cùng root để kiểm trạng thái trust và nhãn nguồn `project`. Trên fixture đã trusted ngày 2026-12-14, `inspect` liệt kê cả skill có `paths:`, còn một probe Ask báo skill đó MISSING. [Thiết lập Grok và kết quả đo](provider-setup.md#grok-build-cli)
 
 ## Gỡ và di chuyển
 

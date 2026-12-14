@@ -3,15 +3,15 @@
 | Trường | Giá trị |
 | --- | --- |
 | Current milestone | Maintenance Mode |
-| Current task | Phát hành Core `v1.1.0` |
+| Current task | Không có task đang mở |
 | Development mode | Maintenance Mode |
-| Approved scope | Release Authorization (người dùng, 2026-12-13, chấp nhận đề xuất): chốt `v1.1.0`, push `main`, tạo annotated tag `v1.1.0`, publish GitHub release, kiểm peeled SHA và smoke test từ archive. Cập nhật Manager và Global Update cần duyệt riêng. |
-| Gates | Core `v1.0.2` **PUBLISHED** · PSS Manager pin `v1.0.2` **UPDATED** · Global Skill production **matches v1.0.2** |
-| Status | IN_PROGRESS |
-| Next action | Người dùng chốt số phiên bản (`v1.0.3` hoặc `v1.1.0`) và cấp Release Authorization cho SHA ứng viên. |
+| Approved scope | Không có task đang mở. Cập nhật `paseo-pss-manager` lên Core `v1.1.0` và Global Update cần duyệt riêng. |
+| Gates | Core `v1.1.0` **PUBLISHED** · PSS Manager pin `v1.0.2` (chưa cập nhật) · Global Skill production **matches v1.0.2** |
+| Status | COMPLETED |
+| Next action | Chờ duyệt phiên `paseo-pss-manager`: pin Core `v1.1.0`, nút Scan Tools & External Skills, test, README; sau đó reload plugin, Global Update, kiểm native discovery. |
 | Stop boundary | Không tự mở task bảo trì khi chưa có yêu cầu mới. |
-| Git Authorization | Push `main`, tag `v1.1.0` và GitHub release `v1.1.0` (người dùng cấp 2026-12-13). Không có quyền khác. |
-| Last updated | 2026-12-13 (Asia/Ho_Chi_Minh) |
+| Git Authorization | Quyền push/tag/release `v1.1.0` đã dùng xong. Không có quyền ghi Git đang mở. |
+| Last updated | 2026-12-14 (Asia/Ho_Chi_Minh) |
 
 ## Completed tasks
 
@@ -30,18 +30,23 @@
 - 2026-12-13: Áp dụng 8 đề xuất chỉnh quy trình từ Giai đoạn 2 (người dùng duyệt) vào `capability-assessment.md`: đối chiếu cả tài liệu `AGENTS.md` dẫn tới, phân biệt cầu nối với nội dung thật, thêm nguồn rule cũ ở gốc, lọc skill global theo dấu vết và ghi symlink hỏng, dấu vết cũ, kết luận theo metadata của công cụ, độ khớp của skill đã cài, không mở secrets. Gói vẫn 3 tệp; sha256 mới `72da10de…157c`. Test thêm nhóm mốc `phase2`: 15 tests OK (Python 3.15.2, macOS), FAIL khi bỏ một mốc. Chưa chạy lại trên project, chưa commit. [Kết quả Giai đoạn 2](reports/tool-scan-phase2-results.md#5-đề-xuất-chỉnh-quy-trình-chưa-sửa-capability-assessmentmd)
 - 2026-12-13: Chạy lại quy trình đã chỉnh (chỉ đọc) trên `viefone`, `golang-core`. Hai bỏ sót của lượt đầu (`rules/` ở viefone, `/backend/tmp/` ở golang-core) được bắt; 4 khoảng trống giả ở golang-core hết; nhiễu skill global 27 → 0. Nhiễu mới: áp dấu vết cũ theo nghĩa đen cho `.gitignore` mặc định; ghi đề xuất chỉnh tiếp, chưa sửa. Không ghi project mục tiêu. [Kết quả chạy lại](reports/tool-scan-phase2-results.md#7-chạy-lại-với-quy-trình-đã-chỉnh)
 - 2026-12-13: Push `cbd688f` lên `origin/main`. Chỉnh quy tắc dấu vết cũ (chỉ mục gắn công cụ, khớp mọi cấp thư mục), chạy lại chỉ đọc: nhiễu 21 → 1 nhóm (viefone), 7 → 0 (golang-core). sha256 `capability-assessment.md` `b847b570…81f2`; 15 tests OK. Đối chiếu mục 8 đề xuất: `d9fdb68` là commit của `paseo-pss-manager` ("pin PSS Manager to Core v1.0.2"), còn `8408a7a` là peeled commit Core `v1.0.2`; không mâu thuẫn. Hash 3 tệp tại `v1.0.2` khớp pin Manager và Global production. Bản nháp release notes (đổi thành [v1.1.0](release-notes-v1.1.0.md)). [Kết quả](reports/tool-scan-phase2-results.md#8-chỉnh-quy-tắc-dấu-vết-cũ-và-chạy-lại)
+- 2026-12-13: Phát hành Core `v1.1.0` (MINOR, người dùng chốt). Tag annotated `2e5f37b`, peeled `9cdf3f7703747f2b889f32dc6089ef04c7f8d090` khớp `origin/main`; GitHub release publish 2026-12-13T11:32:19Z. Source archive (tarball sha256 `58df5b5c…a6`): hash 3 tệp gói khớp release notes, 15 tests OK, `workspace.py initialize` + `inspect` trên fixture `/private/tmp` PASS. [Release notes](release-notes-v1.1.0.md) · [Release](https://github.com/anmeo2204/project-skills-system/releases/tag/v1.1.0)
+
+- 2026-12-14: Cập nhật tài liệu Grok Build CLI qua Paseo theo phạm vi người dùng duyệt. Ghi kết quả rà soát một lần mỗi ca trên macOS 27.2.1 arm64, Grok `2.0.21 [unified]` và Paseo `0.21.3`: `grok inspect` thấy chỉ dẫn và skill project tại Git root PSS đã trusted. Trên fixture chưa trusted, `inspect` và probe Ask `grok/grok-4.7` không thấy hai skill thử. Trên fixture đã trusted cùng ngày, `grok inspect` ở root và `sub/` liệt kê cả skill không `paths` và skill có `paths:`; một probe Ask báo token PRESENT, skill không `paths` AVAILABLE, skill có `paths` MISSING. Chưa thu catalog ACP thô. Đối chiếu liên kết và diff, 15 bài kiểm thử Python đạt ở lượt tài liệu trước đó. [Kết quả đo và vị trí nhật ký](provider-setup.md#grok-build-cli)
 
 ## Pending tasks
 
-- Giai đoạn 3: tag và release Core, cập nhật `paseo-pss-manager` (pin, nút Scan Tools & External Skills, test), reload plugin, Global Update, kiểm native discovery. Chờ Release Authorization.
+- Giai đoạn 3 còn lại: cập nhật `paseo-pss-manager` (pin `v1.1.0`, nút Scan Tools & External Skills, test, README), reload plugin, Global Update, kiểm native discovery. Chờ duyệt.
 
 ## Verification evidence
 
+- [Release notes v1.1.0](release-notes-v1.1.0.md) · [Release v1.1.0](https://github.com/anmeo2204/project-skills-system/releases/tag/v1.1.0)
 - [Release notes v1.0.2](release-notes-v1.0.2.md)
 - [Release closure](reports/R-release-v1.0.2-closure.md)
 - [Manager R5 pin update](https://github.com/anmeo2204/paseo-pss-manager/blob/main/docs/reports/R5-core-v1.0.2-pin-update.md)
 - [Manager R5.1 Global Update](https://github.com/anmeo2204/paseo-pss-manager/blob/main/docs/reports/R5.1-global-update-v1.0.2.md)
 - [Cursor paths discovery 2026-12-07](reports/cursor-project-skills-paths-discovery.md)
+- [Grok Build CLI qua Paseo 2026-12-14](provider-setup.md#grok-build-cli)
 - [Đề xuất quét công cụ và skill ngoài `.agents/` 2026-12-13](reports/tool-external-skill-scan-proposal.md) (Giai đoạn 1 đã triển khai, chưa phát hành)
 - [Kết quả Giai đoạn 2 quét công cụ 2026-12-13](reports/tool-scan-phase2-results.md)
 
